@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Análisis electoral · Acceso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#d9d9d9,#333);--sel:#e4002b}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+#login{min-height:100%;display:grid;place-items:center;padding:24px}
+form{width:min(100%,380px);display:grid;gap:12px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0}
+p{margin:0;color:var(--mut)}
+label{font-weight:600;font-size:15px}
+input{font:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+button{font:inherit;font-weight:700;font-size:16px;min-height:48px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+input:focus-visible,button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#err{color:var(--sel);font-weight:600;min-height:1.5em}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+</style>
+</head>
+<body>
+<main id="login">
+  <form id="f" autocomplete="off">
+    <h1>Análisis electoral 2027</h1>
+    <p>Material de uso reservado. Ingresa la clave que te fue asignada.</p>
+    <label for="k">Clave</label>
+    <input id="k" name="k" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Tu clave" required>
+    <button id="b" type="submit">Entrar</button>
+    <div id="err" role="alert"></div>
+  </form>
+</main>
+<iframe id="app" title="Análisis"></iframe>
+<script>
+{
+const enc=new TextEncoder(),norm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function pbkdf2(pass,salt,iter,bits){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,bits))}
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+let B=null;
+async function abrir(clave){
+  const k=norm(clave);if(k.length<5)throw new Error('clave');
+  const fid=hex(await pbkdf2(k,enc.encode('dashmx-archivo'),100000,128));
+  const r=await fetch('d/'+fid+'.bin',{cache:'no-store'});if(!r.ok)throw new Error('clave');
+  const buf=new Uint8Array(await r.arrayBuffer()),sal=buf.slice(0,16),iv=buf.slice(16,28);
+  const llave=await crypto.subtle.importKey('raw',await pbkdf2(k,sal,200000,256),'AES-GCM',false,['decrypt']);
+  const plano=await crypto.subtle.decrypt({name:'AES-GCM',iv},llave,buf.slice(28));
+  const txt=await new Response(new Blob([plano]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+const INJ=`<script>(function(){const B=parent.__B;const of=window.fetch.bind(window);
+window.fetch=function(u,o){const n=String(u).split('?')[0].split('#')[0].split('/').pop();if(B.data[n]!==undefined)return Promise.resolve(new Response(B.data[n],{headers:{'Content-Type':'application/json'}}));return of(u,o)};
+const rs=history.replaceState.bind(history);history.replaceState=function(){try{rs.apply(null,arguments)}catch(e){}};
+document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(/^(https?:|mailto:)/.test(h))return;e.preventDefault();if(h==='#salir'){parent.__salir();return}const p=h.split('#')[0];if(B.pages[p])parent.__go(p,h.split('#')[1]||'')});
+document.addEventListener('DOMContentLoaded',function(){const nav=document.querySelector('nav');if(!nav)return;nav.querySelectorAll('a[href]').forEach(function(a){if(!B.pages[a.getAttribute('href')])a.remove()});nav.querySelectorAll('span').forEach(function(s){s.remove()});if(Object.keys(B.pages).length===1){const f=nav.querySelector('a[href]');if(f)f.textContent=B.titulo.replace(/^.*?: /,'')}const x=document.createElement('a');x.href='#salir';x.textContent='Salir';x.style.marginLeft='auto';nav.appendChild(x)});
+})();<\/script>`;
+window.__go=(p,hash)=>{const html=B.pages[p];const ifr=document.getElementById('app');ifr.srcdoc=html.replace(/<head>/i,'<head>'+INJ);ifr.style.display='block';document.getElementById('login').style.display='none';document.title=B.titulo;try{sessionStorage.setItem('dmx_p',p)}catch(e){}};
+window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}location.reload()};
+async function entrar(clave,silencioso){
+  const b=document.getElementById('b'),err=document.getElementById('err');b.disabled=true;err.textContent='';
+  try{B=await abrir(clave);window.__B=B;try{sessionStorage.setItem('dmx_k',clave)}catch(e){}let p=null;try{p=sessionStorage.getItem('dmx_p')}catch(e){}__go(B.pages[p]?p:B.start)}
+  catch(e){if(!silencioso)err.textContent=e.message==='clave'||e.name==='OperationError'?'Clave incorrecta.':'No se pudo abrir. Revisa tu conexión o usa un navegador actualizado.'}
+  finally{b.disabled=false}
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();entrar(document.getElementById('k').value)});
+let g=null;try{g=sessionStorage.getItem('dmx_k')}catch(e){}if(g)entrar(g,true);
+}
+</script>
+</body>
+</html>
