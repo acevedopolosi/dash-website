@@ -44,10 +44,10 @@ let B=null;
 async function abrir(clave){
   const k=norm(clave);if(k.length<5)throw new Error('clave');
   const fid=hex(await pbkdf2(k,enc.encode('dashmx-archivo'),100000,128));
-  const r=await fetch('d/'+fid+'.bin',{cache:'no-store'});if(!r.ok)throw new Error('clave');
+  const r=await fetch('/analisis/d/'+fid+'.bin',{cache:'no-store'});if(r.status===404)throw new Error('clave');if(!r.ok)throw new Error('servidor '+r.status);
   const buf=new Uint8Array(await r.arrayBuffer()),sal=buf.slice(0,16),iv=buf.slice(16,28);
   const llave=await crypto.subtle.importKey('raw',await pbkdf2(k,sal,200000,256),'AES-GCM',false,['decrypt']);
-  const plano=await crypto.subtle.decrypt({name:'AES-GCM',iv},llave,buf.slice(28));
+  let plano;try{plano=await crypto.subtle.decrypt({name:'AES-GCM',iv},llave,buf.slice(28))}catch(e){throw new Error('descifrado ('+buf.length+' bytes)')}
   const txt=await new Response(new Blob([plano]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   return JSON.parse(txt);
 }
@@ -62,7 +62,7 @@ window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.remove
 async function entrar(clave,silencioso){
   const b=document.getElementById('b'),err=document.getElementById('err');b.disabled=true;err.textContent='';
   try{B=await abrir(clave);window.__B=B;try{sessionStorage.setItem('dmx_k',clave)}catch(e){}let p=null;try{p=sessionStorage.getItem('dmx_p')}catch(e){}__go(B.pages[p]?p:B.start)}
-  catch(e){if(!silencioso)err.textContent=e.message==='clave'||e.name==='OperationError'?'Clave incorrecta.':'No se pudo abrir. Revisa tu conexión o usa un navegador actualizado.'}
+  catch(e){if(!silencioso)err.textContent=e.message==='clave'?'Clave incorrecta.':'No se pudo abrir ('+(e.message||e.name)+'). Avísale al equipo con este mensaje.'}
   finally{b.disabled=false}
 }
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();entrar(document.getElementById('k').value)});
