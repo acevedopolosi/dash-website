@@ -1,15 +1,65 @@
 {
   "redirects": [
-    { "source": "/quienes-somos.html", "destination": "/", "permanent": false },
-    { "source": "/consultoria.html", "destination": "/", "permanent": false },
-    { "source": "/contacto.html", "destination": "/#contacto", "permanent": false },
-    { "source": "/ac.html", "destination": "/", "permanent": false },
-    { "source": "/quienes-somos", "destination": "/", "permanent": false },
-    { "source": "/consultoria", "destination": "/", "permanent": false },
-    { "source": "/contacto", "destination": "/#contacto", "permanent": false },
-    { "source": "/ac", "destination": "/", "permanent": false }
+    {
+      "source": "/quienes-somos.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/consultoria.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/contacto.html",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/ac.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/quienes-somos",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/consultoria",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/contacto",
+      "destination": "/#contacto",
+      "permanent": false
+    },
+    {
+      "source": "/ac",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Estrategia2027",
+      "destination": "/EstrategiaQro/",
+      "permanent": false
+    },
+    {
+      "source": "/Estrategia2027/:path*",
+      "destination": "/EstrategiaQro/:path*",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/dash/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/dash/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

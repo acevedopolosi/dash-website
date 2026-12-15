@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DASH · Inteligencia electoral</title>
+<title>DASH · Estrategia electoral</title>
 <meta name="description" content="DASH convierte los resultados oficiales de cada sección electoral en estrategia de campaña: dónde está el voto propio, dónde se disputa y dónde se defiende.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23d9b45f'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
 .list li b{font-size:16px}
 .list li span{color:#c9ced8;font-size:14.5px;line-height:1.5}
 /* garantías */
-.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .g{border:1px solid var(--rule);border-radius:18px;padding:22px;background:rgba(255,255,255,.02)}
 .g p{color:#c9ced8;font-size:15px;margin:0}
 .g.rnp{border-color:rgba(217,180,95,.4);background:linear-gradient(160deg,rgba(217,180,95,.08),transparent 70%)}
@@ -70,6 +70,9 @@ section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
 /* contacto */
 .contact{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;padding:34px;border-radius:22px;border:1px solid rgba(217,180,95,.35);background:linear-gradient(135deg,rgba(159,34,65,.30),rgba(20,24,33,.9) 60%)}
 .contact p{margin:0;color:#d3d8e0;max-width:46ch}
+.contact>div:first-child{flex:1 1 380px;min-width:0}
+.ways{display:flex;flex-wrap:wrap;gap:12px;flex:0 1 auto}
+.ways .btn{white-space:nowrap}
 footer{padding:34px 0 44px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.three,.stats{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:26px}.four{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{padding:64px 0 52px}section{padding:56px 0}.contact{padding:24px}}
@@ -84,14 +87,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <main>
 <div class="wrap hero">
-  <div class="k">Inteligencia electoral por sección</div>
+  <div class="k">Estrategia electoral por sección</div>
   <h1>Decisiones de campaña con <span>datos oficiales</span>, sección por sección.</h1>
   <p class="lead">Convertimos los resultados oficiales de cada sección electoral en una estrategia concreta: dónde está el voto propio, dónde se disputa la elección y dónde hay que defenderla.</p>
-  <div class="cta"><a class="btn au" href="/Estrategia2027/">Conoce la plataforma</a><a class="btn gh" href="https://wa.me/524421128509?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20la%20plataforma%20DASH." target="_blank" rel="noopener">Agendar una demo</a></div>
+  <div class="cta"><a class="btn au" href="/analisis/">Ingresar</a><a class="btn gh" href="#contacto">Agendar una demo</a></div>
   <div class="stats">
-    <div class="stat"><b>2015–2024</b><span>Diez elecciones analizadas en la misma geografía, de gubernatura a ayuntamiento.</span></div>
-    <div class="stat"><b>1,090</b><span>Secciones vigentes de Querétaro, cada una con su número oficial.</span></div>
-    <div class="stat"><b>40</b><span>Territorios en 2027: gubernatura, 6 distritos federales, 15 locales y 18 municipios.</span></div>
+    <div class="stat"><b>INE</b><span>Resultados oficiales de las elecciones federales, por sección y por casilla.</span></div>
+    <div class="stat"><b>OPLE</b><span>Resultados de los institutos electorales de cada estado: gubernatura, congreso local y ayuntamientos.</span></div>
+    <div class="stat"><b>INEGI</b><span>Información sociodemográfica oficial, llevada a cada sección electoral.</span></div>
   </div>
 </div>
 
@@ -100,9 +103,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Tres herramientas para usar durante toda la campaña.</h2>
   <p class="lead">Cada equipo trabaja con su propio territorio, en una sola plataforma que se consulta desde la computadora o el teléfono.</p>
   <div class="three">
-    <article class="card"><img src="/Estrategia2027/img/trayectoria.jpg" alt="Módulo de análisis con la trayectoria electoral de un territorio" loading="lazy"><div><i>Análisis</i><h3>La situación, explicada</h3><p>Un diagnóstico escrito de cada territorio: de dónde viene el voto, quién vota por quién y qué riesgos trae una elección sin presidencial.</p></div></article>
-    <article class="card"><img src="/Estrategia2027/img/simulador.jpg" alt="Simulador de escenarios electorales" loading="lazy"><div><i>Simulador</i><h3>Escenarios antes de que lleguen</h3><p>Participación, arrastre de candidaturas y crecimiento de terceras fuerzas: cada supuesto se prueba y su efecto se ve en votos.</p></div></article>
-    <article class="card"><img src="/Estrategia2027/img/territorio.jpg" alt="Mapa de secciones prioritarias" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Listas de secciones para movilizar, persuadir, disputar y defender, con mapa, perfil del censo y descarga para los equipos.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Módulo de análisis con la trayectoria electoral de un territorio" loading="lazy"><div><i>Análisis</i><h3>La situación, explicada</h3><p>Un diagnóstico escrito de cada territorio: de dónde viene el voto, quién vota por quién y qué riesgos trae una elección sin presidencial.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios electorales" loading="lazy"><div><i>Simulador</i><h3>Escenarios antes de que lleguen</h3><p>Participación, arrastre de candidaturas y crecimiento de terceras fuerzas: cada supuesto se prueba y su efecto se ve en votos.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Mapa de secciones prioritarias" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Listas de secciones para movilizar, persuadir, disputar y defender, con mapa, perfil del censo y descarga para los equipos.</p></div></article>
   </div>
 </div></section>
 
@@ -115,7 +118,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <ul class="list">
     <li><i>1</i><b>Resultados oficiales</b><span>Cómputos del INE y resultados por casilla del instituto electoral local.</span></li>
     <li><i>2</i><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar 2015 con 2024, y se presentan con su número vigente.</span></li>
-    <li><i>3</i><b>Perfil de la población</b><span>Censo de Población y Vivienda 2020 del INEGI, por sección electoral.</span></li>
+    <li><i>3</i><b>Perfil de la población</b><span>Información sociodemográfica oficial del INEGI, por sección electoral.</span></li>
     <li><i>4</i><b>Supuestos medidos</b><span>Cuando un supuesto se puede medir con datos, se mide; por ejemplo, a quién le quita votos una tercera fuerza en cada región.</span></li>
   </ul>
 </div></section>
@@ -124,21 +127,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="k">Garantías</div>
   <h2>Información estratégica, tratada como tal.</h2>
   <div class="four">
-    <div class="g"><h3>Acceso con clave personal</h3><p>Cada equipo entra solo a su territorio. La información viaja cifrada y no queda expuesta en el sitio.</p></div>
+    <div class="g"><h3>Confidencialidad</h3><p>Acceso con clave personal. La información de cada campaña viaja cifrada y se trata con estricta reserva.</p></div>
     <div class="g"><h3>Hecha para cada candidatura</h3><p>La portada, el diagnóstico y las listas se generan para el municipio o distrito de quien la usa.</p></div>
     <div class="g"><h3>Lista para el trabajo en campo</h3><p>Las listas por sección se descargan en Excel para asignarlas a brigadas, coordinaciones y representantes.</p></div>
-    <div class="g rnp"><h3>Proveedor inscrito en el RNP del INE</h3><p>Emitimos factura (CFDI) para que el gasto de la campaña se compruebe ante la fiscalización del INE.</p></div>
   </div>
 </div></section>
 
 <section id="contacto"><div class="wrap">
   <div class="contact">
-    <div><div class="k">Contacto</div><h2 style="margin-bottom:8px">Veamos tu territorio.</h2><p>Te mostramos la plataforma en una videollamada con los datos de tu municipio o distrito.</p></div>
-    <a class="btn au" href="https://wa.me/524421128509?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20la%20plataforma%20DASH." target="_blank" rel="noopener">WhatsApp 442 112 8509</a>
+    <div><div class="k">Contacto</div><h2 style="margin-bottom:8px">Conoce la plataforma.</h2><p>Agenda una demostración por videollamada: te mostramos cómo funciona con un territorio de ejemplo.</p></div>
+    <div class="ways"><a class="btn au" href="tel:4423835199">(442) 383 5199</a><a class="btn gh" href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span class="mark" style="font-size:13px">DASH</span><span>Inteligencia electoral · Querétaro, México · © 2026</span></div></footer>
+<footer><div class="wrap"><span class="mark" style="font-size:13px">DASH</span><span>Estrategia electoral · Proveedor inscrito en el Registro Nacional de Proveedores del INE · © 2026</span></div></footer>
 </body>
 </html>
