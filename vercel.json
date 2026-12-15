@@ -41,13 +41,18 @@
       "permanent": false
     },
     {
+      "source": "/Estrategia2027/",
+      "destination": "/EstrategiaQro/",
+      "permanent": false
+    },
+    {
       "source": "/Estrategia2027",
       "destination": "/EstrategiaQro/",
       "permanent": false
     },
     {
-      "source": "/Estrategia2027/:path*",
-      "destination": "/EstrategiaQro/:path*",
+      "source": "/Estrategia2027/:path+",
+      "destination": "/EstrategiaQro/:path+",
       "permanent": false
     }
   ],
