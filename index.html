@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DASH · Estrategia electoral</title>
 <meta name="description" content="DASH convierte los resultados oficiales de cada sección electoral en estrategia de campaña: dónde está el voto propio, dónde se disputa y dónde se defiende.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23d9b45f'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{--gu:#9f2241;--gu2:#c2365d;--gu3:#611232;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--gold:#d9b45f;--gold2:#f0d48f}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1100px 650px at 88% -8%,rgba(159,34,65,.38),transparent 62%),radial-gradient(800px 520px at -10% 40%,rgba(217,180,95,.07),transparent 60%),var(--bg);background-repeat:no-repeat}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1000px 700px at 100% 0%,rgba(159,34,65,.5),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(97,18,50,.32),transparent 70%),var(--bg);background-repeat:no-repeat}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px;text-decoration:none}
@@ -26,6 +26,18 @@ p{margin:0 0 14px}
 .lead{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:#d3d8e0;max-width:50ch}
 .mut{color:var(--mut)}
 b{color:#fff}
+/* marca */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:9;background:linear-gradient(90deg,var(--gu3),var(--gu) 45%,#e8c675)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .ico{width:30px;height:30px;flex:none}
+.brand b{display:block;font-weight:800;font-stretch:125%;letter-spacing:.24em;color:#e8c675;font-size:17px;line-height:1}
+.brand small{display:block;margin-top:4px;color:#e7859f;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:8.5px;font-stretch:115%;line-height:1}
+.brand.sm .ico{width:22px;height:22px}.brand.sm b{font-size:13px}
+.hero{position:relative}
+.hex{position:absolute;top:0;right:-120px;width:min(720px,70vw);height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+@media(max-width:860px){.hex{opacity:.45}}
+main{position:relative;z-index:0;overflow-x:clip}
+.card i{color:var(--gu2)}
 /* barra */
 header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -38,7 +50,7 @@ header nav a:hover{color:#fff}
 .btn.gh{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
 .btn.sm{min-height:40px;padding:0 18px;font-size:14px}
 /* portada */
-.hero{padding:96px 0 72px}
+.hero{padding-top:96px;padding-bottom:72px}
 .hero::before{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-bottom:30px;background:linear-gradient(90deg,var(--gu),var(--gold))}
 .hero .lead{margin-top:24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -75,18 +87,19 @@ section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
 .ways .btn{white-space:nowrap}
 footer{padding:34px 0 44px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){.three,.stats{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:26px}.four{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{padding:64px 0 52px}section{padding:56px 0}.contact{padding:24px}}
+@media(max-width:860px){.three,.stats{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:26px}.four{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{padding-top:64px;padding-bottom:52px}section{padding:56px 0}.contact{padding:24px}}
 @media(max-width:420px){.wrap{padding:0 20px}.cta .btn{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="mark" href="/">DASH</a>
+  <a class="brand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Estrategia electoral</small></span></a>
   <nav aria-label="Principal"><a href="#plataforma">Plataforma</a><a href="#metodo">Método</a><a href="#contacto">Contacto</a><a class="btn au sm" href="/analisis/">Ingresar</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
+  <svg class="hex" id="hex" aria-hidden="true"></svg>
   <div class="k">Estrategia electoral por sección</div>
   <h1>Decisiones de campaña con <span>datos oficiales</span>, sección por sección.</h1>
   <p class="lead">Convertimos los resultados oficiales de cada sección electoral en una estrategia concreta: dónde está el voto propio, dónde se disputa la elección y dónde hay que defenderla.</p>
@@ -141,6 +154,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span class="mark" style="font-size:13px">DASH</span><span>Estrategia electoral · Proveedor inscrito en el Registro Nacional de Proveedores del INE · © 2026</span></div></footer>
+<footer><div class="wrap"><span class="brand sm"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b></span></span><span>Estrategia electoral · Proveedor inscrito en el Registro Nacional de Proveedores del INE · © 2026</span></div></footer>
+<script>
+(function(){var el=document.getElementById('hex'),W=720,H=el.getBoundingClientRect().height||760,R=34,h=Math.sqrt(3)*R,seed=7,o='';
+el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('preserveAspectRatio','xMaxYMin slice');
+function rnd(){return(seed=(seed*16807)%2147483647)/2147483647}
+for(var c=-1;c*1.5*R<W+2*R;c++)for(var r=-1;r*h<H+h;r++){var cx=c*1.5*R,cy=r*h+(c%2?h/2:0),v=rnd();
+ var f=v>.965?'#f0d48f':v>.6?'#c2365d':v>.3?'#9f2241':'#611232',op=(.05+.22*v)*Math.max(0,1-cy/H*1.15),p='';
+ for(var a=0;a<6;a++){var an=Math.PI/3*a;p+=(cx+R*.92*Math.cos(an)).toFixed(1)+','+(cy+R*.92*Math.sin(an)).toFixed(1)+' '}
+ o+='<polygon points="'+p+'" fill="'+f+'" opacity="'+op.toFixed(2)+'"/>'}
+el.innerHTML=o})();
+</script>
 </body>
 </html>
