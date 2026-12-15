@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0}
+:root{--gu:#9f2241;--gu2:#c2365d;--gu3:#611232;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1200px 600px at 85% -10%,rgba(196,58,99,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(217,180,95,.10),transparent 60%),var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1100px 650px at 88% -8%,rgba(159,34,65,.42),transparent 62%),radial-gradient(700px 500px at 100% 55%,rgba(97,18,50,.30),transparent 65%),radial-gradient(900px 500px at -10% 10%,rgba(217,180,95,.10),transparent 60%),var(--bg)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 .mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px}
 h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;margin:0}
@@ -24,7 +24,7 @@ p{margin:0 0 14px}
 .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:#d3d8e0;max-width:46ch}
 .mut{color:var(--mut)}
 b,strong{color:#fff}
-section{padding:64px 0;border-top:1px solid var(--rule)}
+section{padding:64px 0;border-top:1px solid rgba(159,34,65,.45)}
 /* portada */
 .cover{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;padding:40px 0 48px;border:0}
 .cover .mid{margin:auto 0}
@@ -35,19 +35,21 @@ section{padding:64px 0;border-top:1px solid var(--rule)}
 .demo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;padding:22px 24px;border-radius:18px;background:var(--soft);border:1px solid rgba(217,180,95,.35)}
 .demo p{margin:0;color:#c9ced8;font-size:15px}
 .cover h1 span{color:var(--gold2)}
+.cover::before{content:"";display:block;height:5px;margin:-40px -28px 34px;background:linear-gradient(90deg,var(--gu3),var(--gu) 45%,var(--gold))}
+.k.gu{color:#e7859f}
 .cover .lead{margin-top:22px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.chip{border:1px solid rgba(217,180,95,.4);color:var(--gold2);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+.chip{border:1px solid rgba(194,54,93,.7);background:rgba(159,34,65,.28);color:#ffd9e2;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
 .cover .foot{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;gap:16px;flex-wrap:wrap}
 /* cifras */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 22px}
-.stat{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.stat{background:var(--soft);border:1px solid var(--rule);border-left:4px solid var(--gu);border-radius:18px;padding:22px}
 .stat b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;font-stretch:110%;line-height:1.05;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{display:block;margin-top:8px;color:#c9ced8;font-size:15px;line-height:1.45}
 /* pilares */
 .pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.pil div{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
-.pil i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;margin-bottom:12px}
+.pil div{background:var(--soft);border:1px solid var(--rule);border-top:3px solid var(--gu);border-radius:18px;padding:22px}
+.pil i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gu);color:#fff;font-weight:800;margin-bottom:12px}
 .pil p{color:#c9ced8;font-size:15px;margin:0}
 /* módulos */
 .mod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:start}
@@ -58,7 +60,7 @@ section{padding:64px 0;border-top:1px solid var(--rule)}
 .cap{font-size:13px;color:var(--mut);margin-top:8px}
 ul.ck{list-style:none;padding:0;margin:14px 0 0}
 ul.ck li{position:relative;padding-left:26px;margin:0 0 10px;color:#d3d8e0}
-ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--gu2)}
 .segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .seg{border-left:4px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14.5px;color:#c9ced8}
 .seg b{display:block;font-size:15.5px}
@@ -67,7 +69,7 @@ ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height
 .how div{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
 .how p{color:#c9ced8;font-size:15px;margin:0}
 /* oferta */
-.offer{background:linear-gradient(160deg,rgba(217,180,95,.12),rgba(196,58,99,.08) 60%,var(--soft));border:1px solid rgba(217,180,95,.35);border-radius:24px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.offer{background:linear-gradient(150deg,rgba(159,34,65,.55),rgba(97,18,50,.35) 55%,var(--soft));border:1px solid rgba(194,54,93,.6);border-radius:24px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
 .price{font-size:clamp(48px,7vw,72px);font-weight:800;font-stretch:112%;color:var(--gold2);line-height:1}
 .price small{font-size:18px;color:#d3d8e0;font-weight:700;display:block;margin-top:10px;letter-spacing:0}
 .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -85,6 +87,9 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
  .wrap{max-width:none;padding:0 15mm}
  section,.cover{min-height:0;height:279.4mm;padding:16mm 0 12mm;border:0;break-after:page;page-break-after:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
  .cover{justify-content:space-between}
+ .cover::before{margin:-16mm -15mm 10mm}
+ section,.cover{margin:0 -15mm;padding-left:15mm;padding-right:15mm;background:radial-gradient(160mm 120mm at 95% 0%,rgba(159,34,65,.38),transparent 70%),var(--bg)}
+ .cover{background:radial-gradient(200mm 170mm at 100% 0%,rgba(159,34,65,.55),transparent 70%),radial-gradient(140mm 120mm at 0% 100%,rgba(97,18,50,.45),transparent 70%),var(--bg)}
  h1{font-size:56px}h2{font-size:30px}.lead{font-size:17px}
  .stat b{font-size:29px}.price{font-size:60px}
  .mod,.mod.rev{grid-template-columns:minmax(0,1fr);gap:16px}.mod.rev .txt{order:0}
@@ -210,7 +215,7 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
   <h2>Toda la plataforma, toda la campaña.</h2>
   <div class="offer">
     <div>
-      <p class="lead" style="margin:0">Te mostramos tu municipio o tu distrito en una reunión de treinta minutos, y desde ese día tu equipo trabaja con él.</p>
+      <p class="lead" style="margin:0">Te entregamos tu municipio o tu distrito listo para usar, y desde ese día tu equipo trabaja con él.</p>
     </div>
     <div>
       <ul class="ck" style="margin-top:0">
@@ -222,9 +227,9 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
     </div>
   </div>
   <div class="demo">
-    <div><h3>Agenda una demo</h3><p>Treinta minutos, en persona o por videollamada, con los datos de tu municipio o distrito.</p></div>
+    <div><h3>Agenda una demo</h3><p>Una demostración por videollamada para que conozcas la plataforma y veas cómo funciona.</p></div>
     <div class="contact" style="margin-top:0">
-      <a class="btn g" href="https://wa.me/524421128509?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20la%20plataforma%20Estrategia%20Electoral%202027.">Agendar por WhatsApp</a>
+      <a class="btn g" href="https://wa.me/524421128509?text=Hola%2C%20quiero%20agendar%20una%20demo%20por%20videollamada%20de%20la%20plataforma%20Estrategia%20Electoral%202027.">Agendar por WhatsApp</a>
       <a class="btn o" href="mailto:hola@dashmexico.com?subject=Agendar%20demo%20%C2%B7%20Estrategia%20Electoral%202027">Agendar por correo</a>
     </div>
   </div>
@@ -233,7 +238,7 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
     <a class="btn o" href="mailto:hola@dashmexico.com">hola@dashmexico.com</a>
     <a class="btn o noprint" href="/analisis/">Ingresar a la plataforma</a>
   </div>
-  <p class="pr">Agenda tu demo por WhatsApp al <b>442 112 8509</b>. Si ya tienes tu clave, ingresa en <b>dashmexico.com/Estrategia2027</b>.</p>
+  <p class="pr">Agenda tu demo por videollamada escribiendo por WhatsApp al <b>442 112 8509</b>. Si ya tienes tu clave, ingresa en <b>dashmexico.com/Estrategia2027</b>.</p>
   <p class="note">Las proyecciones del simulador dependen de supuestos que tú puedes cambiar; no son una encuesta ni una garantía de resultado.</p>
 </section>
 
