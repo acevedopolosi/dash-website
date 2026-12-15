@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0c10">
-<title>DASH · Inteligencia electoral</title>
+<title>DASH · Estrategia Electoral 2027</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0;--card:linear-gradient(180deg,#131824 0%,#0e121a 100%)}
@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer}
 #login{min-height:100vh;display:grid;place-items:center;padding:24px}
 #f{width:min(100%,420px);display:grid;gap:14px;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:clamp(26px,5vw,40px);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.04)}
 #f .mark{font-size:20px}
-#f h1{font-stretch:112%;font-weight:800;font-size:clamp(26px,5vw,32px);line-height:1.1;margin:6px 0 0;letter-spacing:-.02em}
+#f h1{font-stretch:112%;font-weight:800;font-size:clamp(26px,5vw,32px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
 #f p{margin:0 0 6px;color:var(--mut)}
 #f label{font-weight:600;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 #k{font:inherit;font-size:26px;font-weight:700;letter-spacing:.35em;text-align:center;text-transform:uppercase;min-height:60px;padding:8px 12px;border:1px solid #2e3546;border-radius:14px;background:#0d1118;color:var(--ink);width:100%}
@@ -81,13 +81,11 @@ button{font:inherit;cursor:pointer}
 <main id="login">
   <form id="f" autocomplete="off">
     <div class="mark">DASH</div>
-    <h1>Inteligencia electoral 2027</h1>
-    <p>Material de uso reservado. Ingresa la clave que te fue asignada.</p>
+    <h1>Estrategia Electoral 2027</h1>
     <label for="k">Clave de acceso</label>
-    <input id="k" name="k" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="•••••" maxlength="8" required>
+    <input id="k" name="k" type="password" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" required>
     <button id="b" type="submit">Entrar</button>
     <div id="err" role="alert"></div>
-    <div class="foot">Querétaro · resultados oficiales por sección 2015–2024</div>
   </form>
 </main>
 <div id="home" hidden>
