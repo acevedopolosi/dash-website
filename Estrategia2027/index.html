@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DASH · Estrategia Electoral 2027</title>
+<meta name="description" content="Plataforma de inteligencia electoral por sección para las campañas de Querétaro 2027.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1200px 600px at 85% -10%,rgba(196,58,99,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(217,180,95,.10),transparent 60%),var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px}
+.k{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
+.lead{font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:#d3d8e0;max-width:46ch}
+.mut{color:var(--mut)}
+b,strong{color:#fff}
+section{padding:64px 0;border-top:1px solid var(--rule)}
+/* portada */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;padding:40px 0 48px;border:0}
+.cover .mid{margin:auto 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.btn.in{min-height:42px;padding:0 22px}
+.cover .contact{margin-top:28px}
+.pr{display:none}
+.cover h1 span{color:var(--gold2)}
+.cover .lead{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid rgba(217,180,95,.4);color:var(--gold2);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+.cover .foot{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;gap:16px;flex-wrap:wrap}
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 22px}
+.stat{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.stat b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;font-stretch:110%;line-height:1.05;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{display:block;margin-top:8px;color:#c9ced8;font-size:15px;line-height:1.45}
+/* pilares */
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.pil div{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.pil i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;margin-bottom:12px}
+.pil p{color:#c9ced8;font-size:15px;margin:0}
+/* módulos */
+.mod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:start}
+.mod.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.mod.rev .txt{order:2}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);margin-top:8px}
+ul.ck{list-style:none;padding:0;margin:14px 0 0}
+ul.ck li{position:relative;padding-left:26px;margin:0 0 10px;color:#d3d8e0}
+ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.seg{border-left:4px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14.5px;color:#c9ced8}
+.seg b{display:block;font-size:15.5px}
+/* cómo trabajamos */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.how div{background:var(--soft);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.how p{color:#c9ced8;font-size:15px;margin:0}
+/* oferta */
+.offer{background:linear-gradient(160deg,rgba(217,180,95,.12),rgba(196,58,99,.08) 60%,var(--soft));border:1px solid rgba(217,180,95,.35);border-radius:24px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.price{font-size:clamp(48px,7vw,72px);font-weight:800;font-stretch:112%;color:var(--gold2);line-height:1}
+.price small{font-size:18px;color:#d3d8e0;font-weight:700;display:block;margin-top:10px;letter-spacing:0}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15.5px}
+.btn.g{background:linear-gradient(180deg,#f0d48f,#d9b45f);color:#1a1405}
+.btn.o{border:1px solid rgba(217,180,95,.5);color:var(--gold2)}
+.note{font-size:13px;color:var(--mut);margin-top:26px;max-width:80ch}
+footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media screen and (max-width:760px){.stats,.pil{grid-template-columns:minmax(0,1fr)}.mod,.mod.rev,.offer,.how{grid-template-columns:minmax(0,1fr)}.mod.rev .txt{order:0}.segs{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.offer{padding:26px}}
+/* impresión: carta, una sección por página */
+@page{size:letter;margin:0}
+@media print{
+ body{background:var(--bg);font-size:12.5px}
+ .wrap{max-width:none;padding:0 15mm}
+ section,.cover{min-height:0;height:279.4mm;padding:16mm 0 12mm;border:0;break-after:page;page-break-after:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+ .cover{justify-content:space-between}
+ h1{font-size:56px}h2{font-size:30px}.lead{font-size:17px}
+ .stat b{font-size:29px}.price{font-size:60px}
+ .mod,.mod.rev{grid-template-columns:minmax(0,1fr);gap:16px}.mod.rev .txt{order:0}
+ .shot{box-shadow:none}
+ .noprint,.btn.in{display:none!important}
+ .pr{display:block;margin-top:18px;color:#d3d8e0}
+ .segs{gap:8px}.seg{padding:8px 12px}
+ ul.ck li{margin-bottom:6px}
+ footer{display:none}
+ a{color:inherit}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="cover">
+  <div class="top"><div class="mark">DASH</div><a class="btn g in" href="/analisis/">Ingresar</a></div>
+  <div class="mid">
+    <div class="k">Estrategia Electoral 2027 · Querétaro</div>
+    <h1>Tu territorio,<br><span>sección por sección.</span></h1>
+    <p class="lead">Una plataforma para que tu campaña sepa dónde están sus votos, a quién sacar a votar, dónde disputar y dónde cuidar cada casilla.</p>
+    <div class="chips"><span class="chip">Análisis</span><span class="chip">Simulador</span><span class="chip">Territorio</span></div>
+    <div class="contact noprint"><a class="btn g" href="/analisis/">Ingresar a la plataforma</a><a class="btn o" href="#contacto">Solicitar acceso</a></div>
+  </div>
+  <div class="foot"><span>Resultados oficiales INE e IEEQ 2015–2024 · Datos del INEGI</span><span>dashmexico.com/Estrategia2027</span></div>
+</header>
+
+<section>
+  <div class="k">El reto</div>
+  <h2>2027 no tiene elección presidencial.</h2>
+  <p class="lead">En 2024 la presidencial llevó a mucha gente a votar, y buena parte votó por Morena. En 2027 esa gente no tiene la misma razón para salir.</p>
+  <div class="stats">
+    <div class="stat"><b>52% → 64%</b><span>Participación en Querétaro: 2021, sin presidencial, frente a 2024.</span></div>
+    <div class="stat"><b>112,513</b><span>Personas en el estado que en 2024 votaron por Sheinbaum y no por Morena, PT y PVEM en la diputación local del mismo día.</span></div>
+    <div class="stat"><b>1,090</b><span>Secciones electorales vigentes. En cada una, la situación es distinta.</span></div>
+  </div>
+  <p>Ganar en 2027 no depende solo de convencer. Depende de saber <b>a quién sacar a votar, a quién recuperar, dónde se decide la elección y dónde no conviene gastar</b>. Eso se responde sección por sección, con datos.</p>
+</section>
+
+<section>
+  <div class="k">La plataforma</div>
+  <h2>Una herramienta para usar toda la campaña, no un informe que se queda en un cajón.</h2>
+  <p class="lead">Cada campaña recibe una clave personal y ve solo su territorio: su municipio o su distrito, con su mapa, sus cifras y sus listas.</p>
+  <div class="pil">
+    <div><i>1</i><h3>Análisis</h3><p>Un diagnóstico escrito de tu territorio: cómo llegó hasta aquí, dónde se gana y se pierde, qué riesgo trae 2027 y qué hacer, en orden de prioridad.</p></div>
+    <div><i>2</i><h3>Simulador</h3><p>Pruebas escenarios y ves el resultado al instante: qué pasa si baja la participación, si crece MC o si el candidato del PAN es más fuerte.</p></div>
+    <div><i>3</i><h3>Territorio</h3><p>Las listas de secciones para cada acción de campaña, con mapa y descarga en Excel, listas para entregarlas a tus coordinadores.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="mod">
+    <div class="txt">
+      <div class="k">1 · Análisis</div>
+      <h2>Tu situación, explicada.</h2>
+      <p>Un diagnóstico de ocho apartados redactado con los datos de tu territorio, más cuatro módulos interactivos para explorarlo:</p>
+      <ul class="ck">
+        <li><b>Trayectoria:</b> cómo ha votado tu territorio en diez elecciones, de 2015 a 2024.</li>
+        <li><b>Voto cruzado:</b> dónde la gente votó por Sheinbaum y no por la candidatura local.</li>
+        <li><b>Participación:</b> cuántos votos dependen de que regrese la gente de 2024.</li>
+        <li><b>Perfil:</b> quién vota por quién según datos del INEGI, para elegir mensaje y canal.</li>
+      </ul>
+    </div>
+    <div><div class="shot"><img src="/Estrategia2027/img/trayectoria.jpg" alt="Módulo de trayectoria electoral con gráfica de votación y mapa por sección"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="mod rev">
+    <div class="txt">
+      <div class="k">2 · Simulador</div>
+      <h2>Prueba el 2027 antes de que llegue.</h2>
+      <p>Cada sección se calcula por separado y se suma. Mueves un control y el resultado cambia al instante.</p>
+      <ul class="ck">
+        <li>Participación: como 2021, como 2024 o en medio.</li>
+        <li>Crecimiento de MC, medido según a quién le quita votos en cada zona.</li>
+        <li>Arrastre de cada candidatura y crecimiento del padrón.</li>
+        <li>Escenarios listos: supuestos base, como 2024 y como 2021.</li>
+      </ul>
+      <p class="mut">Es una proyección con supuestos explícitos, no una encuesta: sirve para ver qué te mueve más el resultado.</p>
+    </div>
+    <div><div class="shot"><img src="/Estrategia2027/img/simulador.jpg" alt="Simulador con controles y resultado estimado por partido"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="mod">
+    <div class="txt">
+      <div class="k">3 · Territorio</div>
+      <h2>Qué hacer en cada sección.</h2>
+      <p>Con base solo en lo que ya pasó en las urnas, cada sección queda en una acción de campaña:</p>
+      <div class="segs">
+        <div class="seg" style="--c:#9b1d3f"><b>Movilizar bastiones</b>Votos propios que hay que sacar a votar.</div>
+        <div class="seg" style="--c:#7b3fa0"><b>Recuperar votos Sheinbaum</b>Simpatizantes que no votaron por la candidatura local.</div>
+        <div class="seg" style="--c:#e4002b"><b>Disputar bisagras</b>Secciones donde se gana o se pierde.</div>
+        <div class="seg" style="--c:#5c7a99"><b>Defensa del voto</b>Bastiones del PAN: no gastar, pero cubrir cada casilla.</div>
+      </div>
+      <p style="margin-top:16px">Cada lista se descarga en Excel con secciones vigentes, padrón, votos en juego y perfil de la población, y trae sugerencias de canal y mensaje.</p>
+    </div>
+    <div>
+      <div class="shot"><img src="/Estrategia2027/img/territorio.jpg" alt="Territorio: secciones para recuperar votos Sheinbaum con mapa y perfil"></div>
+      <div class="shot" style="margin-top:14px"><img src="/Estrategia2027/img/defensa.jpg" alt="Defensa del voto: bastiones del PAN y casillas por cubrir"></div>
+      <p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Cómo trabajamos</div>
+  <h2>Hecha para tu campaña, con datos oficiales.</h2>
+  <div class="how">
+    <div><h3>Solo tu territorio</h3><p>Entras con una clave personal desde el teléfono o la computadora. La información viaja cifrada y solo se abre con tu clave.</p></div>
+    <div><h3>Fuentes oficiales</h3><p>Resultados por sección del INE y del IEEQ de 2015 a 2024 y datos del INEGI, en la misma geografía para poder comparar.</p></div>
+    <div><h3>Lista para tu equipo</h3><p>Las listas por sección se descargan y se reparten a coordinadores de zona. No hace falta saber de estadística para usarla.</p></div>
+    <div><h3>Acompañamiento</h3><p>Te explicamos los resultados a ti y a tu equipo cuando lo necesites, y te ayudamos a convertirlos en decisiones de campaña.</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="k">La propuesta</div>
+  <h2>Toda la plataforma, toda la campaña.</h2>
+  <div class="offer">
+    <div>
+      <p class="lead" style="margin:0">Te mostramos tu municipio o tu distrito en una reunión de treinta minutos, y desde ese día tu equipo trabaja con él.</p>
+    </div>
+    <div>
+      <ul class="ck" style="margin-top:0">
+        <li>Acceso con clave personal a toda la plataforma de tu municipio o distrito.</li>
+        <li>Listas por sección descargables para tu equipo.</li>
+        <li>Acompañamiento cuando lo necesites.</li>
+        <li>Actualizaciones durante la campaña.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="contact">
+    <a class="btn g" href="https://wa.me/524421128509">WhatsApp 442 112 8509</a>
+    <a class="btn o" href="mailto:hola@dashmexico.com">hola@dashmexico.com</a>
+    <a class="btn o noprint" href="/analisis/">Ingresar a la plataforma</a>
+  </div>
+  <p class="pr">Si ya tienes tu clave, ingresa en <b>dashmexico.com/Estrategia2027</b>.</p>
+  <p class="note">Las proyecciones del simulador dependen de supuestos que tú puedes cambiar; no son una encuesta ni una garantía de resultado.</p>
+</section>
+
+</div>
+
+<footer class="wrap"><span class="mark">DASH</span><span>Estrategia Electoral 2027 · dashmexico.com/Estrategia2027</span><a class="btn o" href="/analisis/">Ingresar</a></footer>
+</body>
+</html>
