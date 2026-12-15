@@ -1,431 +1,126 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio | DASH México</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* ========================================================
-           VARIABLES Y RESET PREMIUM
-        ======================================================== */
-        :root { 
-            --turquesa: #00735E; 
-            --cian: #828EC3; 
-            --marron: #6A3F28; 
-            --blanco: #FFFFFF; 
-            --gris-fondo: #F9FAFB;
-            --oscuro: #0B1311;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        body { background-color: var(--gris-fondo); color: #333; overflow-x: hidden; }
-
-        /* ========================================================
-           HEADER GLASSMORPHISM Y MENÚ HAMBURGUESA
-        ======================================================== */
-        header { 
-            background: rgba(255, 255, 255, 0.85); 
-            padding: 15px 6%; 
-            position: fixed; 
-            width: 100%;
-            top: 0; 
-            z-index: 1000; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            backdrop-filter: blur(15px); 
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .logo-container { display: flex; align-items: center; text-decoration: none; z-index: 1001; }
-        .logo-img { height: 40px; margin-right: 15px; }
-        .logo-text { font-weight: 700; color: var(--turquesa); font-size: 1.2rem; letter-spacing: 1px; }
-        
-        nav { display: flex; align-items: center; }
-        nav a { 
-            text-decoration: none; color: #555; margin-left: 35px; 
-            font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; 
-        }
-        nav a:hover, nav a.active { color: var(--turquesa); }
-
-        /* Botón de Menú Móvil (Oculto en PC) */
-        .menu-btn {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 21px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-        .menu-btn span {
-            display: block; width: 100%; height: 3px;
-            background-color: var(--turquesa); border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        /* ========================================================
-           HERO SECTION
-        ======================================================== */
-        .hero { 
-            position: relative;
-            min-height: 80vh; 
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(to bottom, rgba(11, 19, 17, 0.6), rgba(0, 115, 94, 0.7)), url('fondohero.jpg') center/cover no-repeat;
-            background-attachment: fixed;
-            color: var(--blanco);
-            padding: 120px 5% 80px 5%;
-        }
-        .hero-content {
-            max-width: 1000px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 1;
-        }
-
-        .hero-logo-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 40px;
-        }
-        .hero-main-logo {
-            max-width: 550px; 
-            width: 100%;
-            display: block;
-            filter: none; 
-        }
-
-        .hero h2 { 
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 400; 
-            margin-bottom: 25px; 
-            letter-spacing: 1px; 
-        }
-        .hero p { 
-            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-            line-height: 1.8; 
-            font-weight: 300; 
-            opacity: 0.95; 
-            max-width: 800px;
-        }
-
-        /* ========================================================
-           ECOSISTEMA (DISEÑO SIMÉTRICO Y DINÁMICO)
-        ======================================================== */
-        .ecosistema-section {
-            padding: 120px 0;
-            background-color: var(--gris-fondo);
-        }
-        .ecosistema-title {
-            text-align: center;
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            color: var(--oscuro);
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 80px;
-        }
-
-        .ecosistema-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            max-width: 1300px;
-            margin: 0 auto;
-            gap: 60px;
-            padding: 0 5%;
-        }
-
-        .pilar-card {
-            background: var(--blanco);
-            border-radius: 40px;
-            padding: 60px 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            position: relative;
-            overflow: hidden; 
-            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
-            border: 1px solid rgba(0,0,0,0.02);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pilar-card:hover { transform: translateY(-20px) scale(1.02); }
-        .pilar-card.consultoria:hover { box-shadow: 0 40px 80px rgba(0, 115, 94, 0.15); }
-        .pilar-card.ac:hover { box-shadow: 0 40px 80px rgba(106, 63, 40, 0.15); }
-
-        .pilar-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 8px; }
-        .pilar-card.consultoria::before { background: linear-gradient(90deg, var(--turquesa), var(--cian)); }
-        .pilar-card.ac::before { background: linear-gradient(90deg, var(--marron), #8a573b); }
-
-        .pilar-etiqueta {
-            font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px;
-            font-weight: 600; margin-bottom: 15px; display: block;
-        }
-        .consultoria .pilar-etiqueta { color: var(--turquesa); }
-        .ac .pilar-etiqueta { color: var(--marron); }
-
-        .pilar-card h3 { font-size: 2.5rem; color: var(--oscuro); margin-bottom: 25px; font-weight: 700; }
-        .pilar-card p.desc { font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 35px; }
-
-        .pilar-lista { list-style: none; margin-bottom: 40px; flex-grow: 1; }
-        .pilar-lista li { position: relative; padding-left: 35px; margin-bottom: 15px; font-size: 1.05rem; color: #444; line-height: 1.6; }
-        .pilar-lista li::before { content: "✦"; position: absolute; left: 0; top: 2px; font-size: 1.2rem; }
-        .consultoria .pilar-lista li::before { color: var(--turquesa); }
-        .ac .pilar-lista li::before { color: var(--marron); }
-
-        .btn-link {
-            font-size: 1.1rem; font-weight: 600; text-decoration: none; display: inline-flex;
-            align-items: center; padding: 15px 30px; border-radius: 50px; border: 2px solid;
-            transition: all 0.3s ease; align-self: flex-start;
-        }
-        .consultoria .btn-link { color: var(--turquesa); border-color: var(--turquesa); }
-        .consultoria .btn-link:hover { background-color: var(--turquesa); color: var(--blanco); }
-        .ac .btn-link { color: var(--marron); border-color: var(--marron); }
-        .ac .btn-link:hover { background-color: var(--marron); color: var(--blanco); }
-
-        /* ========================================================
-           CONTACTO 
-        ======================================================== */
-        .contacto-wrapper { background-color: var(--oscuro); padding: 150px 6% 100px 6%; position: relative; }
-        .contacto-container { max-width: 1200px; margin: 0 auto; display: flex; gap: 80px; align-items: center; }
-
-        .contacto-info { flex: 1; color: var(--blanco); }
-        .contacto-info h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1px; }
-        .contacto-info p { font-size: 1.1rem; color: #A0AAB2; line-height: 1.8; margin-bottom: 50px; }
-        
-        .info-dato { margin-bottom: 25px; }
-        .info-dato span { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--turquesa); margin-bottom: 5px; }
-        .info-dato a, .info-dato p.texto-dato { font-size: 1.2rem; color: var(--blanco); text-decoration: none; font-weight: 500; }
-
-        .contacto-form-card {
-            flex: 1; background: var(--blanco); padding: 60px 50px; border-radius: 30px;
-            box-shadow: 0 -20px 80px rgba(0,0,0,0.5); transform: translateY(-80px); 
-        }
-        
-        .form-group { margin-bottom: 25px; }
-        .form-label { display: block; font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 10px; }
-        .form-input {
-            width: 100%; padding: 18px 20px; border: 1px solid #E5E7EB; border-radius: 12px;
-            font-size: 1rem; background: #F9FAFB; transition: all 0.3s ease;
-        }
-        .form-input:focus { outline: none; border-color: var(--turquesa); background: var(--blanco); box-shadow: 0 0 0 4px rgba(0, 115, 94, 0.1); }
-        textarea.form-input { resize: vertical; min-height: 140px; }
-
-        .btn-submit {
-            background-color: var(--turquesa); color: var(--blanco); border: none; padding: 20px;
-            width: 100%; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease;
-        }
-        .btn-submit:hover { background-color: var(--oscuro); }
-
-        footer { background: var(--oscuro); color: #666; text-align: center; padding: 30px 6%; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
-
-        /* ========================================================
-           RESPONSIVO (MÓVILES Y TABLETAS)
-        ======================================================== */
-        @media (max-width: 1024px) {
-            .ecosistema-grid { grid-template-columns: 1fr; }
-            .contacto-container { flex-direction: column; }
-            .contacto-form-card { transform: translateY(0); width: 100%; padding: 40px; }
-            .contacto-wrapper { padding-top: 80px; }
-        }
-        
-        @media (max-width: 768px) {
-            header { padding: 15px 5%; }
-            
-            .menu-btn { display: flex; }
-            nav {
-                position: absolute; top: 100%; left: 0; width: 100%;
-                background: rgba(255, 255, 255, 0.98);
-                flex-direction: column; padding: 0;
-                max-height: 0; overflow: hidden;
-                transition: max-height 0.4s ease, padding 0.4s ease;
-                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
-            }
-            nav.open { max-height: 400px; padding: 20px 0; }
-            nav a { margin: 15px 0; font-size: 1.1rem; }
-            
-            .menu-btn.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-            .menu-btn.open span:nth-child(2) { opacity: 0; }
-            .menu-btn.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-
-            .hero { 
-                padding-top: 150px; 
-                background: linear-gradient(to bottom, rgba(11, 19, 17, 0.4), rgba(0, 115, 94, 0.6)), url('fondohero.jpg') center/cover no-repeat !important;
-                background-attachment: scroll !important;
-            }
-            
-            .hero-main-logo { max-width: 90%; }
-            .ecosistema-section { padding: 80px 0; }
-            .pilar-card { padding: 40px 30px; border-radius: 30px; }
-            .contacto-form-card { padding: 30px 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | DASH México</title>
+<meta name="description" content="DASH México: consultoría ambiental y ESG junto con una asociación civil de impacto social. Un ecosistema híbrido en Querétaro.">
+<meta name="theme-color" content="#050d0b">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="cursor-glow"></div>
+<header class="nav" id="top">
+  <a href="index.html" class="brand" aria-label="DASH México, inicio"><img src="logo.png" alt=""><b>DASH<em>MÉXICO</em></b></a>
+  <nav class="links" aria-label="Principal"><a href="index.html" class="active">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html" class="pill">Contáctanos</a></nav>
+  <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="sheet" aria-label="Menú móvil"><a href="index.html" class="active">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contáctanos</a></nav>
 
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="logo.png" alt="Logo DASH" class="logo-img">
-            <div class="logo-text">DASH MÉXICO</div>
-        </a>
-        <div class="menu-btn" id="mobile-menu-btn">
-            <span></span>
-            <span></span>
-            <span></span>
+<main>
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Paisaje verde de Querétaro"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">Desarrollo Ambiental, Social y Humano</span>
+    <h1 class="display" data-split>Llevando la consultoría a <span class="grad">otro nivel.</span></h1>
+    <div class="hero-foot">
+      <div>
+        <p class="lead rv" style="--d:.25s">En un entorno cada vez más exigente, las organizaciones que trascienden son aquellas capaces de alinear sus objetivos con los grandes retos sociales y ambientales de nuestro tiempo.</p>
+        <div class="hero-cta rv" style="--d:.4s">
+          <a href="#ecosistema" class="btn">Conoce el ecosistema <span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="contacto.html" class="btn ghost">Hablemos <span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
-        <nav id="mobile-nav">
-            <a href="index.html" class="active">Inicio</a>
-            <a href="quienes-somos.html">Quiénes somos</a>
-            <a href="consultoria.html">Consultoría</a>
-            <a href="ac.html">DASH A.C.</a>
-            <a href="contacto.html">Contáctanos</a>
-        </nav>
-    </header>
+      </div>
+      <div class="chips rv" style="--d:.55s">
+        <div class="chip"><b>Consultoría</b>Precisión técnica</div>
+        <div class="chip"><b>A.C.</b>Impacto en territorio</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">Desliza</div>
+</section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-logo-wrapper">
-                <img src="logodashmexico.png" alt="DASH México" class="hero-main-logo">
-            </div>
-            <h2>Llevando la consultoría a otro nivel.</h2>
-            <p>En un entorno cada vez más exigente, las organizaciones que trascienden son aquellas capaces de alinear sus objetivos con los grandes retos sociales y ambientales de nuestro tiempo.</p>
-        </div>
-    </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-t"><span>ISO 14001</span><span>ISO 26000</span><span>ISO 50001</span><span>ISO 20121</span><span>GRI</span><span>SASB</span><span>ESG</span><span>DC3</span><span>Huella de carbono</span><span>Economía circular</span><span>ISO 14001</span><span>ISO 26000</span><span>ISO 50001</span><span>ISO 20121</span><span>GRI</span><span>SASB</span><span>ESG</span><span>DC3</span><span>Huella de carbono</span><span>Economía circular</span></div></div>
 
-    <section class="ecosistema-section">
-        <h2 class="ecosistema-title">Nuestro Ecosistema Híbrido</h2>
-        
-        <div class="ecosistema-grid">
-            
-            <div class="pilar-card consultoria">
-                <span class="pilar-etiqueta">Precisión Técnica</span>
-                <h3>DASH Consultoría</h3>
-                <p class="desc">Transformamos la complejidad normativa en tu mayor ventaja competitiva. Brindamos certeza técnica e institucional para blindar y potenciar las operaciones de tu organización.</p>
-                <ul class="pilar-lista">
-                    <li>Sistemas de gestión y normas ISO (14001, 26000, 50001, 20121).</li>
-                    <li>Auditorías ambientales y evaluación de impacto.</li>
-                    <li>Estrategia corporativa y reportes ESG (GRI, SASB).</li>
-                    <li>Capacitación oficial DC3 y desarrollo organizacional.</li>
-                </ul>
-                <a href="consultoria.html" class="btn-link">Explorar servicios</a>
-            </div>
+<section class="sec" id="ecosistema">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">Nuestro ecosistema híbrido</span>
+      <h2 class="h2" data-split>Dos fuerzas. Un mismo propósito.</h2>
+    </div>
+    <div class="eco">
+      <article class="glass pilar c rv">
+        <div class="glow"></div>
+        <div class="num"><span>01</span><span>Precisión técnica</span></div>
+        <h3>DASH <span class="grad">Consultoría</span></h3>
+        <p class="d">Transformamos la complejidad normativa en tu mayor ventaja competitiva. Brindamos certeza técnica e institucional para blindar y potenciar las operaciones de tu organización.</p>
+        <ul>
+          <li>Sistemas de gestión y normas ISO (14001, 26000, 50001, 20121).</li>
+          <li>Auditorías ambientales y evaluación de impacto.</li>
+          <li>Estrategia corporativa y reportes ESG (GRI, SASB).</li>
+          <li>Capacitación oficial DC3 y desarrollo organizacional.</li>
+        </ul>
+        <a href="consultoria.html" class="btn ghost">Explorar servicios <span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="glass pilar a rv" style="--d:.15s">
+        <div class="glow"></div>
+        <div class="num"><span>02</span><span>Impacto social</span></div>
+        <h3>DASH <span class="grad-cobre">A.C.</span></h3>
+        <p class="d">Nuestra fuerza operativa en territorio. Ejecutamos proyectos diseñados para transformar realidades concretas, con la capacidad legal de emitir comprobantes fiscales deducibles.</p>
+        <ul>
+          <li>Proyectos de educación y niñez vulnerable.</li>
+          <li>Regeneración ecosistémica y reforestación.</li>
+          <li>Diseño e instalación de infraestructura verde urbana.</li>
+          <li>Vinculación comunitaria y alianzas estratégicas.</li>
+        </ul>
+        <a href="ac.html" class="btn ghost">Conocer programas <span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+    </div>
+  </div>
+</section>
 
-            <div class="pilar-card ac">
-                <span class="pilar-etiqueta">Impacto Social</span>
-                <h3>DASH A.C.</h3>
-                <p class="desc">Nuestra fuerza operativa en territorio. Ejecutamos proyectos diseñados para transformar realidades concretas, con la capacidad legal de emitir comprobantes fiscales deducibles.</p>
-                <ul class="pilar-lista">
-                    <li>Proyectos de educación y niñez vulnerable.</li>
-                    <li>Regeneración ecosistémica y reforestación.</li>
-                    <li>Diseño e instalación de infraestructura verde urbana.</li>
-                    <li>Vinculación comunitaria y alianzas estratégicas.</li>
-                </ul>
-                <a href="ac.html" class="btn-link">Conocer programas</a>
-            </div>
 
-        </div>
-    </section>
+<section class="sec" id="contacto">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="eyebrow rv">Contacto</span>
+        <h2 class="h2" data-split>Comencemos <span class="grad">un proyecto.</span></h2>
+        <p class="lead rv" style="margin-bottom:40px">Ya sea para un requerimiento de cumplimiento normativo o una iniciativa de alto impacto social, nuestro equipo multidisciplinario está listo para diseñar la estrategia correcta.</p>
+        <div class="rv"><div class="dato"><small>Llámanos</small><a href="tel:4423835199">(442) 383 5199</a></div>
+<div class="dato"><small>Escríbenos</small><a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></div>
+<div class="dato"><small>Visítanos</small><p>Querétaro, México</p></div></div>
+      </div>
+      <form class="glass form rv" action="https://formspree.io/f/mvzlrgjp" method="POST" data-ajax>
+  <h3>Envíanos un mensaje</h3>
+  <div class="fg"><input type="text" name="nombre" id="f-n" placeholder=" " required><label for="f-n">Nombre completo</label></div>
+  <div class="fg"><input type="email" name="correo" id="f-c" placeholder=" " required><label for="f-c">Correo electrónico</label></div>
+  <div class="fg"><textarea name="mensaje" id="f-m" placeholder=" " required></textarea><label for="f-m">¿En qué podemos apoyarte?</label></div>
+  <button type="submit" class="btn"><span class="lbl">Enviar mensaje</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  <p class="status" role="status"></p>
+</form>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section class="contacto-wrapper">
-        <div class="contacto-container">
-            
-            <div class="contacto-info">
-                <h2>Comencemos<br>un proyecto.</h2>
-                <p>Ya sea para un requerimiento de cumplimiento normativo o una iniciativa de alto impacto social, nuestro equipo multidisciplinario está listo para diseñar la estrategia correcta.</p>
-                
-                <div class="info-dato">
-                    <span>Llámanos</span>
-                    <a href="tel:4423835199">(442) 383 5199</a>
-                </div>
-                <div class="info-dato">
-                    <span>Escríbenos</span>
-                    <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a>
-                </div>
-                <div class="info-dato">
-                    <span>Visítanos</span>
-                    <p class="texto-dato">Querétaro, México.</p>
-                </div>
-            </div>
-
-            <div class="contacto-form-card">
-                <form id="dash-contacto" action="https://formspree.io/f/mvzlrgjp" method="POST">
-                    <div class="form-group">
-                        <label class="form-label">Nombre completo</label>
-                        <input type="text" name="nombre" class="form-input" placeholder="Ej. Ana Pérez" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Correo electrónico</label>
-                        <input type="email" name="correo" class="form-input" placeholder="ana@empresa.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">¿En qué podemos apoyarte?</label>
-                        <textarea name="mensaje" class="form-input" placeholder="Cuéntanos brevemente sobre tus necesidades..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit" id="btn-enviar">Enviar mensaje</button>
-                    <p id="form-status" style="margin-top: 15px; font-weight: 600; text-align: center; display: none; font-size: 1rem;"></p>
-                </form>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 DASH México. Todos los derechos reservados.</p>
-    </footer>
-
-    <script>
-        // Funcionalidad del Menú Móvil
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const nav = document.getElementById('mobile-nav');
-
-        menuBtn.addEventListener('click', () => {
-            menuBtn.classList.toggle('open');
-            nav.classList.toggle('open');
-        });
-
-        // Funcionalidad de envío sin salir de la página (AJAX)
-        var form = document.getElementById("dash-contacto");
-        var statusMessage = document.getElementById("form-status");
-        var btnSubmit = document.getElementById("btn-enviar");
-
-        form.addEventListener("submit", async function(event) {
-            event.preventDefault(); // Evita que abra Formspree en otra ventana
-            
-            // Estado de "Cargando"
-            btnSubmit.innerHTML = "Enviando...";
-            btnSubmit.style.opacity = "0.7";
-            statusMessage.style.display = "none";
-
-            var data = new FormData(event.target);
-            fetch(event.target.action, {
-                method: form.method,
-                body: data,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    statusMessage.style.display = "block";
-                    statusMessage.style.color = "var(--turquesa)";
-                    statusMessage.innerHTML = "¡Gracias! Tu mensaje ha sido enviado exitosamente :)";
-                    form.reset(); // Limpia los campos
-                } else {
-                    statusMessage.style.display = "block";
-                    statusMessage.style.color = "#d9534f";
-                    statusMessage.innerHTML = "Oops! Hubo un problema al enviar tu mensaje.";
-                }
-                btnSubmit.innerHTML = "Enviar mensaje";
-                btnSubmit.style.opacity = "1";
-            }).catch(error => {
-                statusMessage.style.display = "block";
-                statusMessage.style.color = "#d9534f";
-                statusMessage.innerHTML = "Oops! Revisa tu conexión a internet.";
-                btnSubmit.innerHTML = "Enviar mensaje";
-                btnSubmit.style.opacity = "1";
-            });
-        });
-    </script>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-big">Desarrollo<br><span class="grad">ambiental, social<br>y humano.</span></div>
+      <nav class="f-links" aria-label="Pie">
+        <a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="f-bot"><span>&copy; 2026 DASH México. Todos los derechos reservados.</span><span>Querétaro, México · hola@dashmexico.com</span></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
 </body>
 </html>

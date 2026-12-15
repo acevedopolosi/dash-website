@@ -1,194 +1,62 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto | DASH México</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --turquesa: #00735E; --cian: #828EC3; --marron: #6A3F28; --blanco: #FFFFFF; --gris-fondo: #f8f9fa; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        
-        /* HEADER */
-        header { 
-            background: var(--blanco); padding: 10px 5%; position: sticky; top: 0; z-index: 1000; 
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .logo-container { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 50px; margin-right: 12px; }
-        .logo-text { font-weight: 700; color: var(--turquesa); font-size: 1.2rem; }
-        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
-        nav a:hover, nav a.active { color: var(--turquesa); font-weight: 600; }
-
-        /* CONTENEDOR PRINCIPAL */
-        .contacto-wrapper {
-            background: var(--gris-fondo);
-            min-height: calc(100vh - 140px);
-            padding: 80px 10%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .contacto-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            background: var(--blanco);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            width: 100%;
-            max-width: 1100px;
-        }
-
-        /* PANEL DE INFORMACIÓN (IZQUIERDA) */
-        .info-panel {
-            background: linear-gradient(135deg, var(--turquesa) 0%, #004d3f 100%);
-            color: var(--blanco);
-            padding: 60px 50px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .info-panel h2 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; }
-        .info-panel p.subtitulo { font-size: 1.1rem; margin-bottom: 50px; font-weight: 300; opacity: 0.9; line-height: 1.6; }
-        
-        .info-item { display: flex; align-items: center; margin-bottom: 30px; }
-        .info-icon { 
-            font-size: 1.5rem; margin-right: 20px; background: rgba(255,255,255,0.1); 
-            width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; border-radius: 50%;
-        }
-        .info-texto h4 { font-size: 0.9rem; font-weight: 400; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
-        .info-texto p, .info-texto a { font-size: 1.2rem; font-weight: 600; color: var(--blanco); text-decoration: none; }
-        .info-texto a:hover { color: var(--cian); }
-
-        /* PANEL DEL FORMULARIO (DERECHA) */
-        .form-panel {
-            padding: 60px 50px;
-            background: var(--blanco);
-        }
-        .form-panel h3 { color: var(--turquesa); font-size: 1.8rem; margin-bottom: 30px; }
-
-        .form-group { margin-bottom: 25px; }
-        .form-label { display: block; margin-bottom: 8px; color: #555; font-weight: 500; font-size: 0.95rem; }
-        
-        .form-input {
-            width: 100%;
-            padding: 15px 20px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            background: #fdfdfd;
-            transition: all 0.3s ease;
-        }
-        .form-input:focus { border-color: var(--turquesa); outline: none; box-shadow: 0 0 0 4px rgba(0, 115, 94, 0.1); background: var(--blanco); }
-        textarea.form-input { resize: vertical; min-height: 150px; }
-
-        .btn-enviar {
-            background: var(--turquesa); color: var(--blanco); border: none;
-            padding: 16px 40px; font-size: 1.1rem; font-weight: 600; border-radius: 30px;
-            cursor: pointer; transition: 0.3s; width: 100%; margin-top: 10px;
-        }
-        .btn-enviar:hover { background: var(--marron); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(106, 63, 40, 0.2); }
-
-        footer { background: #001a15; color: #aaa; text-align: center; padding: 20px; font-size: 0.8rem; }
-
-        /* RESPONSIVO */
-        @media (max-width: 900px) {
-            .contacto-grid { grid-template-columns: 1fr; }
-            .info-panel { padding: 40px 30px; text-align: center; }
-            .info-item { flex-direction: column; text-align: center; margin-bottom: 40px; }
-            .info-icon { margin-right: 0; margin-bottom: 15px; }
-            .form-panel { padding: 40px 30px; }
-        }
-        @media (max-width: 768px) {
-            header { flex-direction: column; }
-            nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; }
-            nav a { margin: 5px 10px; }
-            .contacto-wrapper { padding: 40px 5%; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | DASH México</title>
+<meta name="description" content="Contacta a DASH México: (442) 383 5199 · hola@dashmexico.com · Querétaro, México.">
+<meta name="theme-color" content="#050d0b">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="cursor-glow"></div>
+<header class="nav" id="top">
+  <a href="index.html" class="brand" aria-label="DASH México, inicio"><img src="logo.png" alt=""><b>DASH<em>MÉXICO</em></b></a>
+  <nav class="links" aria-label="Principal"><a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html" class="pill active">Contáctanos</a></nav>
+  <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="sheet" aria-label="Menú móvil"><a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html" class="active">Contáctanos</a></nav>
 
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="logo.png" alt="Logo DASH México" class="logo-img">
-            <div class="logo-text">DASH MÉXICO</div>
-        </a>
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="quienes-somos.html">Quiénes somos</a>
-            <a href="consultoria.html">Consultoría</a>
-            <a href="ac.html">DASH A.C.</a>
-            <a href="contacto.html" class="active">Contáctanos</a>
-        </nav>
-    </header>
+<main>
+<section class="page-contact">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow rv">Contacto</span>
+      <h1 class="display rv" style="font-size:clamp(3rem,8vw,7rem);margin:22px 0 26px"><span class="grad">Hablemos.</span></h1>
+      <p class="lead rv" style="margin-bottom:40px">Ya sea para un proyecto de cumplimiento técnico o una iniciativa de impacto social, en DASH México estamos listos para colaborar contigo.</p>
+      <div class="rv"><div class="dato"><small>Llámanos</small><a href="tel:4423835199">(442) 383 5199</a></div>
+<div class="dato"><small>Escríbenos</small><a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></div>
+<div class="dato"><small>Visítanos</small><p>Querétaro, México</p></div></div>
+    </div>
+    <form class="glass form rv" action="https://formspree.io/f/mvzlrgjp" method="POST" data-ajax>
+  <h3>Envíanos un mensaje</h3>
+  <div class="fg"><input type="text" name="nombre" id="f-n" placeholder=" " required><label for="f-n">Nombre completo</label></div>
+  <div class="fg"><input type="email" name="correo" id="f-c" placeholder=" " required><label for="f-c">Correo electrónico</label></div>
+  <div class="fg"><textarea name="mensaje" id="f-m" placeholder=" " required></textarea><label for="f-m">¿En qué podemos apoyarte?</label></div>
+  <button type="submit" class="btn"><span class="lbl">Enviar mensaje</span><span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  <p class="status" role="status"></p>
+</form>
+  </div>
+</section>
+</main>
 
-    <section class="contacto-wrapper">
-        <div class="contacto-grid">
-            
-            <div class="info-panel">
-                <h2>Hablemos</h2>
-                <p class="subtitulo">Ya sea para un proyecto de cumplimiento técnico o una iniciativa de impacto social, en DASH México estamos listos para colaborar contigo.</p>
-                
-                <div class="info-item">
-                    <div class="info-icon">📞</div>
-                    <div class="info-texto">
-                        <h4>Teléfono</h4>
-                        <p>(442) 383 5199</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">✉️</div>
-                    <div class="info-texto">
-                        <h4>Correo Electrónico</h4>
-                        <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">📍</div>
-                    <div class="info-texto">
-                        <h4>Ubicación</h4>
-                        <p>Querétaro, México</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-panel">
-                <h3>Envíanos un mensaje</h3>
-                <form action="https://formspree.io/f/mvzlrgjp" method="POST">
-                    
-                    <div class="form-group">
-                        <label class="form-label">Nombre completo *</label>
-                        <input type="text" name="nombre" class="form-input" placeholder="Ej. Ana Pérez" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Correo electrónico *</label>
-                        <input type="email" name="correo" class="form-input" placeholder="ejemplo@correo.com" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">¿En qué podemos apoyarte? *</label>
-                        <textarea name="mensaje" class="form-input" placeholder="Cuéntanos brevemente sobre tus requerimientos de consultoría o interés en nuestros programas de la A.C." required></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
-                    
-                </form>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 DASH México. Todos los derechos reservados.</p>
-    </footer>
-
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-big">Desarrollo<br><span class="grad">ambiental, social<br>y humano.</span></div>
+      <nav class="f-links" aria-label="Pie">
+        <a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="f-bot"><span>&copy; 2026 DASH México. Todos los derechos reservados.</span><span>Querétaro, México · hola@dashmexico.com</span></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
 </body>
 </html>

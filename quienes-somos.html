@@ -1,177 +1,93 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiénes somos | DASH México</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --turquesa: #00735E; --cian: #828EC3; --marron: #6A3F28; --blanco: #FFFFFF; --gris-fondo: #f8f9fa; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        
-        /* HEADER */
-        header { 
-            background: var(--blanco); padding: 10px 5%; position: sticky; top: 0; z-index: 1000; 
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .logo-container { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 50px; margin-right: 12px; }
-        .logo-text { font-weight: 700; color: var(--turquesa); font-size: 1.2rem; }
-        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
-        nav a:hover, nav a.active { color: var(--turquesa); font-weight: 600; }
-
-        /* INTRODUCCIÓN */
-        .intro-section { padding: 80px 10% 40px; text-align: center; background: var(--blanco); }
-  .imagologo { max-width: 500px; width: 100%; height: auto; margin-bottom: 40px; display: inline-block; }
-        .intro-text { font-size: 1.15rem; color: #444; line-height: 1.8; max-width: 900px; margin: 0 auto 20px auto; font-weight: 300; }
-
-        /* COLUMNAS DASH Y AC */
-        .columnas-section { padding: 40px 10% 80px; background: var(--blanco); }
-        .columnas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-        .col-card { background: var(--gris-fondo); padding: 40px; border-radius: 12px; border-top: 5px solid var(--turquesa); }
-        .col-card.ac { border-top-color: var(--cian); }
-        
-        .col-card h3 { color: var(--turquesa); font-size: 1.8rem; margin-bottom: 15px; }
-        .col-card.ac h3 { color: var(--cian); }
-        .col-card p { font-size: 1.05rem; margin-bottom: 25px; color: #555; }
-        
-        .col-card ul { list-style: none; }
-        .col-card li { position: relative; padding-left: 25px; margin-bottom: 15px; font-size: 1rem; color: #444; line-height: 1.6; }
-        .col-card li::before { content: "•"; position: absolute; left: 0; color: var(--turquesa); font-size: 1.5rem; line-height: 1; top: 0; }
-        .col-card.ac li::before { color: var(--cian); }
-        .col-card strong { color: var(--turquesa); }
-        .col-card.ac strong { color: var(--cian); }
-
-        /* CUADRO ESPECIAL */
-        .cuadro-especial { 
-            background: linear-gradient(135deg, var(--turquesa) 0%, #004d3f 100%);
-            color: var(--blanco); padding: 80px 10%; text-align: center;
-        }
-        .cuadro-especial p { font-size: 1.3rem; max-width: 1000px; margin: auto; font-weight: 400; line-height: 1.8; font-style: italic; }
-
-        /* MISIÓN, VISIÓN Y VALORES */
-        .mvv-section { padding: 80px 10%; background: var(--blanco); }
-        .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px; }
-        .mv-card { padding: 30px; border-left: 4px solid var(--turquesa); background: var(--gris-fondo); }
-        .mv-card h3 { font-size: 1.5rem; color: var(--turquesa); margin-bottom: 15px; }
-        .mv-card p { color: #555; line-height: 1.7; }
-
-        .valores-container { background: var(--gris-fondo); padding: 50px; border-radius: 12px; }
-        .valores-container h3 { text-align: center; color: var(--turquesa); font-size: 2rem; margin-bottom: 40px; }
-        .valores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
-        .valor-item h4 { color: var(--marron); font-size: 1.2rem; margin-bottom: 10px; }
-        .valor-item p { color: #555; font-size: 0.95rem; line-height: 1.6; }
-
-        footer { background: #001a15; color: #aaa; text-align: center; padding: 20px; font-size: 0.8rem; }
-
-        /* RESPONSIVO */
-        @media (max-width: 768px) {
-            header { flex-direction: column; }
-            nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; }
-            nav a { margin: 5px 10px; }
-            .columnas-grid, .mv-grid { grid-template-columns: 1fr; }
-            .intro-section, .columnas-section, .cuadro-especial, .mvv-section { padding: 40px 5%; }
-            .valores-container { padding: 30px 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiénes somos | DASH México</title>
+<meta name="description" content="Somos un ecosistema de soluciones sostenibles: DASH Consultoría y DASH A.C., una organización híbrida con precisión técnica y sensibilidad social.">
+<meta name="theme-color" content="#050d0b">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="cursor-glow"></div>
+<header class="nav" id="top">
+  <a href="index.html" class="brand" aria-label="DASH México, inicio"><img src="logo.png" alt=""><b>DASH<em>MÉXICO</em></b></a>
+  <nav class="links" aria-label="Principal"><a href="index.html">Inicio</a><a href="quienes-somos.html" class="active">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html" class="pill">Contáctanos</a></nav>
+  <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="sheet" aria-label="Menú móvil"><a href="index.html">Inicio</a><a href="quienes-somos.html" class="active">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contáctanos</a></nav>
 
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="logo.png" alt="Logo DASH México" class="logo-img">
-            <div class="logo-text">DASH MÉXICO</div>
-        </a>
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="quienes-somos.html" class="active">Quiénes somos</a>
-            <a href="consultoria.html">Consultoría</a>
-            <a href="ac.html">DASH A.C.</a>
-            <a href="contacto.html">Contáctanos</a>
-        </nav>
-    </header>
+<main>
+<section class="page-hero">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <span class="eyebrow rv">Quiénes somos</span>
+    <h1 class="display" data-split>Un ecosistema de <span class="grad">soluciones sostenibles.</span></h1>
+    <p class="lead rv" style="--d:.3s"><strong style="color:#fff;font-weight:600">En DASH México, no solo diseñamos estrategias;</strong> nacemos de la urgencia de reconciliar el desarrollo humano con los límites y la sabiduría de la naturaleza.</p>
+  </div>
+</section>
 
-    <section class="intro-section">
-        <img src="logodashmexico.png" alt="Imagotipo DASH México" class="imagologo">
-        <p class="intro-text"><strong>En DASH México, no solo diseñamos estrategias;</strong> somos un ecosistema de soluciones sostenibles que nace de la urgencia de reconciliar el desarrollo humano con los límites y la sabiduría de la naturaleza. Entendemos que las organizaciones más resilientes son aquellas que logran alinear sus objetivos con los grandes retos sociales y ambientales de nuestro tiempo.</p>
-        <p class="intro-text">Nos definimos como una organización híbrida. Nuestro modelo integra dos fuerzas complementarias que nos permiten actuar con precisión técnica y sensibilidad social:</p>
-    </section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <p class="manifesto">Entendemos que las organizaciones más resilientes son aquellas que logran alinear sus objetivos con los grandes retos sociales y ambientales de nuestro tiempo. Nos definimos como una organización híbrida: dos fuerzas complementarias que nos permiten actuar con precisión técnica y sensibilidad social.</p>
+  </div>
+</section>
 
-    <section class="columnas-section">
-        <div class="columnas-grid">
-            
-            <div class="col-card">
-                <h3>DASH Consultoría</h3>
-                <p>Es nuestro brazo de acompañamiento estratégico para empresas y gobiernos. Transformamos la complejidad normativa en ventajas competitivas y legitimidad institucional a través de:</p>
-                <ul>
-                    <li><strong>Gestión Ambiental y Normativa</strong> </li>
-                    <li><strong>Responsabilidad Social y ESG</strong> 
-                    <li><strong>Gobernanza y Política Pública</strong> 
-                    <li><strong>Formación y Liderazgo</strong> 
-                </ul>
-            </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap duo">
+    <article class="glass col-card rv">
+      <span class="eyebrow">Precisión técnica</span>
+      <h3>DASH <span class="grad">Consultoría</span></h3>
+      <p>Es nuestro brazo de acompañamiento estratégico para empresas y gobiernos. Transformamos la complejidad normativa en ventajas competitivas y legitimidad institucional a través de:</p>
+      <ul><li>Gestión Ambiental y Normativa</li><li>Responsabilidad Social y ESG</li><li>Gobernanza y Política Pública</li><li>Formación y Liderazgo</li></ul>
+    </article>
+    <article class="glass col-card ac rv" style="--d:.15s">
+      <span class="eyebrow cobre">Corazón operativo</span>
+      <h3>DASH <span class="grad-cobre">A.C.</span></h3>
+      <p>Es nuestro corazón operativo en territorio. Como asociación civil, ejecutamos proyectos diseñados para transformar realidades concretas, con la capacidad legal de emitir comprobantes fiscales deducibles:</p>
+      <ul><li>Educación e Infancias</li><li>Regeneración Ecosistémica</li><li>Infraestructura para la Vida</li><li>Cultura de paz</li><li>Empoderamiento comunitario</li></ul>
+    </article>
+  </div>
+</section>
 
-            <div class="col-card ac">
-                <h3>DASH A.C.</h3>
-                <p>Es nuestro corazón operativo en territorio. Como asociación civil, ejecutamos proyectos diseñados para transformar realidades concretas, con la capacidad legal de emitir comprobantes fiscales deducibles:</p>
-                <ul>
-                    <li><strong>Educación e Infancias</strong>
-                    <li><strong>Regeneración Ecosistémica</strong> 
-                    <li><strong>Infraestructura para la Vida</strong> 
-                    <li><strong>Cultura de paz</strong> 
-                    <li><strong>Empoderamiento comunitario</strong> 
-            </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass rv" style="padding:clamp(34px,6vw,90px)">
+      <div class="aurora" style="opacity:.7"><i></i><i></i></div>
+      <p class="h2" style="position:relative;font-family:var(--display);font-weight:500;line-height:1.1;letter-spacing:-.03em;font-size:clamp(1.5rem,3.1vw,2.6rem);max-width:30em">A diferencia de los modelos tradicionales, en DASH no vemos el entorno como un recurso, sino como <span class="grad">un sistema vivo con valor inherente.</span></p>
+      <p class="lead" style="position:relative;margin-top:28px;max-width:70ch">Integramos la precisión del saber técnico con la fuerza del propósito social, transformando la estrategia en bienestar compartido. Creemos en la colaboración radical: la suma de esfuerzos entre gobierno, empresa y comunidad para contribuir a un desarrollo que no deje a nadie atrás, respetando siempre los derechos humanos y de la naturaleza.</p>
+    </div>
+  </div>
+</section>
 
-        </div>
-    </section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="mv">
+      <div class="glass rv"><span class="eyebrow">Misión</span><h3>Impulsar</h3><p>Impulsar soluciones sostenibles que integren lo ambiental, lo social y lo humano, a través de servicios técnicos de excelencia y proyectos de impacto real que generen valor para instituciones, territorios y personas, bajo un compromiso ético con la vida.</p></div>
+      <div class="glass rv" style="--d:.12s"><span class="eyebrow cobre">Visión</span><h3>Liderar</h3><p>Ser el ecosistema referente en México y América Latina por nuestra capacidad de articular estrategia técnica, conocimiento especializado y conciencia biocéntrica, liderando la transición hacia un futuro verdaderamente regenerativo.</p></div>
+    </div>
+    <div class="sec-head" style="margin:70px 0 36px"><span class="eyebrow rv">Valores</span><h2 class="h2" data-split>Valores que nos mueven.</h2></div>
+    <div class="valores"><div class="glass valor rv" style="--d:0.00s"><i>01</i><h4>Integridad</h4><p>Actuamos con transparencia y coherencia en cada proceso.</p></div><div class="glass valor rv" style="--d:0.08s"><i>02</i><h4>Profesionalismo</h4><p>Rigor científico y técnico al servicio de la sostenibilidad.</p></div><div class="glass valor rv" style="--d:0.16s"><i>03</i><h4>Justicia</h4><p>Un desarrollo equitativo que respete los derechos humanos y de la Tierra.</p></div><div class="glass valor rv" style="--d:0.24s"><i>04</i><h4>Innovación con propósito</h4><p>Herramientas creativas para los desafíos climáticos actuales.</p></div><div class="glass valor rv" style="--d:0.32s"><i>05</i><h4>Colaboración</h4><p>Construimos puentes entre sectores para maximizar el impacto positivo.</p></div></div>
+  </div>
+</section>
+</main>
 
-    <section class="cuadro-especial">
-        <p>A diferencia de los modelos tradicionales, en DASH no vemos el entorno como un recurso, sino como un sistema vivo con valor inherente. Integramos la precisión del saber técnico con la fuerza del propósito social, transformando la estrategia en bienestar compartido. Creemos en la colaboración radical: la suma de esfuerzos entre gobierno, empresa y comunidad para contribuir a un desarrollo que no deje a nadie atrás, respetando siempre los derechos humanos y de la naturaleza.</p>
-    </section>
-
-    <section class="mvv-section">
-        <div class="mv-grid">
-            <div class="mv-card">
-                <h3>Misión</h3>
-                <p>Impulsar soluciones sostenibles que integren lo ambiental, lo social y lo humano, a través de servicios técnicos de excelencia y proyectos de impacto real que generen valor para instituciones, territorios y personas, bajo un compromiso ético con la vida.</p>
-            </div>
-            <div class="mv-card" style="border-left-color: var(--cian);">
-                <h3>Visión</h3>
-                <p>Ser el ecosistema referente en México y América Latina por nuestra capacidad de articular estrategia técnica, conocimiento especializado y conciencia biocéntrica, liderando la transición hacia un futuro verdaderamente regenerativo.</p>
-            </div>
-        </div>
-
-        <div class="valores-container">
-            <h3>Valores que nos mueven</h3>
-            <div class="valores-grid">
-                <div class="valor-item">
-                    <h4>Integridad</h4>
-                    <p>Actuamos con transparencia y coherencia en cada proceso.</p>
-                </div>
-                <div class="valor-item">
-                    <h4>Profesionalismo</h4>
-                    <p>Rigor científico y técnico al servicio de la sostenibilidad.</p>
-                </div>
-                <div class="valor-item">
-                    <h4>Justicia</h4>
-                    <p>Un desarrollo equitativo que respete los derechos humanos y de la Tierra.</p>
-                </div>
-                <div class="valor-item">
-                    <h4>Innovación con Propósito</h4>
-                    <p>Herramientas creativas para los desafíos climáticos actuales.</p>
-                </div>
-                <div class="valor-item">
-                    <h4>Colaboración</h4>
-                    <p>Construimos puentes entre sectores para maximizar el impacto positivo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 DASH México. Todos los derechos reservados.</p>
-    </footer>
-
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-big">Desarrollo<br><span class="grad">ambiental, social<br>y humano.</span></div>
+      <nav class="f-links" aria-label="Pie">
+        <a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="f-bot"><span>&copy; 2026 DASH México. Todos los derechos reservados.</span><span>Querétaro, México · hola@dashmexico.com</span></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
 </body>
 </html>

@@ -1,455 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DASH A.C. | DASH México</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --turquesa: #00735E; --cian: #828EC3; --marron: #6A3F28; --blanco: #FFFFFF; --gris-fondo: #f4f7f6; --oscuro: #001a15; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        
-        header { 
-            background: var(--blanco); padding: 10px 5%; position: sticky; top: 0; z-index: 1000; 
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .logo-container { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 50px; margin-right: 12px; }
-        .logo-text { font-weight: 700; color: var(--turquesa); font-size: 1.2rem; }
-        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
-        nav a:hover, nav a.active { color: var(--turquesa); font-weight: 600; }
-
-        /* HERO DASH A.C. */
-        .hero-ac { 
-            background: linear-gradient(rgba(0, 26, 21, 0.8), rgba(0, 26, 21, 0.9)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=80') center/cover;
-            padding: 100px 10%; text-align: center; color: var(--blanco);
-        }
-        .img-hero-ac { max-width: 320px; margin-bottom: 30px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
-        .hero-ac h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 700; letter-spacing: -1px; }
-        .hero-ac p { font-size: 1.3rem; max-width: 800px; margin: 0 auto; font-weight: 300; color: #e0e0e0; }
-
-        /* CINTILLO VALOR AGREGADO */
-        .cintillo-valor {
-            background: var(--cian); color: var(--blanco); padding: 40px 10%;
-            display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center;
-        }
-        .valor-item { flex: 1; min-width: 250px; }
-        .valor-item h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; color: var(--oscuro); }
-        .valor-item p { font-size: 0.95rem; font-weight: 400; line-height: 1.5; }
-
-        /* SECCIÓN PESTAÑAS INTERACTIVAS */
-        .ejes-section { background: var(--gris-fondo); padding: 80px 10%; }
-        .ejes-header { text-align: center; margin-bottom: 60px; }
-        .ejes-header h2 { color: var(--turquesa); font-size: 2.5rem; margin-bottom: 15px; }
-        .ejes-header p { color: var(--marron); font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
-
-        .impacto-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .lista-ejes { display: flex; flex-direction: column; gap: 20px; }
-        .eje-btn {
-            background: var(--blanco); padding: 30px 35px; border-radius: 16px; cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid transparent; transition: all 0.3s ease; position: relative; overflow: hidden;
-        }
-        .eje-btn::before { content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--turquesa); opacity: 0; transition: 0.3s; }
-        .eje-btn.active { background: #ffffff; border: 1px solid rgba(0, 115, 94, 0.2); transform: translateX(10px); }
-        .eje-btn.active::before { opacity: 1; }
-        .eje-btn h3 { color: var(--turquesa); font-size: 1.3rem; margin-bottom: 8px; }
-        .eje-btn.active h3 { color: var(--marron); }
-        .eje-btn p { color: #666; font-size: 0.95rem; font-style: italic; }
-
-        .contenido-ejes { position: relative; border-radius: 24px; overflow: hidden; background: var(--oscuro); min-height: 500px; }
-        .pane-eje {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden;
-            transition: opacity 0.5s ease; display: flex; align-items: center; padding: 60px 50px; background-size: cover; background-position: center;
-        }
-        .pane-eje.active { opacity: 1; visibility: visible; position: relative; }
-        .pane-eje::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 26, 21, 0.95) 0%, rgba(0, 26, 21, 0.6) 100%); z-index: 1; }
-        .pane-text { position: relative; z-index: 2; color: var(--blanco); }
-        .pane-text h2 { font-size: 2.2rem; margin-bottom: 25px; font-weight: 700; }
-        .pane-text p { font-size: 1.15rem; line-height: 1.8; color: #e0e0e0; text-align: justify; }
-
-        /* SECCIÓN CARRUSEL ORGÁNICO CON IMÁGENES DE FONDO */
-        .carrusel-section { padding: 80px 5% 100px 5%; background: var(--blanco); }
-        .carrusel-header { text-align: center; margin-bottom: 50px; }
-        .carrusel-header h2 { color: var(--turquesa); font-size: 2.5rem; margin-bottom: 10px; }
-        .carrusel-header p { color: var(--marron); font-size: 1.1rem; }
-        
-        .carrusel-container {
-            display: flex; gap: 40px; overflow-x: auto; padding: 40px 20px;
-            scroll-snap-type: x mandatory; scrollbar-width: none;
-        }
-        .carrusel-container::-webkit-scrollbar { display: none; }
-
-        .card-proyecto {
-            position: relative;
-            flex: 0 0 340px; 
-            min-height: 420px;
-            scroll-snap-align: center; transition: all 0.4s ease;
-            /* Formas orgánicas más suaves para no cortar el texto */
-            border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-        .card-proyecto:nth-child(2n) { border-radius: 55% 45% 40% 60% / 45% 60% 40% 55%; }
-        .card-proyecto:nth-child(3n) { border-radius: 45% 55% 60% 40% / 60% 40% 60% 40%; }
-        
-        .card-proyecto:hover { transform: scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
-
-        /* Capas de imagen y filtro oscuro */
-        .card-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-size: cover; background-position: center;
-            z-index: 1; transition: transform 0.8s ease;
-        }
-        .card-proyecto:hover .card-bg { transform: scale(1.1); }
-        
-        .card-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 26, 21, 0.75); /* Filtro oscuro para resaltar el texto */
-            z-index: 2; transition: background 0.4s ease;
-        }
-        .card-proyecto:hover .card-overlay { background: rgba(0, 26, 21, 0.65); }
-
-        /* Contenido de texto centrado */
-        .proyecto-body {
-            position: relative; z-index: 3;
-            padding: 40px 30px; display: flex; flex-direction: column; justify-content: center;
-            height: 100%; text-align: center; color: var(--blanco);
-        }
-        
-        .proyecto-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #a9eadc; font-weight: 700; margin-bottom: 15px; display: block; }
-        .proyecto-body h3 { font-size: 1.4rem; color: var(--blanco); margin-bottom: 15px; line-height: 1.2; font-weight: 600; }
-        .proyecto-body p { font-size: 0.95rem; color: #e0e0e0; line-height: 1.6; margin-bottom: 0; font-weight: 300; }
-
-        /* CTA FINAL */
-        .cta-ac { 
-            background: linear-gradient(rgba(106, 63, 40, 0.85), rgba(106, 63, 40, 0.95)), url('https://images.unsplash.com/photo-1534293230397-c067fc201ab8?auto=format&fit=crop&w=1920&q=80') center/cover;
-            color: var(--blanco); padding: 100px 10%; text-align: center;
-        }
-        .cta-ac h3 { font-size: 2.5rem; margin-bottom: 20px; }
-        .btn-cta-ac {
-            background-color: var(--blanco); color: var(--marron); padding: 15px 40px;
-            text-decoration: none; font-weight: 600; border-radius: 30px; transition: 0.3s;
-            display: inline-block;
-        }
-        .btn-cta-ac:hover { background-color: var(--turquesa); color: var(--blanco); }
-
-        footer { background: #001a15; color: #aaa; text-align: center; padding: 20px; font-size: 0.8rem; }
-
-        /* MEDIA QUERIES RESTAURADAS (ADAPTACIÓN A MÓVILES) */
-        @media (max-width: 950px) {
-            .impacto-layout { grid-template-columns: 1fr; }
-            .card-proyecto { flex: 0 0 310px; min-height: 400px; }
-            .proyecto-body { padding: 30px 20px; }
-        }
-        
-        @media (max-width: 768px) {
-            header { flex-direction: column; }
-            nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; }
-            nav a { margin: 5px 10px; }
-            .hero-ac h1 { font-size: 2.2rem; }
-            .hero-ac p { font-size: 1.1rem; }
-            .ejes-section, .carrusel-section { padding: 60px 5%; }
-            .cta-ac { padding: 80px 5%; }
-            .pane-text h2 { font-size: 1.8rem; }
-            .card-proyecto { flex: 0 0 280px; min-height: 420px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DASH A.C. | DASH México</title>
+<meta name="description" content="DASH A.C.: asociación civil con capacidad de emitir recibos deducibles. Educación, regeneración ecosistémica y marketing con causa.">
+<meta name="theme-color" content="#050d0b">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="cursor-glow"></div>
+<header class="nav" id="top">
+  <a href="index.html" class="brand" aria-label="DASH México, inicio"><img src="logo.png" alt=""><b>DASH<em>MÉXICO</em></b></a>
+  <nav class="links" aria-label="Principal"><a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html" class="active">DASH A.C.</a><a href="contacto.html" class="pill">Contáctanos</a></nav>
+  <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="sheet" aria-label="Menú móvil"><a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html" class="active">DASH A.C.</a><a href="contacto.html">Contáctanos</a></nav>
 
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="logo.png" alt="Logo DASH México" class="logo-img">
-            <div class="logo-text">DASH MÉXICO</div>
-        </a>
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="quienes-somos.html">Quiénes somos</a>
-            <a href="consultoria.html">Consultoría</a>
-            <a href="ac.html" class="active">DASH A.C.</a>
-            <a href="contacto.html">Contáctanos</a>
-        </nav>
-    </header>
+<main>
+<section class="page-hero">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <span class="eyebrow cobre rv">DASH A.C.</span>
+    <h1 class="display" data-split>Acción colectiva para un futuro <span class="grad-cobre">regenerativo.</span></h1>
+  </div>
+</section>
 
-    <section class="hero-ac">
-        <img src="logoac.png" alt="DASH A.C." class="img-hero-ac">
-        <h1>Acción colectiva para un futuro regenerativo.</h1>
-        <p>Proyectos diseñados para transformar realidades concretas, conectando el propósito de tu organización con las necesidades de nuestra comunidad y entorno.</p>
-    </section>
+<section class="sec" style="padding-top:10px">
+  <div class="wrap valor3">
+    <div class="glass rv"><div class="ico">✦</div><h3>Inversión Social Transparente</h3><p>Capacidad legal para emitir comprobantes fiscales deducibles de impuestos por cada aportación.</p></div>
+    <div class="glass rv" style="--d:.1s"><div class="ico">❖</div><h3>Marketing con Causa</h3><p>Alineamos tu estrategia de comunicación con acciones reales que fortalecen la reputación institucional.</p></div>
+    <div class="glass rv" style="--d:.2s"><div class="ico">◈</div><h3>Impacto Medible</h3><p>Generamos indicadores claros y reportes de resultados para tus estrategias de Sostenibilidad.</p></div>
+  </div>
+</section>
 
-    <section class="cintillo-valor">
-        <div class="valor-item">
-            <h3>Inversión Social Transparente</h3>
-            <p>Capacidad legal para emitir comprobantes fiscales deducibles de impuestos por cada aportación.</p>
-        </div>
-        <div class="valor-item">
-            <h3>Marketing con Causa</h3>
-            <p>Alineamos tu estrategia de comunicación con acciones reales que fortalecen la reputación institucional.</p>
-        </div>
-        <div class="valor-item">
-            <h3>Impacto Medible</h3>
-            <p>Generamos indicadores claros y reportes de resultados para tus estrategias de Sostenibilidad.</p>
-        </div>
-    </section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow cobre rv">Ejes de intervención</span><h2 class="h2" data-split>Programas de impacto diseñados para generar valor compartido.</h2></div>
+    <div class="ejes rv">
+      <div class="eje-list" role="tablist"><button class="eje-btn active" data-pane="tab-educacion" aria-selected="true"><h3>Educación para la Regeneración</h3><p>“Sembramos conciencia en las generaciones que liderarán el mañana.”</p></button><button class="eje-btn" data-pane="tab-ciudadania" aria-selected="false"><h3>Ciudadanía y Territorio</h3><p>“Reconectando a la comunidad con su entorno natural.”</p></button><button class="eje-btn" data-pane="tab-bienestar" aria-selected="false"><h3>Bienestar y Cultura con Propósito</h3><p>“Sostenibilidad que nace desde el corazón de la organización.”</p></button><button class="eje-btn" data-pane="tab-ecotecnias" aria-selected="false"><h3>Ecotecnias para Vulnerables</h3><p>“Resiliencia y soberanía para quienes más lo necesitan.”</p></button></div>
+      <div class="eje-stage"><div id="tab-educacion" class="pane active" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=70')"><div class="t"><h2>Educación para la Regeneración</h2><p>Imagina un salón de clases donde el entorno natural es el principal maestro. A través de este programa, convertimos escuelas vulnerables en espacios vivos. Creamos materiales educativos personalizados e inspiramos a la niñez a convertirse en guardianes activos de su entorno. Ya sea transformando muros grises en murales llenos de color o dotando de kits escolares sostenibles, forjamos una conexión profunda entre las infancias y la tierra que habitan.</p></div></div><div id="tab-ciudadania" class="pane" style="background-image:url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=1200&q=70')"><div class="t"><h2>Ciudadanía y Territorio</h2><p>Creemos que el espacio público debe ser un refugio para la vida. Nuestras iniciativas invitan a empresas y ciudadanos a ensuciarse las manos para sembrar esperanza. Desde jornadas de reforestación comunitaria con especies nativas hasta la creación de jardines polinizadores que devuelven el color a las calles. Transformamos camellones y parques olvidados en senderos interpretativos donde cada planta cuenta una historia.</p></div></div><div id="tab-bienestar" class="pane" style="background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=70')"><div class="t"><h2>Bienestar y Cultura con Propósito</h2><p>La verdadera sostenibilidad comienza desde adentro. Diseñamos experiencias memorables donde los colaboradores y sus familias se reconectan con la naturaleza. A través de encuentros de integración al aire libre, dinámicas de arte ambiental y la instalación de huertos orgánicos directamente en los espacios de trabajo, logramos transformar la cultura organizacional, fomentando la salud mental y el orgullo de pertenencia.</p></div></div><div id="tab-ecotecnias" class="pane" style="background-image:url('https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1200&q=70')"><div class="t"><h2>Ecotecnias para Comunidades Vulnerables</h2><p>El acceso al agua limpia y a la alimentación digna es la base de la dignidad humana. Con este programa, intervenimos en comunidades e instituciones educativas que enfrentan escasez hídrica, instalando sistemas de captación de agua de lluvia y ecotecnias accesibles. Acompañamos esta infraestructura con la creación de huertos escolares y educación nutricional, sembrando resiliencia comunitaria.</p></div></div></div>
+    </div>
+  </div>
+</section>
 
-    <section class="ejes-section">
-        <div class="ejes-header">
-            <h2>Ejes de Intervención</h2>
-            <p>Programas de impacto diseñados para generar valor compartido.</p>
-        </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow rv">Proyectos</span><h2 class="h2" data-split>Algunos de nuestros proyectos.</h2><p class="lead rv">Iniciativas listas para generar impacto inmediato.</p></div>
+    <div class="filters rv"><button class="f-chip active" data-f="all">Todos</button><button class="f-chip" data-f="Enfoque Social">Enfoque Social</button><button class="f-chip" data-f="Marketing con Causa">Marketing con Causa</button><button class="f-chip" data-f="Cultura y Bienestar">Cultura y Bienestar</button><button class="f-chip" data-f="Enfoque Ambiental">Enfoque Ambiental</button></div>
+    <div class="proys"><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Mi cuaderno del planeta</h3><p>Fomentamos el vínculo entre la niñez y el medio ambiente a través de la entrega de cuadernos ilustrados y personalizados con retos ambientales.</p></article><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Escuelas que inspiran</h3><p>Transformamos simbólicamente los espacios escolares mediante murales y jardines motivacionales para fortalecer el sentido de pertenencia y la autoestima.</p></article><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1546410531-bea5133f28d4?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Mi mochila, mi futuro</h3><p>Promovemos la equidad educativa dotando a niñas y niños de mochilas ecológicas equipadas con útiles escolares y actividades didácticas sostenibles.</p></article><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Guardianes del planeta</h3><p>Impulsamos la responsabilidad ambiental infantil mediante la adopción simbólica de áreas verdes, entregando placas y carnets de cuidado a cada participante.</p></article><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1593113511333-311894dcf9f5?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Escuelas que alimentan</h3><p>Instalamos huertos escolares y brindamos talleres de nutrición para promover la alimentación responsable y la soberanía alimentaria desde la infancia.</p></article><article class="glass proy rv" data-tag="Enfoque Social" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Social</span><h3>Así veo el mundo</h3><p>Damos voz a niñas y niños publicando sus creaciones artísticas en un cuadernillo impreso, reconociendo su visión sobre los derechos y el entorno.</p></article><article class="glass proy rv" data-tag="Marketing con Causa" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Marketing con Causa</span><h3>Arte por el planeta</h3><p>Visibilizamos causas socioambientales organizando concursos de arte infantil y juvenil que culminan en exposiciones y eventos de premiación.</p></article><article class="glass proy rv" data-tag="Marketing con Causa" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Marketing con Causa</span><h3>Kits verdes para familias</h3><p>Llevamos la sostenibilidad al hogar entregando a las familias kits educativos con bolsas reutilizables, semillas y guías prácticas mediante códigos QR.</p></article><article class="glass proy rv" data-tag="Marketing con Causa" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Marketing con Causa</span><h3>Formación de líderes</h3><p>Desarrollamos el liderazgo social desde la infancia mediante talleres escolares, diseñando campañas y reconociendo a los embajadores con kits básicos.</p></article><article class="glass proy rv" data-tag="Cultura y Bienestar" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Cultura y Bienestar</span><h3>Juntos por el planeta</h3><p>Fortalecemos el vínculo empresa-familia organizando concursos de expresión artística con temática ambiental, culminando en exposiciones corporativas.</p></article><article class="glass proy rv" data-tag="Cultura y Bienestar" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Cultura y Bienestar</span><h3>Día DASH familiar</h3><p>Reforzamos la unión comunitaria mediante encuentros familiares como picnics sustentables, círculos de gratitud y talleres de siembra interactivos.</p></article><article class="glass proy rv" data-tag="Cultura y Bienestar" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Cultura y Bienestar</span><h3>Huerto en la empresa</h3><p>Fomentamos la salud mental y la conexión natural de los colaboradores instalando un huerto urbano institucional como espacio permanente de bienestar.</p></article><article class="glass proy rv" data-tag="Enfoque Ambiental" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Ambiental</span><h3>Reforestación comunitaria</h3><p>Recuperamos áreas degradadas organizando jornadas profesionales de plantación con especies nativas, involucrando participación técnica y ciudadana.</p></article><article class="glass proy rv" data-tag="Enfoque Ambiental" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Ambiental</span><h3>Captación de agua</h3><p>Atendemos la escasez hídrica instalando sistemas de captación pluvial en escuelas vulnerables, acompañados de talleres técnicos comunitarios.</p></article><article class="glass proy rv" data-tag="Enfoque Ambiental" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Ambiental</span><h3>Adopción de áreas verdes</h3><p>Mejoramos los espacios de la ciudad mediante el mantenimiento constante, la instalación de señalética y la educación ambiental en parques y camellones.</p></article><article class="glass proy rv" data-tag="Enfoque Ambiental" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Ambiental</span><h3>Senderos interpretativos</h3><p>Promovemos la educación ambiental en parques públicos diseñando e instalando señalética informativa sobre la biodiversidad y los servicios ecosistémicos.</p></article><article class="glass proy rv" data-tag="Enfoque Ambiental" tabindex="0"><div class="bgi" style="background-image:url('https://images.unsplash.com/photo-1587334205562-b91cbb47cd89?auto=format&fit=crop&w=700&q=70')"></div><span class="tag">Enfoque Ambiental</span><h3>Jardines polinizadores</h3><p>Aumentamos la biodiversidad urbana construyendo e instalando flora nativa y señalética para crear espacios seguros que atraen polinizadores vitales.</p></article></div>
+  </div>
+</section>
 
-        <div class="impacto-layout">
-            <div class="lista-ejes">
-                <div class="eje-btn active" onclick="abrirPestana(event, 'tab-educacion')">
-                    <h3>Educación para la Regeneración</h3>
-                    <p>"Sembramos conciencia en las generaciones que liderarán el mañana."</p>
-                </div>
-                <div class="eje-btn" onclick="abrirPestana(event, 'tab-ciudadania')">
-                    <h3>Ciudadanía y Territorio</h3>
-                    <p>"Reconectando a la comunidad con su entorno natural."</p>
-                </div>
-                <div class="eje-btn" onclick="abrirPestana(event, 'tab-bienestar')">
-                    <h3>Bienestar y Cultura con Propósito</h3>
-                    <p>"Sostenibilidad que nace desde el corazón de la organización."</p>
-                </div>
-                <div class="eje-btn" onclick="abrirPestana(event, 'tab-ecotecnias')">
-                    <h3>Ecotecnias para Vulnerables</h3>
-                    <p>"Resiliencia y soberanía para quienes más lo necesitan."</p>
-                </div>
-            </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass cta-band rv">
+      <div class="aurora" style="opacity:.8"><i></i><i></i><i></i></div>
+      <div style="position:relative">
+        <span class="eyebrow cobre">Sé aliado</span>
+        <h2 class="h2">Haz que tu organización deje una huella imborrable.</h2>
+        <p class="lead">Diseñemos juntos un programa de impacto a la medida de tus objetivos.</p>
+        <a href="contacto.html" class="btn cobre">Quiero ser aliado DASH <span class="arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-            <div class="contenido-ejes">
-                <div id="tab-educacion" class="pane-eje active" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80');">
-                    <div class="pane-text">
-                        <h2>Educación para la Regeneración</h2>
-                        <p>Imagina un salón de clases donde el entorno natural es el principal maestro. A través de este programa, convertimos escuelas vulnerables en espacios vivos. Creamos materiales educativos personalizados e inspiramos a la niñez a convertirse en guardianes activos de su entorno. Ya sea transformando muros grises en murales llenos de color o dotando de kits escolares sostenibles, forjamos una conexión profunda entre las infancias y la tierra que habitan.</p>
-                    </div>
-                </div>
-                <div id="tab-ciudadania" class="pane-eje" style="background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=1200&q=80');">
-                    <div class="pane-text">
-                        <h2>Ciudadanía y Territorio</h2>
-                        <p>Creemos que el espacio público debe ser un refugio para la vida. Nuestras iniciativas invitan a empresas y ciudadanos a ensuciarse las manos para sembrar esperanza. Desde jornadas de reforestación comunitaria con especies nativas hasta la creación de jardines polinizadores que devuelven el color a las calles. Transformamos camellones y parques olvidados en senderos interpretativos donde cada planta cuenta una historia.</p>
-                    </div>
-                </div>
-                <div id="tab-bienestar" class="pane-eje" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80');">
-                    <div class="pane-text">
-                        <h2>Bienestar y Cultura con Propósito</h2>
-                        <p>La verdadera sostenibilidad comienza desde adentro. Diseñamos experiencias memorables donde los colaboradores y sus familias se reconectan con la naturaleza. A través de encuentros de integración al aire libre, dinámicas de arte ambiental y la instalación de huertos orgánicos directamente en los espacios de trabajo, logramos transformar la cultura organizacional, fomentando la salud mental y el orgullo de pertenencia.</p>
-                    </div>
-                </div>
-                <div id="tab-ecotecnias" class="pane-eje" style="background-image: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1200&q=80');">
-                    <div class="pane-text">
-                        <h2>Ecotecnias para Comunidades Vulnerables</h2>
-                        <p>El acceso al agua limpia y a la alimentación digna es la base de la dignidad humana. Con este programa, intervenimos en comunidades e instituciones educativas que enfrentan escasez hídrica, instalando sistemas de captación de agua de lluvia y ecotecnias accesibles. Acompañamos esta infraestructura con la creación de huertos escolares y educación nutricional, sembrando resiliencia comunitaria.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="carrusel-section">
-        <div class="carrusel-header">
-            <h2>Algunos de nuestros Proyectos</h2>
-            <p>Iniciativas listas para generar impacto inmediato.</p>
-        </div>
-        
-        <div class="carrusel-container">
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Mi cuaderno del planeta</h3>
-                    <p>Fomentamos el vínculo entre la niñez y el medio ambiente a través de la entrega de cuadernos ilustrados y personalizados con retos ambientales.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Escuelas que inspiran</h3>
-                    <p>Transformamos simbólicamente los espacios escolares mediante murales y jardines motivacionales para fortalecer el sentido de pertenencia y la autoestima.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1546410531-bea5133f28d4?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Mi mochila, mi futuro</h3>
-                    <p>Promovemos la equidad educativa dotando a niñas y niños de mochilas ecológicas equipadas con útiles escolares y actividades didácticas sostenibles.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Guardianes del planeta</h3>
-                    <p>Impulsamos la responsabilidad ambiental infantil mediante la adopción simbólica de áreas verdes, entregando placas y carnets de cuidado a cada participante.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1593113511333-311894dcf9f5?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Escuelas que alimentan</h3>
-                    <p>Instalamos huertos escolares y brindamos talleres de nutrición para promover la alimentación responsable y la soberanía alimentaria desde la infancia.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Social</span>
-                    <h3>Así veo el mundo</h3>
-                    <p>Damos voz a niñas y niños publicando sus creaciones artísticas en un cuadernillo impreso, reconociendo su visión sobre los derechos y el entorno.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Marketing con Causa</span>
-                    <h3>Arte por el planeta</h3>
-                    <p>Visibilizamos causas socioambientales organizando concursos de arte infantil y juvenil que culminan en exposiciones y eventos de premiación.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Marketing con Causa</span>
-                    <h3>Kits verdes para familias</h3>
-                    <p>Llevamos la sostenibilidad al hogar entregando a las familias kits educativos con bolsas reutilizables, semillas y guías prácticas mediante códigos QR.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Marketing con Causa</span>
-                    <h3>Formación de líderes</h3>
-                    <p>Desarrollamos el liderazgo social desde la infancia mediante talleres escolares, diseñando campañas y reconociendo a los embajadores con kits básicos.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Cultura y Bienestar</span>
-                    <h3>Juntos por el planeta</h3>
-                    <p>Fortalecemos el vínculo empresa-familia organizando concursos de expresión artística con temática ambiental, culminando en exposiciones corporativas.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Cultura y Bienestar</span>
-                    <h3>Día DASH familiar</h3>
-                    <p>Reforzamos la unión comunitaria mediante encuentros familiares como picnics sustentables, círculos de gratitud y talleres de siembra interactivos.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Cultura y Bienestar</span>
-                    <h3>Huerto en la empresa</h3>
-                    <p>Fomentamos la salud mental y la conexión natural de los colaboradores instalando un huerto urbano institucional como espacio permanente de bienestar.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Ambiental</span>
-                    <h3>Reforestación comunitaria</h3>
-                    <p>Recuperamos áreas degradadas organizando jornadas profesionales de plantación con especies nativas, involucrando participación técnica y ciudadana.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Ambiental</span>
-                    <h3>Captación de agua</h3>
-                    <p>Atendemos la escasez hídrica instalando sistemas de captación pluvial en escuelas vulnerables, acompañados de talleres técnicos comunitarios.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Ambiental</span>
-                    <h3>Adopción de áreas verdes</h3>
-                    <p>Mejoramos los espacios de la ciudad mediante el mantenimiento constante, la instalación de señalética y la educación ambiental en parques y camellones.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Ambiental</span>
-                    <h3>Senderos interpretativos</h3>
-                    <p>Promovemos la educación ambiental en parques públicos diseñando e instalando señalética informativa sobre la biodiversidad y los servicios ecosistémicos.</p>
-                </div>
-            </div>
-
-            <div class="card-proyecto">
-                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1587334205562-b91cbb47cd89?auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="card-overlay"></div>
-                <div class="proyecto-body">
-                    <span class="proyecto-tag">Enfoque Ambiental</span>
-                    <h3>Jardines polinizadores</h3>
-                    <p>Aumentamos la biodiversidad urbana construyendo e instalando flora nativa y señalética para crear espacios seguros que atraen polinizadores vitales.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-ac">
-        <h3>Haz que tu organización deje una huella imborrable.</h3>
-        <p style="font-size: 1.2rem; margin-bottom: 20px;">Diseñemos juntos un programa de impacto a la medida de tus objetivos.</p>
-        <a href="contacto.html" class="btn-cta-ac">Quiero ser aliado DASH</a>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 DASH México. Todos los derechos reservados.</p>
-    </footer>
-
-    <script>
-        function abrirPestana(evento, idPanel) {
-            let botones = document.getElementsByClassName("eje-btn");
-            for (let i = 0; i < botones.length; i++) {
-                botones[i].classList.remove("active");
-            }
-            let paneles = document.getElementsByClassName("pane-eje");
-            for (let i = 0; i < paneles.length; i++) {
-                paneles[i].classList.remove("active");
-            }
-            evento.currentTarget.classList.add("active");
-            document.getElementById(idPanel).classList.add("active");
-        }
-    </script>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-big">Desarrollo<br><span class="grad">ambiental, social<br>y humano.</span></div>
+      <nav class="f-links" aria-label="Pie">
+        <a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="consultoria.html">Consultoría</a><a href="ac.html">DASH A.C.</a><a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="f-bot"><span>&copy; 2026 DASH México. Todos los derechos reservados.</span><span>Querétaro, México · hola@dashmexico.com</span></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
 </body>
 </html>
