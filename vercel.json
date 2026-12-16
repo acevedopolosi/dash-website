@@ -54,11 +54,25 @@
       "source": "/Estrategia2027/:path+",
       "destination": "/EstrategiaQro/:path+",
       "permanent": false
+    },
+    {
+      "source": "/analisis",
+      "destination": "/PlataformaQro/",
+      "permanent": false
     }
   ],
   "headers": [
     {
       "source": "/dash/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/PlataformaQro/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
