@@ -105,7 +105,7 @@ let B=null;
 async function abrir(clave){
   const k=norm(clave);if(k.length<5)throw new Error('clave');
   const fid=hex(await pbkdf2(k,enc.encode('dashmx-archivo'),100000,128));
-  const r=await fetch('/PlataformaQro/d/'+fid+'.bin',{cache:'no-store'});if(r.status===404)throw new Error('clave');if(!r.ok)throw new Error('servidor '+r.status);
+  let r;for(const c of ['PlataformaQro','PlataformaChh','PlataformaNl','PlataformaMich']){r=await fetch('/'+c+'/d/'+fid+'.bin',{cache:'no-store'});if(r.status!==404)break}if(r.status===404)throw new Error('clave');if(!r.ok)throw new Error('servidor '+r.status);
   const buf=new Uint8Array(await r.arrayBuffer()),sal=buf.slice(0,16),iv=buf.slice(16,28);
   const llave=await crypto.subtle.importKey('raw',await pbkdf2(k,sal,200000,256),'AES-GCM',false,['decrypt']);
   let plano;try{plano=await crypto.subtle.decrypt({name:'AES-GCM',iv},llave,buf.slice(28))}catch(e){throw new Error('descifrado ('+buf.length+' bytes)')}
@@ -143,12 +143,12 @@ function portada(){
   const P=B.portada,hw=$('hw');
   let h=`<section class="hero"><div class="kick">${esc(P.kicker)}</div><h1>${esc(P.titulo)}</h1>${P.sub?`<p class="sub">${esc(P.sub)}</p>`:''}<span class="chip">${esc(P.cand)}</span></section>`;
   if(P.grupos){
-    for(const g of P.grupos){h+=`<section class="grp"><h2>${esc(g.t)}</h2><div class="tiles">`+g.items.map(it=>`<button type="button" data-p="${it.p}" data-h="${it.h??''}"><b>${esc(it.t)}${it.r?`<small class="${/^Morena/.test(it.r.g)?'pos':it.r.g==='PAN'?'neg':'oth'}">${esc(it.r.g.replace('Morena, PT y PVEM','Morena+').replace('Morena y PT','Morena+'))} +${it.r.p.toFixed(1)}</small>`:''}</b><span>${esc(it.s||'')}</span></button>`).join('')+`</div></section>`}
+    for(const g of P.grupos){h+=`<section class="grp"><h2>${esc(g.t)}</h2><div class="tiles">`+g.items.map(it=>`<button type="button" data-p="${it.p}" data-h="${it.h??''}"><b>${esc(it.t)}${it.r?`<small class="${/^Morena/.test(it.r.g)?'pos':(it.r.g==='PAN'||it.r.g===P.rival)?'neg':'oth'}">${esc(it.r.g.replace('Morena, PT y PVEM','Morena+').replace('Morena y PT','Morena+'))} +${it.r.p.toFixed(1)}</small>`:''}</b><span>${esc(it.s||'')}</span></button>`).join('')+`</div></section>`}
     h+=`<p class="note">Cada tarjeta muestra quién gana y por cuántos puntos en el simulador con los supuestos base. Morena+ es Morena y PT, más el PVEM donde van en coalición (gubernatura y diputaciones federales).</p>`;
   }else{
     const go=`<div class="go">`+P.ir.map(x=>`<button type="button" data-p="${x.p}" data-h="${x.h??''}" data-t="${x.tab||''}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span><em aria-hidden="true">→</em></button>`).join('')+`</div>`;
     h+=`<div class="grid"><div><div class="figs">${P.figs.map(figHTML).join('')}</div>${go}</div>${mapaSVG(P)}</div>`;
-    h+=`<p class="note">Cifras históricas de los resultados oficiales por sección. Ventaja positiva = Morena y aliados adelante del PAN.</p>`;
+    h+=`<p class="note">Cifras históricas de los resultados oficiales por sección. Ventaja positiva = Morena y aliados adelante de${P.rival?(/^el /.test(P.rival)?'l '+esc(P.rival.slice(3)):' '+esc(P.rival)):'l PAN'}.</p>`;
   }
   hw.innerHTML=h;
   hw.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>__go(b.dataset.p,b.dataset.h,b.dataset.t));

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0c10">
+<title>DASH · Estrategia Electoral 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0;--card:linear-gradient(180deg,#131824 0%,#0e121a 100%)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1100px 600px at 15% -10%,rgba(196,58,99,.18),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(217,180,95,.09),transparent 60%),var(--bg) no-repeat fixed;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mark{font-weight:800;font-stretch:125%;letter-spacing:.2em;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* acceso */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#f{width:min(100%,420px);display:grid;gap:14px;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:clamp(26px,5vw,40px);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.04)}
+#f .mark{font-size:20px}
+#f h1{font-stretch:112%;font-weight:800;font-size:clamp(26px,5vw,32px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
+#f p{margin:0 0 6px;color:var(--mut)}
+#f label{font-weight:600;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+#k{font:inherit;font-size:26px;font-weight:700;letter-spacing:.35em;text-align:center;text-transform:uppercase;min-height:60px;padding:8px 12px;border:1px solid #2e3546;border-radius:14px;background:#0d1118;color:var(--ink);width:100%}
+#k::placeholder{color:#3a4252;letter-spacing:.35em}
+#k:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(217,180,95,.15)}
+#b{font-weight:800;font-size:16px;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16120a;box-shadow:0 10px 30px rgba(217,180,95,.25)}
+#b:disabled{opacity:.7;cursor:wait}
+#err{color:#ff8fa8;font-weight:600;min-height:1.5em;text-align:center}
+.foot{color:#596173;font-size:12.5px;text-align:center;margin-top:4px}
+
+/* portada */
+#home{min-height:100vh}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(4vw,16px);background:rgba(10,12,16,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.top .mark{font-size:16px}
+.top .sp{flex:1}
+.top button{background:none;border:1px solid #2e3546;color:var(--mut);border-radius:999px;padding:7px 16px;font-size:14px}
+.top button:hover{color:var(--ink);border-color:#3d4659}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,48px) max(4vw,16px) 60px}
+.kick{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.hero h1{font-stretch:115%;font-weight:800;font-size:clamp(36px,6vw,68px);line-height:1;letter-spacing:-.03em;margin:8px 0 6px}
+.hero .sub{color:#b9c0cc;font-size:17px;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(196,58,99,.14);border:1px solid rgba(196,58,99,.45);color:#ffd0dc;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mor);box-shadow:0 0 10px var(--mor)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:28px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:18px 18px 16px}
+.fig b{display:block;font-stretch:108%;font-weight:800;font-size:clamp(24px,2.5vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.015em;white-space:nowrap}
+.fig i{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:4px;opacity:.85;letter-spacing:0}
+.fig span{display:block;color:var(--mut);font-size:13.5px;margin-top:6px;line-height:1.35}
+.pos{color:#ff7a9c}.neg{color:#7fb2ff}.oth{color:#8fd694}
+.mapc{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.mapc svg{width:100%;flex:1;min-height:260px;max-height:420px}
+.mapc path{stroke:#0a0c10;stroke-width:.6;vector-effect:non-scaling-stroke}
+.leg{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px;margin-top:8px;flex-wrap:wrap}
+.leg .bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pan),#1b2130 50%,var(--mor));align-self:center}
+.go{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.go button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:4px 14px;background:linear-gradient(180deg,#1a1f2c,#121722);border:1px solid #333b4d;border-radius:16px;padding:14px 18px;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.go button:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(217,180,95,.2)}
+.go b{font-stretch:112%;font-weight:800;font-size:21px}
+.go span{grid-column:1;color:var(--mut);font-size:15px}
+.go em{grid-row:1/3;grid-column:2;font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16120a;font-size:22px;font-weight:800}
+.note{color:#596173;font-size:12.5px;margin-top:26px}
+/* lanzador maestro */
+.grp{margin-top:34px}
+.grp h2{font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.tiles button{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;color:var(--ink);text-align:left;display:grid;gap:2px;transition:border-color .15s,transform .15s}
+.tiles button:hover{border-color:var(--gold);transform:translateY(-1px)}
+.tiles b{font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tiles b small{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid currentColor}
+.tiles span{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.mapc svg{min-height:220px}}
+@media(max-width:520px){.fig{padding:14px}.fig b{font-size:23px}.go b{font-size:21px}}
+</style>
+</head>
+<body>
+<main id="login">
+  <form id="f" autocomplete="off">
+    <div class="mark">DASH</div>
+    <h1>Estrategia Electoral 2027</h1>
+    <label for="k">Clave de acceso</label>
+    <input id="k" name="k" type="password" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" required>
+    <button id="b" type="submit">Entrar</button>
+    <div id="err" role="alert"></div>
+  </form>
+</main>
+<div id="home" hidden>
+  <div class="top"><span class="mark">DASH</span><span class="sp"></span><button type="button" id="salir">Salir</button></div>
+  <div class="wrap" id="hw"></div>
+</div>
+<iframe id="app" title="Análisis" hidden></iframe>
+<script>
+{
+const enc=new TextEncoder(),norm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function pbkdf2(pass,salt,iter,bits){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,bits))}
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('es-MX'),N=v=>nf.format(Math.round(v));
+const sg=v=>(v>0?'+':v<0?'−':'')+nf.format(Math.abs(Math.round(v)));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let B=null;
+async function abrir(clave){
+  const k=norm(clave);if(k.length<5)throw new Error('clave');
+  const fid=hex(await pbkdf2(k,enc.encode('dashmx-archivo'),100000,128));
+  let r;for(const c of ['PlataformaQro','PlataformaChh','PlataformaNl','PlataformaMich']){r=await fetch('/'+c+'/d/'+fid+'.bin',{cache:'no-store'});if(r.status!==404)break}if(r.status===404)throw new Error('clave');if(!r.ok)throw new Error('servidor '+r.status);
+  const buf=new Uint8Array(await r.arrayBuffer()),sal=buf.slice(0,16),iv=buf.slice(16,28);
+  const llave=await crypto.subtle.importKey('raw',await pbkdf2(k,sal,200000,256),'AES-GCM',false,['decrypt']);
+  let plano;try{plano=await crypto.subtle.decrypt({name:'AES-GCM',iv},llave,buf.slice(28))}catch(e){throw new Error('descifrado ('+buf.length+' bytes)')}
+  const txt=await new Response(new Blob([plano]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+const INJ=`<script>(function(){const B=parent.__B;const of=window.fetch.bind(window);window.__H=parent.__h;window.__T=parent.__t;
+window.fetch=function(u,o){const n=String(u).split('?')[0].split('#')[0].split('/').pop();if(B.data[n]!==undefined)return Promise.resolve(new Response(B.data[n],{headers:{'Content-Type':'application/json'}}));return of(u,o)};
+const rs=history.replaceState.bind(history);history.replaceState=function(){try{rs.apply(null,arguments)}catch(e){}};
+document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(/^(https?:|mailto:)/.test(h))return;e.preventDefault();if(h==='#salir'){parent.__salir();return}if(h==='#inicio'){parent.__home();return}const p=h.split('#')[0];if(B.pages[p])parent.__go(p,h.split('#')[1]||'')});
+document.addEventListener('DOMContentLoaded',function(){const nav=document.querySelector('nav');if(!nav)return;nav.querySelectorAll('a[href]').forEach(function(a){if(!B.pages[a.getAttribute('href')])a.remove()});nav.querySelectorAll('span').forEach(function(s){s.remove()});if(Object.keys(B.pages).length===1){const f=nav.querySelector('a[href]');if(f)f.textContent=B.portada.titulo}const i=document.createElement('a');i.href='#inicio';i.textContent='Inicio';nav.insertBefore(i,nav.firstChild);const x=document.createElement('a');x.href='#salir';x.textContent='Salir';x.style.marginLeft='auto';nav.appendChild(x)});
+})();<\/script>`;
+function guardar(o){try{o?sessionStorage.setItem('dmx_p',JSON.stringify(o)):sessionStorage.removeItem('dmx_p')}catch(e){}}
+window.__go=(p,h,t)=>{window.__h=h||'';window.__t=t||'';const ifr=$('app');ifr.srcdoc=B.pages[p].replace(/<head>/i,'<head>'+INJ);ifr.hidden=false;$('login').hidden=true;$('home').hidden=true;document.title=B.portada.titulo+' · DASH';guardar({p,h:h||'',t:t||''})};
+window.__home=()=>{$('app').hidden=true;$('app').srcdoc='';$('login').hidden=true;$('home').hidden=false;document.title=B.portada.titulo+' · DASH';guardar(null);window.scrollTo(0,0)};
+window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}location.reload()};
+$('salir').onclick=()=>__salir();
+
+function mapaSVG(P){
+  let G;try{G=JSON.parse(B.data['geo.json'])}catch(e){return ''}
+  const F=G.features.filter(f=>P.mapa[f.properties.b]!=null);if(!F.length)return '';
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const rings=g=>g.type==='Polygon'?g.coordinates:g.coordinates.flat();
+  for(const f of F)for(const r of rings(f.geometry))for(const [x,y] of r){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  const k=Math.cos((y0+y1)/2*Math.PI/180),W=(x1-x0)*k,H=y1-y0,S=1000/Math.max(W,H);
+  const pt=([x,y])=>((x-x0)*k*S).toFixed(1)+','+((y1-y)*S).toFixed(1);
+  const col=v=>{const a=Math.min(1,.22+Math.abs(v)/35);return v>=0?`rgba(196,58,99,${a})`:`rgba(61,134,240,${a})`};
+  const ps=F.map(f=>{const v=P.mapa[f.properties.b];return `<path fill="${col(v)}" d="${rings(f.geometry).map(r=>'M'+r.map(pt).join('L')+'Z').join('')}"><title>Sección ${f.properties.b}: ${v>0?'Morena +':'PAN +'}${Math.abs(v).toFixed(1)} pts</title></path>`}).join('');
+  return `<div class="mapc"><svg viewBox="-10 -10 ${(W*S+20).toFixed(0)} ${(H*S+20).toFixed(0)}" role="img" aria-label="${esc(P.mapal)}">${ps}</svg><div class="leg"><span>PAN adelante</span><span class="bar"></span><span>Morena adelante</span></div><div class="leg"><span>${esc(P.mapal)}</span></div></div>`;
+}
+function figHTML(f){
+  if(f.k==='mg')return `<div class="fig"><b class="${f.v>=0?'pos':'neg'}">${sg(f.v)}<i>${f.pts>0?'+':f.pts<0?'−':''}${Math.abs(f.pts).toFixed(1)} pts</i></b><span>${esc(f.l)}</span></div>`;
+  return `<div class="fig"><b>${N(f.v)}</b><span>${esc(f.l)}</span></div>`;
+}
+function portada(){
+  const P=B.portada,hw=$('hw');
+  let h=`<section class="hero"><div class="kick">${esc(P.kicker)}</div><h1>${esc(P.titulo)}</h1>${P.sub?`<p class="sub">${esc(P.sub)}</p>`:''}<span class="chip">${esc(P.cand)}</span></section>`;
+  if(P.grupos){
+    for(const g of P.grupos){h+=`<section class="grp"><h2>${esc(g.t)}</h2><div class="tiles">`+g.items.map(it=>`<button type="button" data-p="${it.p}" data-h="${it.h??''}"><b>${esc(it.t)}${it.r?`<small class="${/^Morena/.test(it.r.g)?'pos':(it.r.g==='PAN'||it.r.g===P.rival)?'neg':'oth'}">${esc(it.r.g.replace('Morena, PT y PVEM','Morena+').replace('Morena y PT','Morena+'))} +${it.r.p.toFixed(1)}</small>`:''}</b><span>${esc(it.s||'')}</span></button>`).join('')+`</div></section>`}
+    h+=`<p class="note">Cada tarjeta muestra quién gana y por cuántos puntos en el simulador con los supuestos base. Morena+ es Morena y PT, más el PVEM donde van en coalición (gubernatura y diputaciones federales).</p>`;
+  }else{
+    const go=`<div class="go">`+P.ir.map(x=>`<button type="button" data-p="${x.p}" data-h="${x.h??''}" data-t="${x.tab||''}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span><em aria-hidden="true">→</em></button>`).join('')+`</div>`;
+    h+=`<div class="grid"><div><div class="figs">${P.figs.map(figHTML).join('')}</div>${go}</div>${mapaSVG(P)}</div>`;
+    h+=`<p class="note">Cifras históricas de los resultados oficiales por sección. Ventaja positiva = Morena y aliados adelante de${P.rival?(/^el /.test(P.rival)?'l '+esc(P.rival.slice(3)):' '+esc(P.rival)):'l PAN'}.</p>`;
+  }
+  hw.innerHTML=h;
+  hw.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>__go(b.dataset.p,b.dataset.h,b.dataset.t));
+}
+async function entrar(clave,silencioso){
+  const b=$('b'),err=$('err');b.disabled=true;b.textContent='Abriendo…';err.textContent='';
+  try{B=await abrir(clave);window.__B=B;try{sessionStorage.setItem('dmx_k',clave)}catch(e){}portada();
+    let s=null;try{s=JSON.parse(sessionStorage.getItem('dmx_p'))}catch(e){}
+    if(s&&B.pages[s.p])__go(s.p,s.h,s.t);else __home()}
+  catch(e){$('login').hidden=false;if(!silencioso)err.textContent=e.message==='clave'?'Clave incorrecta.':'No se pudo abrir ('+(e.message||e.name)+'). Avísale al equipo con este mensaje.'}
+  finally{b.disabled=false;b.textContent='Entrar'}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();entrar($('k').value)});
+let g=null;try{g=sessionStorage.getItem('dmx_k')}catch(e){}if(g){$('login').hidden=true;entrar(g,true)}
+}
+</script>
+</body>
+</html>
