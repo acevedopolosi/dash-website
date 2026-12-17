@@ -80,22 +80,12 @@ ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height
 .btn.g{background:linear-gradient(180deg,#f0d48f,#d9b45f);color:#1a1405}
 .btn.o{border:1px solid rgba(217,180,95,.5);color:var(--gold2)}
 .note{font-size:13px;color:var(--mut);margin-top:26px;max-width:80ch}
+footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);text-decoration:underline}
 footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-/* reporte gratis */
-.free{position:relative;padding:40px 36px;border-radius:26px;border:1px solid rgba(217,180,95,.55);background:linear-gradient(160deg,rgba(217,180,95,.16),rgba(217,180,95,.03) 45%,var(--soft) 80%);overflow:hidden}
-.free::before{content:"GRATIS";position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:var(--gold);color:#1a1405;font-weight:800;letter-spacing:.2em;font-size:12px;padding:6px 48px}
-.free .k{color:var(--gold2)}
-.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
-.inc div{border-top:2px solid var(--gold);padding-top:14px}
-.inc b{display:block;font-size:17px;margin-bottom:4px}.inc p{margin:0;color:#c9ced8;font-size:14.5px}
-.edos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.edo{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;padding:16px;border-radius:16px;border:1px solid var(--rule);background:#0e1118;text-decoration:none;color:var(--ink)}
-.edo b{font-size:18px;font-stretch:110%}.edo span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-a.edo{border-color:rgba(217,180,95,.7);background:rgba(217,180,95,.10)}a.edo span{color:var(--gold2)}a.edo:hover{background:rgba(217,180,95,.2)}
-div.edo{opacity:.55}div.edo span{color:var(--mut)}
-.free .reg{margin:18px 0 0;color:var(--mut);font-size:14px}
-@media screen and (max-width:900px){.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.edos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media screen and (max-width:520px){.inc,.edos{grid-template-columns:minmax(0,1fr)}.free{padding:30px 22px}}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding:16px 20px;border-radius:14px;border:1px solid rgba(217,180,95,.3);background:rgba(217,180,95,.04);font-size:14.5px;color:#c9ced8}
+.gr p{margin:0;max-width:70ch}.gr b{color:var(--gold2)}.gr a{color:var(--gold2);font-weight:800;text-decoration:none;white-space:nowrap}.gr a:hover{text-decoration:underline}
+.tb{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media screen and (max-width:640px){.top{flex-direction:column;align-items:flex-start;gap:14px}.tb{justify-content:flex-start;gap:8px}.tb .btn{min-height:36px;padding:0 14px;font-size:13.5px}}
 [hidden]{display:none!important}
 @media screen and (max-width:760px){.stats,.pil{grid-template-columns:minmax(0,1fr)}.mod,.mod.rev,.offer,.how{grid-template-columns:minmax(0,1fr)}.mod.rev .txt{order:0}.segs{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.offer{padding:26px}}
 /* impresión: carta, una sección por página */
@@ -126,13 +116,12 @@ div.edo{opacity:.55}div.edo span{color:var(--mut)}
 <div class="wrap">
 
 <header class="cover">
-  <div class="top"><div class="mark">DASH</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o in" href="#gratis">Reporte gratis</a><a class="btn g in" href="/PlataformaQro/">Ingresar</a></div></div>
+  <div class="top"><div class="mark">DASH</div><div class="tb"><a class="btn o in" href="#contacto">Agendar demo</a><a class="btn g in" href="/PlataformaQro/">Ingresar</a></div></div>
   <div class="mid">
     <div class="k">Estrategia Electoral 2027 · Querétaro</div>
     <h1>Tu territorio,<br><span>sección por sección.</span></h1>
     <p class="lead">Una plataforma para que tu campaña sepa dónde están sus votos, a quién sacar a votar, dónde disputar y dónde cuidar cada casilla.</p>
     <div class="chips"><span class="chip">Análisis</span><span class="chip">Simulador</span><span class="chip">Territorio</span><span class="chip">Avance</span></div>
-    <div class="contact noprint"><a class="btn g" href="/PlataformaQro/">Ingresar a la plataforma</a><a class="btn o" href="#gratis">Ver tu estado gratis</a><a class="btn o" href="#contacto">Agendar una demo</a></div>
   </div>
   <div class="foot"><span>Resultados oficiales INE e IEEQ 2015–2024 · Datos del INEGI</span><span>dashmexico.com/EstrategiaQro</span></div>
 </header>
@@ -147,29 +136,6 @@ div.edo{opacity:.55}div.edo span{color:var(--mut)}
     <div class="stat"><b>1,090</b><span>Secciones electorales vigentes. En cada una, la situación es distinta.</span></div>
   </div>
   <p>Ganar en 2027 no depende solo de convencer. Depende de saber <b>a quién sacar a votar, a quién recuperar, dónde se decide la elección y dónde no conviene gastar</b>. Eso se responde sección por sección, con datos.</p>
-</section>
-
-<section id="gratis">
-  <div class="free">
-    <div class="k">Reporte estatal gratuito</div>
-    <h2>Mira gratis tu estado, a grandes rasgos.</h2>
-    <p class="lead">Antes de hablar de tu territorio, revisa cómo llega tu estado a 2027. Te registras y lo abres en ese momento, sin clave.</p>
-    <div class="inc">
-      <div><b>Doce elecciones</b><p>Cómo ha votado el estado de 2015 a 2024, con su mapa por municipio.</p></div>
-      <div><b>2027 sin presidencial</b><p>Cuántos votos de Sheinbaum no llegaron a la elección local.</p></div>
-      <div><b>Cada municipio</b><p>Dónde Morena y aliados ganan, pierden o cerraron la distancia.</p></div>
-      <div><b>Lo que está en juego</b><p>Cuántas secciones bisagra y votos definen cada municipio.</p></div>
-    </div>
-    <h3>Elige tu estado</h3>
-    <div class="edos" style="margin-top:14px">
-      <a class="edo" href="/ReporteQro/"><b>Querétaro</b><span>Ver reporte →</span></a>
-      <div class="edo" aria-disabled="true"><b>Chihuahua</b><span>Próximamente</span></div>
-      <div class="edo" aria-disabled="true"><b>Nuevo León</b><span>Próximamente</span></div>
-      <div class="edo" aria-disabled="true"><b>Michoacán</b><span>Próximamente</span></div>
-      <div class="edo" aria-disabled="true"><b>Aguascalientes</b><span>Próximamente</span></div>
-    </div>
-    <p class="reg">Pedimos nombre, WhatsApp, correo, municipio de interés y tu papel en la campaña. Sin detalle por sección: eso es lo que hace la plataforma.</p>
-  </div>
 </section>
 
 <section>
@@ -293,17 +259,13 @@ div.edo{opacity:.55}div.edo span{color:var(--mut)}
       <a class="btn o" href="mailto:hola@dashmexico.com?subject=Agendar%20demo%20%C2%B7%20Estrategia%20Electoral%202027">Agendar por correo</a>
     </div>
   </div>
-  <div class="contact">
-    <a class="btn o" href="https://wa.me/524423835199">WhatsApp 442 383 5199</a>
-    <a class="btn o" href="mailto:hola@dashmexico.com">hola@dashmexico.com</a>
-    <a class="btn o noprint" href="/PlataformaQro/">Ingresar a la plataforma</a>
-  </div>
   <p class="pr">Agenda tu demo por videollamada escribiendo por WhatsApp al <b>442 383 5199</b>. Si ya tienes tu clave, ingresa en <b>dashmexico.com/EstrategiaQro</b>.</p>
   <div class="rnp"><b>Proveedor inscrito en el Registro Nacional de Proveedores (RNP) del INE.</b><span>Emitimos factura (CFDI) para que el gasto de tu campaña se compruebe ante la fiscalización del INE.</span><span class="id">Número de registro en el RNP: <b>202608052226154</b></span></div>
+  <div class="gr noprint" id="gratis"><p><b>¿Quieres ver antes el panorama?</b> Te compartimos sin costo un reporte de Querétaro a grandes rasgos: doce elecciones, 2027 sin presidencial y sus 18 municipios.</p><a href="/ReporteQro/">Ver el reporte de Querétaro →</a></div>
 </section>
 
 </div>
 
-<footer class="wrap"><span class="mark">DASH</span><span>Estrategia Electoral 2027 · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><a class="btn o" href="/PlataformaQro/">Ingresar</a></footer>
+<footer class="wrap"><span>Estrategia Electoral 2027 · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><span><a href="https://wa.me/524423835199">WhatsApp 442 383 5199</a> · <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></span></footer>
 </body>
 </html>
