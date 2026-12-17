@@ -56,6 +56,7 @@ form{background:var(--soft);border:1px solid rgba(217,180,95,.35);border-radius:
 .leg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#c9ced8;margin:0 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .map svg{width:100%;height:auto;display:block}
 .map path{stroke:#0a0c10;stroke-width:2;cursor:pointer;transition:opacity .15s}
+.tend{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px}.tend .card{padding:18px}
 .map path.on{stroke:#ffffff;stroke-width:3.5}
 .ramp{height:10px;border-radius:6px;background:linear-gradient(90deg,#1f5fb8,#3d86f0 30%,#2a2f3b 50%,#c43a63 70%,#7d1636);margin:12px 0 4px}
 .rl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
@@ -88,14 +89,14 @@ footer{padding:30px 0 46px;border-top:1px solid var(--rule);color:var(--mut);fon
     <div class="cover" style="padding-bottom:10px">
       <div class="k">Reporte estatal gratuito · Rumbo a 2027</div>
       <h1>Querétaro, <span>a grandes rasgos.</span></h1>
-      <p class="lead" style="margin-top:20px">Cómo ha votado el estado de 2015 a 2024, qué cambia en 2027 sin elección presidencial y cómo está cada uno de sus 18 municipios. Con datos oficiales del INE y del IEEQ.</p>
+      <p class="lead" style="margin-top:20px">Cómo ha votado el estado en doce elecciones, de 2015 a 2024, qué cambia en 2027 sin elección presidencial y cómo está cada uno de sus 18 municipios. Con datos oficiales del INE y del IEEQ.</p>
     </div>
     <div class="reg">
       <div>
         <h2>Regístrate y ábrelo en este momento</h2>
         <p class="mut">Es gratis y no necesitas clave. Incluye:</p>
         <ul>
-          <li>La tendencia del estado en diez elecciones, de 2015 a 2024.</li>
+          <li>La tendencia del estado en doce elecciones, de 2015 a 2024, con su mapa por municipio.</li>
           <li>El voto que se pierde cuando no hay presidencial en la boleta.</li>
           <li>Un mapa y una tabla de los 18 municipios.</li>
           <li>Cuántas secciones definen cada municipio, para que veas el tamaño de lo que está en juego.</li>
@@ -167,21 +168,22 @@ $('f').addEventListener('submit',async ev=>{
   }catch(e){m.textContent='No pudimos registrarte en este momento. Intenta de nuevo o escríbenos por WhatsApp al 442 383 5199.';b.disabled=false;b.textContent='Ver el reporte de Querétaro'}
 });
 
-function dots(S){
-  const W=900,rh=42,top=34,H=top+S.length*rh+10,x0=250,x1=W-70,X=v=>x0+(x1-x0)*v/70;
+function dots(S,sel){
+  const W=620,rh=40,top=34,H=top+S.length*rh+10,x0=200,x1=W-62,X=v=>x0+(x1-x0)*v/70;
   let g=`<svg class="dots" viewBox="0 0 ${W} ${H}" role="img" aria-label="Porcentaje de votos por elección">`;
-  for(const t of [0,10,20,30,40,50,60,70])g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top-12}" y2="${H-8}" stroke="#222836"/><text x="${X(t)}" y="${top-18}" fill="#8e97a8" font-size="14" text-anchor="middle">${t}%</text>`;
-  S.forEach((s,i)=>{const y=top+i*rh+rh/2,a=X(s.m),b=X(s.pan),up=s.m>=s.pan;
-    g+=`<text x="0" y="${y+5}" fill="#d3d8e0" font-size="16">${esc(s.l)}</text>`;
+  for(const t of [0,20,40,60])g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top-12}" y2="${H-8}" stroke="#222836"/><text x="${X(t)}" y="${top-18}" fill="#8e97a8" font-size="13" text-anchor="middle">${t}%</text>`;
+  S.forEach((s,i)=>{const y=top+i*rh+rh/2,a=X(s.m),b=X(s.pan),up=s.m>=s.pan,on=s.e===sel;
+    g+=`<g data-e="${s.e}" style="cursor:pointer"><rect x="-6" y="${y-rh/2+2}" width="${W+6}" height="${rh-4}" rx="8" fill="${on?'#232a3a':'transparent'}"/>`;
+    g+=`<text x="0" y="${y+5}" fill="${on?'#f0d48f':'#d3d8e0'}" font-size="15" font-weight="${on?700:400}">${esc(s.l).replace('Diputación','Dip.')}</text>`;
     g+=`<line x1="${Math.min(a,b)}" x2="${Math.max(a,b)}" y1="${y}" y2="${y}" stroke="${up?'#c43a63':'#3d86f0'}" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>`;
     g+=`<circle cx="${b}" cy="${y}" r="8" fill="#3d86f0"/><circle cx="${a}" cy="${y}" r="8" fill="#c43a63"/>`;
-    g+=`<text x="${Math.max(a,b)+14}" y="${y+5}" fill="${up?'#f08aa7':'#7fb0ff'}" font-size="14" font-weight="700">${SG(s.m-s.pan)}</text>`});
+    g+=`<text x="${Math.max(a,b)+14}" y="${y+5}" fill="${up?'#f08aa7':'#7fb0ff'}" font-size="14" font-weight="700">${SG(s.m-s.pan)}</text></g>`});
   return g+'</svg>';
 }
-function mapa(D,sel){
+function mapa(D,sel,el){
   const M=D.mapa,col=v=>{const t=Math.max(-1,Math.min(1,v/30));const c=t>=0?[[42,47,59],[196,58,99],[125,22,54]]:[[42,47,59],[61,134,240],[31,95,184]],u=Math.abs(t),f=u<.6?u/.6:(u-.6)/.4,a=u<.6?c[0]:c[1],b=u<.6?c[1]:c[2];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*f)).join(',')})`};
   let g=`<svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa por municipio">`;
-  for(const m of D.mun){const p=M.p[m.mi];if(p)g+=`<path data-mi="${m.mi}" class="${sel===m.mi?'on':''}" d="${p}" fill="${col(m.mg24)}"><title>${esc(m.m)}: ${SG(m.mg24)} pts</title></path>`}
+  for(const m of D.mun){const p=M.p[m.mi],v=el?m.e[el]:m.mg24;if(p&&v!=null)g+=`<path data-mi="${m.mi}" class="${sel===m.mi?'on':''}" d="${p}" fill="${col(v)}"><title>${esc(m.m)}: ${SG(v)} pts</title></path>`}
   return g+'</svg>';
 }
 function det(m){
@@ -209,9 +211,12 @@ function pinta(D,munSel){
       <div class="stat"><b>${C.munGana} de ${C.munTot}</b><span>municipios donde Morena y PT superaron al PAN en el ayuntamiento 2024.</span></div>
     </div></div>`;
   h+=`<section><div class="k">Tendencia</div><h2>Cómo ha votado ${esc(D.nombre)}, 2015–2024</h2>
-    <p class="mut" style="max-width:70ch">Porcentaje de la votación en cada elección. La cifra a la derecha es la diferencia entre Morena y aliados y el PAN.</p>
-    <div class="leg"><span><i style="background:#c43a63"></i>Morena y aliados (PT y Verde)</span><span><i style="background:#3d86f0"></i>PAN</span></div>
-    <div class="card">${dots(S)}</div></section>`;
+    <p class="mut" style="max-width:70ch">Porcentaje de la votación en cada elección. La cifra a la derecha es la diferencia entre Morena y aliados y el PAN. Compara las presidenciales de 2018 y 2024 con las elecciones de 2021, que no tuvieron presidencial, como 2027.</p>
+    <div class="leg"><span><i style="background:#c43a63"></i>Morena y aliados</span><span><i style="background:#3d86f0"></i>PAN</span></div>
+    <div class="grid2 tend"><div class="card" id="tdots">${dots(S,'P24')}</div>
+    <div class="card map"><div class="k" id="tlab">${esc(s('P24').l)} · por municipio</div><div id="tmap">${mapa(D,null,'P24')}</div><div class="ramp"></div><div class="rl"><span>PAN +30 pts</span><span>Empate</span><span>Morena y aliados +30 pts</span></div>
+    <p class="mut" style="font-size:14px;margin:12px 0 0" id="tsum"></p></div></div>
+    <p class="note">Toca una elección para ver el mapa. En 2018, Morena y aliados es Morena, PT y Encuentro Social; el Verde fue con el PRI y MC con el PAN.</p></section>`;
   h+=`<section><div class="grid2"><div><div class="k">2027</div><h2>Sin presidencial en la boleta</h2>
     <p>En 2024, con Sheinbaum en la boleta, Morena y aliados obtuvieron <b>${P1(conP.m)}</b> en ${esc(D.nombre)}. El mismo día, en los ayuntamientos, obtuvieron <b>${P1(sinP.m)}</b>.</p>
     <p>Sheinbaum sacó <b>${N(C.fuga)} votos más</b> que Morena y PT en los ayuntamientos, el mismo día. En 2027 no habrá presidencial que los lleve a votar.</p>
@@ -237,6 +242,9 @@ function pinta(D,munSel){
   const sel=mi=>{const m=D.mun.find(x=>x.mi===mi);if(!m)return;$('mdet').innerHTML=det(m);
     document.querySelectorAll('#mmap path').forEach(p=>p.classList.toggle('on',+p.dataset.mi===mi));
     document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',+r.dataset.mi===mi))};
+  const tsel=e=>{const x=s(e);$('tdots').innerHTML=dots(S,e);$('tmap').innerHTML=mapa(D,null,e);$('tlab').textContent=x.l+' · por municipio';
+    const g=D.mun.filter(m=>m.e[e]>0).length;$('tsum').innerHTML=`Morena y aliados quedaron arriba del PAN en <b>${g} de ${D.mun.length}</b> municipios.`};
+  tsel('P24');$('tdots').addEventListener('click',ev=>{const g=ev.target.closest('[data-e]');if(g)tsel(g.dataset.e)});
   $('mmap').addEventListener('click',e=>{const p=e.target.closest('path');if(p)sel(+p.dataset.mi)});
   document.querySelector('tbody').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){sel(+r.dataset.mi);$('mdet').scrollIntoView({behavior:'smooth',block:'center'})}});
 }

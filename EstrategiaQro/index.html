@@ -11,7 +11,7 @@
 <style>
 :root{--gu:#9f2241;--gu2:#c2365d;--gu3:#611232;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--soft2:#1b2130;--gold:#d9b45f;--gold2:#f0d48f;--mor:#c43a63;--pan:#3d86f0}
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1100px 650px at 88% -8%,rgba(159,34,65,.42),transparent 62%),radial-gradient(700px 500px at 100% 55%,rgba(97,18,50,.30),transparent 65%),radial-gradient(900px 500px at -10% 10%,rgba(217,180,95,.10),transparent 60%),var(--bg)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 .mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px}
@@ -81,6 +81,21 @@ ul.ck li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height
 .btn.o{border:1px solid rgba(217,180,95,.5);color:var(--gold2)}
 .note{font-size:13px;color:var(--mut);margin-top:26px;max-width:80ch}
 footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* reporte gratis */
+.free{position:relative;padding:40px 36px;border-radius:26px;border:1px solid rgba(217,180,95,.55);background:linear-gradient(160deg,rgba(217,180,95,.16),rgba(217,180,95,.03) 45%,var(--soft) 80%);overflow:hidden}
+.free::before{content:"GRATIS";position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:var(--gold);color:#1a1405;font-weight:800;letter-spacing:.2em;font-size:12px;padding:6px 48px}
+.free .k{color:var(--gold2)}
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+.inc div{border-top:2px solid var(--gold);padding-top:14px}
+.inc b{display:block;font-size:17px;margin-bottom:4px}.inc p{margin:0;color:#c9ced8;font-size:14.5px}
+.edos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.edo{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;padding:16px;border-radius:16px;border:1px solid var(--rule);background:#0e1118;text-decoration:none;color:var(--ink)}
+.edo b{font-size:18px;font-stretch:110%}.edo span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+a.edo{border-color:rgba(217,180,95,.7);background:rgba(217,180,95,.10)}a.edo span{color:var(--gold2)}a.edo:hover{background:rgba(217,180,95,.2)}
+div.edo{opacity:.55}div.edo span{color:var(--mut)}
+.free .reg{margin:18px 0 0;color:var(--mut);font-size:14px}
+@media screen and (max-width:900px){.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.edos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:520px){.inc,.edos{grid-template-columns:minmax(0,1fr)}.free{padding:30px 22px}}
 [hidden]{display:none!important}
 @media screen and (max-width:760px){.stats,.pil{grid-template-columns:minmax(0,1fr)}.mod,.mod.rev,.offer,.how{grid-template-columns:minmax(0,1fr)}.mod.rev .txt{order:0}.segs{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.offer{padding:26px}}
 /* impresión: carta, una sección por página */
@@ -111,13 +126,13 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 <div class="wrap">
 
 <header class="cover">
-  <div class="top"><div class="mark">DASH</div><a class="btn g in" href="/PlataformaQro/">Ingresar</a></div>
+  <div class="top"><div class="mark">DASH</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o in" href="#gratis">Reporte gratis</a><a class="btn g in" href="/PlataformaQro/">Ingresar</a></div></div>
   <div class="mid">
     <div class="k">Estrategia Electoral 2027 · Querétaro</div>
     <h1>Tu territorio,<br><span>sección por sección.</span></h1>
     <p class="lead">Una plataforma para que tu campaña sepa dónde están sus votos, a quién sacar a votar, dónde disputar y dónde cuidar cada casilla.</p>
-    <div class="chips"><span class="chip">Análisis</span><span class="chip">Simulador</span><span class="chip">Territorio</span></div>
-    <div class="contact noprint"><a class="btn g" href="/PlataformaQro/">Ingresar a la plataforma</a><a class="btn o" href="#contacto">Agendar una demo</a></div>
+    <div class="chips"><span class="chip">Análisis</span><span class="chip">Simulador</span><span class="chip">Territorio</span><span class="chip">Avance</span></div>
+    <div class="contact noprint"><a class="btn g" href="/PlataformaQro/">Ingresar a la plataforma</a><a class="btn o" href="#gratis">Ver tu estado gratis</a><a class="btn o" href="#contacto">Agendar una demo</a></div>
   </div>
   <div class="foot"><span>Resultados oficiales INE e IEEQ 2015–2024 · Datos del INEGI</span><span>dashmexico.com/EstrategiaQro</span></div>
 </header>
@@ -134,14 +149,38 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
   <p>Ganar en 2027 no depende solo de convencer. Depende de saber <b>a quién sacar a votar, a quién recuperar, dónde se decide la elección y dónde no conviene gastar</b>. Eso se responde sección por sección, con datos.</p>
 </section>
 
+<section id="gratis">
+  <div class="free">
+    <div class="k">Reporte estatal gratuito</div>
+    <h2>Mira gratis tu estado, a grandes rasgos.</h2>
+    <p class="lead">Antes de hablar de tu territorio, revisa cómo llega tu estado a 2027. Te registras y lo abres en ese momento, sin clave.</p>
+    <div class="inc">
+      <div><b>Doce elecciones</b><p>Cómo ha votado el estado de 2015 a 2024, con su mapa por municipio.</p></div>
+      <div><b>2027 sin presidencial</b><p>Cuántos votos de Sheinbaum no llegaron a la elección local.</p></div>
+      <div><b>Cada municipio</b><p>Dónde Morena y aliados ganan, pierden o cerraron la distancia.</p></div>
+      <div><b>Lo que está en juego</b><p>Cuántas secciones bisagra y votos definen cada municipio.</p></div>
+    </div>
+    <h3>Elige tu estado</h3>
+    <div class="edos" style="margin-top:14px">
+      <a class="edo" href="/ReporteQro/"><b>Querétaro</b><span>Ver reporte →</span></a>
+      <div class="edo" aria-disabled="true"><b>Chihuahua</b><span>Próximamente</span></div>
+      <div class="edo" aria-disabled="true"><b>Nuevo León</b><span>Próximamente</span></div>
+      <div class="edo" aria-disabled="true"><b>Michoacán</b><span>Próximamente</span></div>
+      <div class="edo" aria-disabled="true"><b>Aguascalientes</b><span>Próximamente</span></div>
+    </div>
+    <p class="reg">Pedimos nombre, WhatsApp, correo, municipio de interés y tu papel en la campaña. Sin detalle por sección: eso es lo que hace la plataforma.</p>
+  </div>
+</section>
+
 <section>
   <div class="k">La plataforma</div>
   <h2>Una herramienta para usar toda la campaña, no un informe que se queda en un cajón.</h2>
   <p class="lead">Cada campaña recibe una clave personal y ve solo su territorio: su municipio o su distrito, con su mapa, sus cifras y sus listas.</p>
-  <div class="pil">
+  <div class="pil" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
     <div><i>1</i><h3>Análisis</h3><p>Un diagnóstico escrito de tu territorio: cómo llegó hasta aquí, dónde se gana y se pierde, qué riesgo trae 2027 y qué hacer, en orden de prioridad.</p></div>
     <div><i>2</i><h3>Simulador</h3><p>Pruebas escenarios y ves el resultado al instante: qué pasa si baja la participación, si crece MC o si el candidato del PAN es más fuerte.</p></div>
     <div><i>3</i><h3>Territorio</h3><p>Las listas de secciones para cada acción de campaña, con mapa y descarga en Excel, listas para entregarlas a tus coordinadores.</p></div>
+    <div><i>4</i><h3>Avance</h3><p>Tu equipo marca cada sección trabajada desde el celular y todos ven en el mismo mapa cuánto del territorio prioritario ya está cubierto.</p></div>
   </div>
 </section>
 
@@ -150,12 +189,13 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
     <div class="txt">
       <div class="k">1 · Análisis</div>
       <h2>Tu situación, explicada.</h2>
-      <p>Un diagnóstico de ocho apartados redactado con los datos de tu territorio, más cuatro módulos interactivos para explorarlo:</p>
+      <p>Un diagnóstico de ocho apartados redactado con los datos de tu territorio, más cinco módulos interactivos para explorarlo:</p>
       <ul class="ck">
-        <li><b>Trayectoria:</b> cómo ha votado tu territorio en diez elecciones, de 2015 a 2024.</li>
+        <li><b>Trayectoria:</b> cómo ha votado tu territorio en doce elecciones, de 2015 a 2024, con su mapa por sección.</li>
         <li><b>Voto cruzado:</b> dónde la gente votó por Sheinbaum y no por la candidatura local.</li>
         <li><b>Participación:</b> cuántos votos dependen de que regrese la gente de 2024.</li>
         <li><b>Perfil:</b> quién vota por quién según datos del INEGI, para elegir mensaje y canal.</li>
+        <li><b>Histórico de votación:</b> cada sección con su tendencia: consolidadas, en riesgo, creciendo o perdidas.</li>
       </ul>
     </div>
     <div><div class="shot"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Módulo de trayectoria electoral con gráfica de votación y mapa por sección"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p></div>
@@ -203,6 +243,23 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 </section>
 
 <section>
+  <div class="mod rev">
+    <div class="txt">
+      <div class="k">4 · Avance</div>
+      <h2>Lo que tu equipo ya caminó.</h2>
+      <p>Cada coordinación marca desde el celular la sección que trabajó, con fecha, actividad y notas. El mapa se actualiza para todo el equipo.</p>
+      <ul class="ck">
+        <li>Cuántas secciones prioritarias van trabajadas y qué parte del padrón cubren.</li>
+        <li>Secciones sin trabajar, en proceso y trabajadas, por tipo de acción.</li>
+        <li>El historial de cada sección: quién fue, cuándo y qué falta.</li>
+        <li>Tu meta del Simulador a la vista: cuántos votos faltan para ganar.</li>
+      </ul>
+    </div>
+    <div><div class="shot"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones prioritarias trabajadas, mapa y registro de actividad por sección"></div><p class="cap">Ejemplo con datos de prueba sobre secciones reales de Querétaro.</p></div>
+  </div>
+</section>
+
+<section>
   <div class="k">Cómo trabajamos</div>
   <h2>Hecha para tu campaña, con datos oficiales.</h2>
   <div class="how">
@@ -227,12 +284,6 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
         <li>Acompañamiento cuando lo necesites.</li>
         <li>Seguimiento y análisis a la medida de tu caso.</li>
       </ul>
-    </div>
-  </div>
-  <div class="demo">
-    <div><h3>Mira gratis tu estado</h3><p>El reporte estatal de Querétaro: diez elecciones, 2027 sin presidencial y los 18 municipios. Te registras y lo abres en ese momento.</p></div>
-    <div class="contact" style="margin-top:0">
-      <a class="btn g" href="/ReporteQro/">Ver el reporte gratis</a>
     </div>
   </div>
   <div class="demo">
