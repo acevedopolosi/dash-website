@@ -77,6 +77,18 @@ section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:66px}
 .card img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
 .card div{padding:20px 22px 24px}
 .card p{color:#c9ced8;font-size:15px;margin:0}
+.m2{margin-top:56px}.m2+.m2{margin-top:76px}
+.mh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 44px;align-items:end;margin-bottom:24px}
+.mh h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 10px}
+.mh p{color:#c9ced8;margin:0 0 10px}.mh p:last-child{margin-bottom:0}
+.ck{list-style:none;padding:0;margin:0}.ck li{position:relative;padding-left:26px;margin:0 0 8px;color:#d3d8e0;line-height:1.5}
+.ck li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--gu2)}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{border-left:4px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14.5px;color:#c9ced8}.seg b{display:block;font-size:15.5px;color:var(--ink)}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(0,0,0,.9)}.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:860px){.mh{grid-template-columns:minmax(0,1fr);align-items:start}.segs{grid-template-columns:minmax(0,1fr)}.m2+.m2{margin-top:56px}}
+
 .card .inc{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.card .inc li{position:relative;padding-left:20px;color:#dfe3ea;font-size:14.5px;line-height:1.45}.card .inc li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:#c2365d}
 .card i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e7859f;display:block;margin-bottom:8px}
 /* reporte gratis */
@@ -161,15 +173,68 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
   <div class="k">La plataforma</div>
   <h2>Cuatro herramientas para usar durante toda la campaña.</h2>
   <p class="lead">Del diagnóstico al trabajo en campo, todo calculado para tu municipio o distrito, en una sola plataforma que se consulta desde la computadora o el teléfono.</p>
-  <div class="mods">
-    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Análisis: trayectoria electoral con gráfica y mapa por sección" loading="lazy"><div><i>Análisis</i><h3>La situación, explicada</h3><p>Un diagnóstico escrito de tu territorio: de dónde viene el voto, quién vota por quién y qué riesgos trae una elección sin presidencial.</p>
-      <ul class="inc"><li>Doce elecciones, de 2015 a 2024, en la misma geografía</li><li>Voto cruzado y participación, sección por sección</li><li>Perfil de la población del INEGI y tendencia histórica de cada sección</li></ul></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios con resultado estimado por partido" loading="lazy"><div><i>Simulador</i><h3>Escenarios antes de que lleguen</h3><p>Cada supuesto de la campaña se prueba y su efecto se ve en votos, antes de decidir.</p>
-      <ul class="inc"><li>Participación, arrastre de candidaturas y crecimiento de terceras fuerzas</li><li>Alianzas y acuerdos locales de tu campaña aplicados a los números</li><li>El escenario que elijas se guarda como la meta del equipo</li></ul></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Territorio: secciones para recuperar votos con mapa y cifras" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Las secciones ordenadas por lo que piden: movilizar, recuperar, disputar o defender.</p>
-      <ul class="inc"><li>Mapa de prioridades y votos en juego en cada sección</li><li>Perfil del censo y canales sugeridos para cada una</li><li>Descarga en Excel para brigadas, coordinaciones y representantes</li></ul></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones trabajadas por el equipo con mapa y registro" loading="lazy"><div><i>Avance</i><h3>Lo que tu equipo ya caminó</h3><p>Cada coordinación marca desde el celular la sección que trabajó y el equipo completo ve el avance.</p>
-      <ul class="inc"><li>Registro por sección: fecha, actividad, notas y responsable</li><li>Mapa de lo trabajado frente a lo prioritario</li><li>Historial compartido por todo el equipo de campaña</li></ul></div></article>
+  <div class="m2">
+    <div class="mh"><div>
+      <div class="k">1 · Análisis</div>
+      <h3>Tu situación, explicada.</h3>
+      <p>Un diagnóstico de ocho apartados redactado con los datos de tu territorio, más cinco módulos interactivos para explorarlo:</p>
+    </div><div>
+      <ul class="ck">
+        <li><b>Trayectoria:</b> cómo ha votado tu territorio en doce elecciones, de 2015 a 2024, con su mapa por sección.</li>
+        <li><b>Voto cruzado:</b> dónde la gente votó por Sheinbaum y no por la candidatura local.</li>
+        <li><b>Participación:</b> cuántos votos dependen de que regrese la gente de 2024.</li>
+        <li><b>Perfil:</b> quién vota por quién según datos del INEGI, para elegir mensaje y canal.</li>
+        <li><b>Histórico de votación:</b> cada sección con su tendencia: consolidadas, en riesgo, creciendo o perdidas.</li>
+      </ul>
+    </div></div>
+    <div class="shot"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Módulo de trayectoria electoral con gráfica de votación y mapa por sección" loading="lazy"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p>
+  </div>
+  <div class="m2">
+    <div class="mh"><div>
+      <div class="k">2 · Simulador</div>
+      <h3>Prueba el 2027 antes de que llegue.</h3>
+      <p>Cada sección se calcula por separado y se suma. Mueves un control y el resultado cambia al instante.</p>
+    </div><div>
+      <ul class="ck">
+        <li>Participación: como 2021, como 2024 o en medio.</li>
+        <li>Crecimiento de terceras fuerzas, medido según a quién le quitan votos en cada zona.</li>
+        <li>Arrastre de cada candidatura, alianzas de tu campaña y crecimiento del padrón.</li>
+        <li>Escenarios listos, y el que elijas se guarda como la meta del equipo.</li>
+      </ul>
+      <p class="mut">Es una proyección con supuestos explícitos, no una encuesta: sirve para ver qué te mueve más el resultado.</p>
+    </div></div>
+    <div class="shot"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador con controles y resultado estimado por partido" loading="lazy"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p>
+  </div>
+  <div class="m2">
+    <div class="mh"><div>
+      <div class="k">3 · Territorio</div>
+      <h3>Qué hacer en cada sección.</h3>
+      <p>Con base solo en lo que ya pasó en las urnas, cada sección queda en una acción de campaña:</p>
+    </div><div>
+      <div class="segs">
+        <div class="seg" style="--c:#9b1d3f"><b>Movilizar bastiones</b>Votos propios que hay que sacar a votar.</div>
+        <div class="seg" style="--c:#7b3fa0"><b>Recuperar votos Sheinbaum</b>Simpatizantes que no votaron por la candidatura local.</div>
+        <div class="seg" style="--c:#e4002b"><b>Disputar bisagras</b>Secciones donde se gana o se pierde.</div>
+        <div class="seg" style="--c:#5c7a99"><b>Defensa del voto</b>Bastiones del rival: no gastar, pero cubrir cada casilla.</div>
+      </div>
+      <p style="margin-top:16px">Cada lista se descarga en Excel con secciones vigentes, padrón, votos en juego y perfil de la población, y trae sugerencias de canal y mensaje.</p>
+    </div></div>
+    <div class="shot"><img src="/EstrategiaQro/img/territorio.jpg" alt="Territorio: secciones para recuperar votos Sheinbaum con mapa y perfil" loading="lazy"></div><p class="cap">Ejemplo con datos reales de un distrito local de Querétaro.</p>
+  </div>
+  <div class="m2">
+    <div class="mh"><div>
+      <div class="k">4 · Avance</div>
+      <h3>Lo que tu equipo ya caminó.</h3>
+      <p>Cada coordinación marca desde el celular la sección que trabajó, con fecha, actividad y notas. El mapa se actualiza para todo el equipo.</p>
+    </div><div>
+      <ul class="ck">
+        <li>Cuántas secciones prioritarias van trabajadas y qué parte del padrón cubren.</li>
+        <li>Secciones sin trabajar, en proceso y trabajadas, por tipo de acción.</li>
+        <li>El historial de cada sección: quién fue, cuándo y qué falta.</li>
+        <li>Tu meta del Simulador a la vista: cuántos votos faltan para ganar.</li>
+      </ul>
+    </div></div>
+    <div class="shot"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones prioritarias trabajadas, mapa y registro de actividad por sección" loading="lazy"></div><p class="cap">Ejemplo con datos de prueba sobre secciones reales de Querétaro.</p>
   </div>
 </div></section>
 
