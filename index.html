@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DASH · Estrategia electoral</title>
-<meta name="description" content="DASH convierte los resultados oficiales de cada sección electoral en estrategia de campaña: dónde está el voto propio, dónde se disputa y dónde se defiende.">
+<meta name="description" content="DASH convierte los resultados oficiales de cada sección electoral en estrategia de campaña para 2027: dónde está el voto propio, dónde se disputa y dónde se defiende.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -12,158 +12,200 @@
 :root{--gu:#9f2241;--gu2:#c2365d;--gu3:#611232;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--gold:#d9b45f;--gold2:#f0d48f}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1000px 700px at 100% 0%,rgba(159,34,65,.5),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(97,18,50,.32),transparent 70%),var(--bg);background-repeat:no-repeat}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1000px 700px at 100% 0%,rgba(159,34,65,.5),transparent 70%),radial-gradient(800px 600px at 0% 60%,rgba(97,18,50,.30),transparent 70%),var(--bg);background-repeat:no-repeat}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-.mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(40px,6.6vw,70px);line-height:1.03;font-weight:800;max-width:15ch}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.03;font-weight:800}
 h1 span{color:var(--gold2)}
-h2{font-size:clamp(28px,3.8vw,40px);line-height:1.1;font-weight:800;margin-bottom:14px;max-width:24ch}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.1;font-weight:800;margin-bottom:14px;max-width:24ch}
 h3{font-size:19px;font-weight:800;margin-bottom:6px}
 p{margin:0 0 14px}
 .k{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
-.lead{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:#d3d8e0;max-width:50ch}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:#d3d8e0;max-width:52ch}
 .mut{color:var(--mut)}
 b{color:#fff}
-/* marca */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:9;background:linear-gradient(90deg,var(--gu3),var(--gu) 45%,#e8c675)}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
 .brand .ico{width:30px;height:30px;flex:none}
 .brand b{display:block;font-weight:800;font-stretch:125%;letter-spacing:.24em;color:#e8c675;font-size:17px;line-height:1}
 .brand small{display:block;margin-top:4px;color:#e7859f;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:8.5px;font-stretch:115%;line-height:1}
-.brand.sm .ico{width:22px;height:22px}.brand.sm b{font-size:13px}
-.hero{position:relative}
-.hex{position:absolute;top:0;right:-120px;width:min(720px,70vw);height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-@media(max-width:860px){.hex{opacity:.45}}
 main{position:relative;z-index:0;overflow-x:clip}
-.card i{color:var(--gu2)}
 /* barra */
-header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-header nav{display:flex;align-items:center;gap:26px;font-size:14.5px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.84);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+header nav{display:flex;align-items:center;gap:22px;font-size:14.5px}
 header nav a{text-decoration:none;color:#c9ced8}
 header nav a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn.au{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
 .btn.gh{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.btn.go{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,95,.10)}
 .btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+header nav .btn{color:inherit}header nav .btn.au{color:#1a1407}header nav .btn.go{color:var(--gold2)}
 /* portada */
-.hero{padding-top:96px;padding-bottom:72px}
-.hero::before{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-bottom:30px;background:linear-gradient(90deg,var(--gu),var(--gold))}
-.hero .lead{margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
-.stat{background:var(--soft);border:1px solid var(--rule);border-left:4px solid var(--gu);border-radius:18px;padding:22px}
-.stat b{display:block;font-size:clamp(30px,3.6vw,40px);font-weight:800;font-stretch:110%;line-height:1.05;color:var(--gold2);font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:8px;color:#c9ced8;font-size:15px;line-height:1.45}
-section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
-/* qué hacemos */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.card{background:var(--soft);border:1px solid var(--rule);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
-.card div{padding:20px 22px 22px}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding:88px 0 70px}
+.hero .lead{margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.shot3{position:relative;aspect-ratio:4/3.3}
+.shot3 img{position:absolute;width:86%;border-radius:14px;border:1px solid var(--rule);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.shot3 .a{top:0;right:0;transform:rotate(2deg)}
+.shot3 .b{bottom:0;left:0;transform:rotate(-3deg);width:72%}
+.shot3::after{content:"";position:absolute;inset:12% 6% 6% 12%;z-index:-1;background:radial-gradient(closest-side,rgba(194,54,93,.55),transparent);filter:blur(30px)}
+/* estados */
+.edos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.edo{padding:18px;border-radius:18px;background:var(--soft);border:1px solid var(--rule)}
+.edo b{display:block;font-size:19px;font-stretch:110%}
+.edo .n{display:block;margin-top:10px;font-size:22px;font-weight:800;font-stretch:110%;color:var(--gold2);font-variant-numeric:tabular-nums}
+.edo span{display:block;color:#c9ced8;font-size:13.5px;line-height:1.4}
+.edo .el{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);color:#e7859f;font-weight:700;font-size:12.5px}
+section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:66px}
+/* argumento */
+.arg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--rule);font-size:14.5px}
+.row b{font-size:15.5px}
+.bar{position:relative;height:10px;border-radius:6px;background:#1f2533;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--gu3),var(--gu2))}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--gold2)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:800}
+.rlab{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:10px}.rlab i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px;background:linear-gradient(90deg,var(--gu3),var(--gu2))}.rlab s{display:inline-block;width:3px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--gold2)}
+/* módulos */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
+.card div{padding:20px 22px 24px}
 .card p{color:#c9ced8;font-size:15px;margin:0}
 .card i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e7859f;display:block;margin-bottom:8px}
+/* reporte gratis */
+.promo{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px;align-items:center;padding:46px;border-radius:28px;isolation:isolate;overflow:hidden;background:radial-gradient(700px 380px at 90% 10%,rgba(217,180,95,.20),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(159,34,65,.45),transparent 65%),#11141c}
+.promo::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),rgba(217,180,95,.1),#f0d48f,rgba(194,54,93,.8),rgba(217,180,95,.1) 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:giro 7s linear infinite;z-index:-1}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes giro{to{--a:360deg}}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--gold);color:#1a1405;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(217,180,95,.45)}50%{box-shadow:0 0 0 8px rgba(217,180,95,0)}}
+.pl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.pl li{color:#d3d8e0;font-size:16px}.pl b{display:inline-block;min-width:58px;color:var(--gold2);font-size:22px;font-weight:800;font-stretch:110%}
+.pick h3{font-size:16px;margin-bottom:12px;color:#d3d8e0}
+.pk{display:grid;gap:10px}
+.pk a,.pk div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 20px;border-radius:16px;text-decoration:none;font-weight:800;font-size:17px;font-stretch:108%}
+.pk a{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 14px 30px -12px rgba(217,180,95,.55);transition:transform .2s}.pk a:hover{transform:translateY(-2px)}
+.pk a span{transition:transform .2s}.pk a:hover span{transform:translateX(4px)}
+.pk div{border:1px solid var(--rule);background:rgba(255,255,255,.02);color:#8e97a8}.pk div small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 /* método */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
-.list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.list li{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-.list li i{font-style:normal;grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(159,34,65,.35);border:1px solid rgba(194,54,93,.6);color:#ffd9e2;font-weight:800;font-size:14px}
-.list li b{font-size:16px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.list li{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
+.list li b{display:block;font-size:16px;margin-bottom:4px}
 .list li span{color:#c9ced8;font-size:14.5px;line-height:1.5}
-/* garantías */
-.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.g{border:1px solid var(--rule);border-radius:18px;padding:22px;background:rgba(255,255,255,.02)}
-.g p{color:#c9ced8;font-size:15px;margin:0}
-.g.rnp{border-color:rgba(217,180,95,.4);background:linear-gradient(160deg,rgba(217,180,95,.08),transparent 70%)}
-.g.rnp h3{color:var(--gold2)}
 /* contacto */
-.contact{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;padding:34px;border-radius:22px;border:1px solid rgba(217,180,95,.35);background:linear-gradient(135deg,rgba(159,34,65,.30),rgba(20,24,33,.9) 60%)}
-.contact p{margin:0;color:#d3d8e0;max-width:46ch}
-.contact>div:first-child{flex:1 1 380px;min-width:0}
-.ways{display:flex;flex-wrap:wrap;gap:12px;flex:0 1 auto}
-.ways .btn{white-space:nowrap}
-footer{padding:34px 0 44px;color:var(--mut);font-size:14px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:36px;border-radius:24px;border:1px solid rgba(194,54,93,.55);background:linear-gradient(135deg,rgba(159,34,65,.42),rgba(20,24,33,.9) 65%)}
+.contact p{margin:0;color:#d3d8e0;max-width:50ch}
+.ways{display:flex;flex-wrap:wrap;gap:12px}
+.seal{display:flex;gap:14px;align-items:center;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);color:var(--mut);font-size:13.5px}.seal p{margin:0}.seal b{color:#c9ced8}
+.seal .ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(217,180,95,.6);color:var(--gold2);font-weight:800;font-size:14px}
+footer{padding:28px 0 44px;color:var(--mut);font-size:14px;border-top:1px solid var(--rule);margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){.three,.stats{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:26px}.four{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{padding-top:64px;padding-bottom:52px}section{padding:56px 0}.contact{padding:24px}}
-@media(max-width:420px){.wrap{padding:0 20px}.cta .btn{width:100%}}
+footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);text-decoration:underline}
+@media(max-width:980px){.edos{grid-template-columns:repeat(3,minmax(0,1fr))}header nav>a:not(.btn){display:none}}
+@media(max-width:860px){.hero,.arg,.two,.promo,.contact{grid-template-columns:minmax(0,1fr)}.hero{padding:56px 0 48px;gap:30px}.mods{grid-template-columns:minmax(0,1fr)}section{padding:56px 0}.promo{padding:30px 22px}.contact{padding:26px}.edos{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.wrap{padding:0 16px}.brand small{display:none}header nav{gap:8px}header nav .btn.sm{min-height:36px;padding:0 13px;font-size:13px}.shot3{margin:0 8px}.row{grid-template-columns:minmax(0,1fr) 76px;row-gap:6px}.row .bar{grid-column:1/-1;grid-row:2}.row .v{grid-row:1;grid-column:2}.cta .btn{width:100%}header nav .btn.gh{display:none}.row{padding:10px 12px;font-size:13px}.edo .n{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.promo::before,.tag{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a>
-  <nav aria-label="Principal"><a href="#plataforma">Plataforma</a><a href="#metodo">Método</a><a href="#contacto">Contacto</a><a class="btn gh sm" href="/cotiza/">Cotiza</a><a class="btn au sm" href="/PlataformaQro/">Ingresar</a></nav>
+  <nav aria-label="Principal"><a href="#estados">Estados</a><a href="#plataforma">Plataforma</a><a href="#metodo">Método</a><a class="btn gh sm" href="/cotiza/">Cotiza</a><a class="btn go sm" href="#gratis">Reporte gratis</a><a class="btn au sm" href="/PlataformaQro/">Ingresar</a></nav>
 </div></header>
 
 <main>
-<div class="wrap hero">
-  <svg class="hex" id="hex" aria-hidden="true"></svg>
-  <div class="k">Estrategia electoral por sección</div>
-  <h1>Decisiones de campaña con <span>datos oficiales</span>, sección por sección.</h1>
-  <p class="lead">Convertimos los resultados oficiales de cada sección electoral en una estrategia concreta: dónde está el voto propio, dónde se disputa la elección y dónde hay que defenderla.</p>
-  <div class="cta"><a class="btn au" href="/PlataformaQro/">Ingresar</a><a class="btn gh" href="/cotiza/">Cotiza tu territorio</a><a class="btn gh" href="#contacto">Agendar una demo</a></div>
-  <div class="stats">
-    <div class="stat"><b>INE</b><span>Resultados oficiales de las elecciones federales, por sección y por casilla.</span></div>
-    <div class="stat"><b>OPLE</b><span>Resultados de los institutos electorales de cada estado: gubernatura, congreso local y ayuntamientos.</span></div>
-    <div class="stat"><b>INEGI</b><span>Información sociodemográfica oficial, llevada a cada sección electoral.</span></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="k">Inteligencia electoral · Rumbo a 2027</div>
+      <h1>Tu territorio, <span>sección por sección.</span></h1>
+      <p class="lead">Convertimos los resultados oficiales de cada sección electoral en una estrategia concreta: dónde está el voto propio, dónde se disputa la elección y dónde hay que defenderla.</p>
+      <div class="cta"><a class="btn au" href="#gratis">Ve gratis el reporte de tu estado</a><a class="btn gh" href="#contacto">Agendar una demo</a><a class="btn gh" href="/cotiza/">Cotiza tu territorio</a></div>
+    </div>
+    <div class="shot3" aria-hidden="true">
+      <img class="a" src="/EstrategiaQro/img/trayectoria.jpg" alt="">
+      <img class="b" src="/EstrategiaQro/img/avance.jpg" alt="">
+    </div>
   </div>
 </div>
 
+<section id="estados"><div class="wrap">
+  <div class="k">Dónde trabajamos</div>
+  <h2>Cinco estados, más de 14 millones de personas en el padrón.</h2>
+  <p class="lead">Cada estado con sus resultados de 2015 a 2024 en la misma geografía, sección por sección.</p>
+  <div class="edos"><div class="edo"><b>Querétaro</b><span class="n">1,899,306</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Chihuahua</b><span class="n">2,988,449</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Nuevo León</b><span class="n">4,439,904</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Michoacán</b><span class="n">3,682,267</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Aguascalientes</b><span class="n">1,097,614</span><span>personas en el padrón 2024</span><span class="el">2027: Congreso local, ayuntamientos y diputaciones federales</span></div></div>
+</div></section>
+
+<section><div class="wrap arg">
+  <div>
+    <div class="k">El reto</div>
+    <h2>2027 no tiene elección presidencial.</h2>
+    <p class="lead">En 2024 la presidencial llevó a mucha gente a votar. En 2027 esa gente no tiene la misma razón para salir, y parte de ese voto no llegó ni siquiera a la boleta local del mismo día.</p>
+    <p class="mut">Ganar depende de saber a quién sacar a votar, a quién recuperar, dónde se decide la elección y dónde no conviene gastar. Eso se responde sección por sección.</p>
+  </div>
+  <div>
+    <div class="rlab"><span><i></i>Participación 2021, sin presidencial</span><span><s></s>Participación 2024</span></div>
+    <div class="rows"><div class="row"><b>Querétaro</b><div class="bar" title="51.6% en 2021 · 63.9% en 2024"><i style="width:51.6%"></i><s style="left:63.9%"></s></div><span class="v">112,513</span></div><div class="row"><b>Chihuahua</b><div class="bar" title="46.3% en 2021 · 53.4% en 2024"><i style="width:46.3%"></i><s style="left:53.4%"></s></div><span class="v">139,031</span></div><div class="row"><b>Nuevo León</b><div class="bar" title="50.7% en 2021 · 57.2% en 2024"><i style="width:50.7%"></i><s style="left:57.2%"></s></div><span class="v">433,832</span></div><div class="row"><b>Michoacán</b><div class="bar" title="49.3% en 2021 · 55.8% en 2024"><i style="width:49.3%"></i><s style="left:55.8%"></s></div><span class="v">232,411</span></div><div class="row"><b>Aguascalientes</b><div class="bar" title="50.4% en 2021 · 60.5% en 2024"><i style="width:50.4%"></i><s style="left:60.5%"></s></div><span class="v">54,196</span></div></div>
+    <p class="mut" style="font-size:13px;margin:10px 0 0">A la derecha: votos de Sheinbaum que no llegaron a la diputación local del mismo día, en 2024.</p>
+  </div>
+</div></section>
+
 <section id="plataforma"><div class="wrap">
   <div class="k">La plataforma</div>
-  <h2>Tres herramientas para usar durante toda la campaña.</h2>
-  <p class="lead">Cada equipo trabaja con su propio territorio, en una sola plataforma que se consulta desde la computadora o el teléfono.</p>
-  <div class="three">
-    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Módulo de análisis con la trayectoria electoral de un territorio" loading="lazy"><div><i>Análisis</i><h3>La situación, explicada</h3><p>Un diagnóstico escrito de cada territorio: de dónde viene el voto, quién vota por quién y qué riesgos trae una elección sin presidencial.</p></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios electorales" loading="lazy"><div><i>Simulador</i><h3>Escenarios antes de que lleguen</h3><p>Participación, arrastre de candidaturas y crecimiento de terceras fuerzas: cada supuesto se prueba y su efecto se ve en votos.</p></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Mapa de secciones prioritarias" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Listas de secciones para movilizar, persuadir, disputar y defender, con mapa, perfil del censo y descarga para los equipos.</p></div></article>
+  <h2>Cuatro herramientas para toda la campaña.</h2>
+  <p class="lead">Cada equipo ve solo su territorio, desde la computadora o el teléfono.</p>
+  <div class="mods">
+    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Análisis: trayectoria electoral con gráfica y mapa por sección" loading="lazy"><div><i>Análisis</i><h3>Tu situación, explicada</h3><p>Un diagnóstico escrito de tu territorio, con doce elecciones, voto cruzado, participación, perfil del INEGI y la tendencia de cada sección.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios con resultado estimado por partido" loading="lazy"><div><i>Simulador</i><h3>Prueba el 2027 antes de que llegue</h3><p>Participación, crecimiento de terceras fuerzas y efecto de cada candidatura: mueves un supuesto y ves el resultado en votos. Lo guardas como tu meta.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Territorio: secciones para recuperar votos con mapa y cifras" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Listas para movilizar, recuperar, disputar y defender, con mapa, perfil del censo y descarga en Excel para tus coordinaciones.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones trabajadas por el equipo con mapa y registro" loading="lazy"><div><i>Avance</i><h3>Lo que tu equipo ya caminó</h3><p>Cada coordinación marca desde el celular la sección que trabajó. Todo el equipo ve cuánto del territorio prioritario ya está cubierto.</p></div></article>
+  </div>
+</div></section>
+
+<section id="gratis"><div class="wrap">
+  <div class="promo">
+    <div>
+      <span class="tag">Sin costo</span>
+      <h2>Mira gratis cómo llega tu estado a 2027.</h2>
+      <p class="lead">Un reporte del estado a grandes rasgos, listo en cuanto te registras.</p>
+      <ul class="pl"><li><b>12</b> elecciones, de 2015 a 2024</li><li><b>Mapa</b> de cada municipio, elección por elección</li><li><b>2027</b> sin presidencial: lo que se pierde</li></ul>
+    </div>
+    <div class="pick">
+      <h3>Elige tu estado</h3>
+      <div class="pk"><a href="/ReporteQro/">Querétaro <span aria-hidden="true">→</span></a><div>Chihuahua <small>Próximamente</small></div><div>Nuevo León <small>Próximamente</small></div><div>Michoacán <small>Próximamente</small></div><div>Aguascalientes <small>Próximamente</small></div></div>
+    </div>
   </div>
 </div></section>
 
 <section id="metodo"><div class="wrap two">
   <div>
-    <div class="k">Método</div>
-    <h2>Solo datos oficiales y supuestos a la vista.</h2>
-    <p class="lead">No hacemos encuestas ni pronósticos cerrados. Trabajamos con lo que ya votó cada sección y dejamos explícito cada supuesto, para que el equipo decida con información.</p>
+    <div class="k">Método y garantías</div>
+    <h2>Solo datos oficiales, supuestos a la vista.</h2>
+    <p class="lead">No hacemos encuestas ni pronósticos cerrados. Trabajamos con lo que ya votó cada sección y dejamos explícito cada supuesto.</p>
   </div>
   <ul class="list">
-    <li><i>1</i><b>Resultados oficiales</b><span>Cómputos del INE y resultados por casilla del instituto electoral local.</span></li>
-    <li><i>2</i><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar 2015 con 2024, y se presentan con su número vigente.</span></li>
-    <li><i>3</i><b>Perfil de la población</b><span>Información sociodemográfica oficial del INEGI, por sección electoral.</span></li>
-    <li><i>4</i><b>Supuestos medidos</b><span>Cuando un supuesto se puede medir con datos, se mide; por ejemplo, a quién le quita votos una tercera fuerza en cada región.</span></li>
+    <li><b>Resultados oficiales</b><span>INE y el instituto electoral de cada estado, por sección y casilla, de 2015 a 2024.</span></li>
+    <li><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar elecciones, con su número vigente.</span></li>
+    <li><b>Confidencial</b><span>Acceso con clave personal; la información de cada campaña viaja cifrada.</span></li>
+    <li><b>Lista para campo</b><span>Las listas por sección se descargan para brigadas, coordinaciones y representantes.</span></li>
   </ul>
-</div></section>
-
-<section><div class="wrap">
-  <div class="k">Garantías</div>
-  <h2>Información estratégica, tratada como tal.</h2>
-  <div class="four">
-    <div class="g"><h3>Confidencialidad</h3><p>Acceso con clave personal. La información de cada campaña viaja cifrada y se trata con estricta reserva.</p></div>
-    <div class="g"><h3>Hecha para cada candidatura</h3><p>La portada, el diagnóstico y las listas se generan para el municipio o distrito de quien la usa.</p></div>
-    <div class="g"><h3>Lista para el trabajo en campo</h3><p>Las listas por sección se descargan en Excel para asignarlas a brigadas, coordinaciones y representantes.</p></div>
-  </div>
 </div></section>
 
 <section id="contacto"><div class="wrap">
   <div class="contact">
-    <div><div class="k">Contacto</div><h2 style="margin-bottom:8px">Conoce la plataforma.</h2><p>Agenda una demostración por videollamada: te mostramos cómo funciona con un territorio de ejemplo.</p></div>
-    <div class="ways"><a class="btn au" href="/cotiza/">Cotiza · desde $2,000 + IVA</a><a class="btn gh" href="tel:4423835199">(442) 383 5199</a><a class="btn gh" href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></div>
+    <div><div class="k">Contacto</div><h2 style="margin-bottom:8px">Conoce la plataforma funcionando.</h2><p>Agenda una demostración por videollamada con un territorio de ejemplo, o pide la cotización del tuyo.</p></div>
+    <div class="ways"><a class="btn au" href="https://wa.me/524423835199?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20DASH.">Agendar demo por WhatsApp</a><a class="btn gh" href="/cotiza/">Cotiza · desde $2,000 + IVA</a></div>
   </div>
+  <div class="seal"><span class="ico" aria-hidden="true">✓</span><p><b>Proveedor inscrito en el Registro Nacional de Proveedores del INE</b> · RNP 202608052226154. Emitimos factura (CFDI) para que el gasto de tu campaña se compruebe ante la fiscalización.</p></div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span class="brand sm"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b></span></span><span>Estrategia electoral · Proveedor inscrito en el Registro Nacional de Proveedores del INE · © 2026 · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span></div></footer>
-<script>
-(function(){var el=document.getElementById('hex'),W=720,H=el.getBoundingClientRect().height||760,R=34,h=Math.sqrt(3)*R,seed=7,o='';
-el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('preserveAspectRatio','xMaxYMin slice');
-function rnd(){return(seed=(seed*16807)%2147483647)/2147483647}
-for(var c=-1;c*1.5*R<W+2*R;c++)for(var r=-1;r*h<H+h;r++){var cx=c*1.5*R,cy=r*h+(c%2?h/2:0),v=rnd();
- var f=v>.965?'#f0d48f':v>.6?'#c2365d':v>.3?'#9f2241':'#611232',op=(.05+.22*v)*Math.max(0,1-cy/H*1.15),p='';
- for(var a=0;a<6;a++){var an=Math.PI/3*a;p+=(cx+R*.92*Math.cos(an)).toFixed(1)+','+(cy+R*.92*Math.sin(an)).toFixed(1)+' '}
- o+='<polygon points="'+p+'" fill="'+f+'" opacity="'+op.toFixed(2)+'"/>'}
-el.innerHTML=o})();
-</script>
+<footer><div class="wrap"><span>DASH · Estrategia electoral · © 2026 · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><span><a href="https://wa.me/524423835199">WhatsApp 442 383 5199</a> · <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></span></div></footer>
 </body>
 </html>
