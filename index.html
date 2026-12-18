@@ -77,6 +77,7 @@ section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:66px}
 .card img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
 .card div{padding:20px 22px 24px}
 .card p{color:#c9ced8;font-size:15px;margin:0}
+.card .inc{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.card .inc li{position:relative;padding-left:20px;color:#dfe3ea;font-size:14.5px;line-height:1.45}.card .inc li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:#c2365d}
 .card i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e7859f;display:block;margin-bottom:8px}
 /* reporte gratis */
 .promo{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px;align-items:center;padding:46px;border-radius:28px;isolation:isolate;overflow:hidden;background:radial-gradient(700px 380px at 90% 10%,rgba(217,180,95,.20),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(159,34,65,.45),transparent 65%),#11141c}
@@ -116,7 +117,7 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
 <body>
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a>
-  <nav aria-label="Principal"><a href="#estados">Estados</a><a href="#plataforma">Plataforma</a><a href="#metodo">Método</a><a class="btn gh sm" href="/cotiza/">Cotiza</a><a class="btn go sm" href="#gratis">Reporte gratis</a><a class="btn au sm" href="/PlataformaQro/">Ingresar</a></nav>
+  <nav aria-label="Principal"><a class="btn gh sm" href="/cotiza/">Cotiza</a><a class="btn go sm" href="#gratis">Reporte gratis</a><a class="btn au sm" href="/PlataformaQro/">Ingresar</a></nav>
 </div></header>
 
 <main>
@@ -126,7 +127,7 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
       <div class="k">Inteligencia electoral · Rumbo a 2027</div>
       <h1>Tu territorio, <span>sección por sección.</span></h1>
       <p class="lead">Convertimos los resultados oficiales de cada sección electoral en una estrategia concreta: dónde está el voto propio, dónde se disputa la elección y dónde hay que defenderla.</p>
-      <div class="cta"><a class="btn au" href="#gratis">Ve gratis el reporte de tu estado</a><a class="btn gh" href="#contacto">Agendar una demo</a><a class="btn gh" href="/cotiza/">Cotiza tu territorio</a></div>
+      <div class="cta"><a class="btn au" href="#contacto">Agendar una demo</a></div>
     </div>
     <div class="shot3" aria-hidden="true">
       <img class="a" src="/EstrategiaQro/img/trayectoria.jpg" alt="">
@@ -139,7 +140,7 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
   <div class="k">Dónde trabajamos</div>
   <h2>Cinco estados, más de 14 millones de personas en el padrón.</h2>
   <p class="lead">Cada estado con sus resultados de 2015 a 2024 en la misma geografía, sección por sección.</p>
-  <div class="edos"><div class="edo"><b>Querétaro</b><span class="n">1,899,306</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Chihuahua</b><span class="n">2,988,449</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Nuevo León</b><span class="n">4,439,904</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Michoacán</b><span class="n">3,682,267</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Aguascalientes</b><span class="n">1,097,614</span><span>personas en el padrón 2024</span><span class="el">2027: Congreso local, ayuntamientos y diputaciones federales</span></div></div>
+  <div class="edos"><div class="edo"><b>Querétaro</b><span class="n">1,899,306</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Chihuahua</b><span class="n">2,988,449</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Nuevo León</b><span class="n">4,439,904</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Michoacán</b><span class="n">3,682,267</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Aguascalientes</b><span class="n">1,097,614</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div></div>
 </div></section>
 
 <section><div class="wrap arg">
@@ -158,13 +159,17 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
 
 <section id="plataforma"><div class="wrap">
   <div class="k">La plataforma</div>
-  <h2>Cuatro herramientas para toda la campaña.</h2>
-  <p class="lead">Cada equipo ve solo su territorio, desde la computadora o el teléfono.</p>
+  <h2>Cuatro herramientas para usar durante toda la campaña.</h2>
+  <p class="lead">Del diagnóstico al trabajo en campo, todo calculado para tu municipio o distrito, en una sola plataforma que se consulta desde la computadora o el teléfono.</p>
   <div class="mods">
-    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Análisis: trayectoria electoral con gráfica y mapa por sección" loading="lazy"><div><i>Análisis</i><h3>Tu situación, explicada</h3><p>Un diagnóstico escrito de tu territorio, con doce elecciones, voto cruzado, participación, perfil del INEGI y la tendencia de cada sección.</p></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios con resultado estimado por partido" loading="lazy"><div><i>Simulador</i><h3>Prueba el 2027 antes de que llegue</h3><p>Participación, crecimiento de terceras fuerzas y efecto de cada candidatura: mueves un supuesto y ves el resultado en votos. Lo guardas como tu meta.</p></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Territorio: secciones para recuperar votos con mapa y cifras" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Listas para movilizar, recuperar, disputar y defender, con mapa, perfil del censo y descarga en Excel para tus coordinaciones.</p></div></article>
-    <article class="card"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones trabajadas por el equipo con mapa y registro" loading="lazy"><div><i>Avance</i><h3>Lo que tu equipo ya caminó</h3><p>Cada coordinación marca desde el celular la sección que trabajó. Todo el equipo ve cuánto del territorio prioritario ya está cubierto.</p></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/trayectoria.jpg" alt="Análisis: trayectoria electoral con gráfica y mapa por sección" loading="lazy"><div><i>Análisis</i><h3>La situación, explicada</h3><p>Un diagnóstico escrito de tu territorio: de dónde viene el voto, quién vota por quién y qué riesgos trae una elección sin presidencial.</p>
+      <ul class="inc"><li>Doce elecciones, de 2015 a 2024, en la misma geografía</li><li>Voto cruzado y participación, sección por sección</li><li>Perfil de la población del INEGI y tendencia histórica de cada sección</li></ul></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/simulador.jpg" alt="Simulador de escenarios con resultado estimado por partido" loading="lazy"><div><i>Simulador</i><h3>Escenarios antes de que lleguen</h3><p>Cada supuesto de la campaña se prueba y su efecto se ve en votos, antes de decidir.</p>
+      <ul class="inc"><li>Participación, arrastre de candidaturas y crecimiento de terceras fuerzas</li><li>Alianzas y acuerdos locales de tu campaña aplicados a los números</li><li>El escenario que elijas se guarda como la meta del equipo</li></ul></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/territorio.jpg" alt="Territorio: secciones para recuperar votos con mapa y cifras" loading="lazy"><div><i>Territorio</i><h3>Qué hacer en cada sección</h3><p>Las secciones ordenadas por lo que piden: movilizar, recuperar, disputar o defender.</p>
+      <ul class="inc"><li>Mapa de prioridades y votos en juego en cada sección</li><li>Perfil del censo y canales sugeridos para cada una</li><li>Descarga en Excel para brigadas, coordinaciones y representantes</li></ul></div></article>
+    <article class="card"><img src="/EstrategiaQro/img/avance.jpg" alt="Avance: secciones trabajadas por el equipo con mapa y registro" loading="lazy"><div><i>Avance</i><h3>Lo que tu equipo ya caminó</h3><p>Cada coordinación marca desde el celular la sección que trabajó y el equipo completo ve el avance.</p>
+      <ul class="inc"><li>Registro por sección: fecha, actividad, notas y responsable</li><li>Mapa de lo trabajado frente a lo prioritario</li><li>Historial compartido por todo el equipo de campaña</li></ul></div></article>
   </div>
 </div></section>
 
@@ -173,7 +178,7 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
     <div>
       <span class="tag">Sin costo</span>
       <h2>Mira gratis cómo llega tu estado a 2027.</h2>
-      <p class="lead">Un reporte del estado a grandes rasgos, listo en cuanto te registras.</p>
+      <p class="lead">El panorama estatal de tu elección, listo en cuanto te registras. El trabajo fino, sección por sección, con simulador y listas para campo, es lo que trae la plataforma.</p>
       <ul class="pl"><li><b>12</b> elecciones, de 2015 a 2024</li><li><b>Mapa</b> de cada municipio, elección por elección</li><li><b>2027</b> sin presidencial: lo que se pierde</li></ul>
     </div>
     <div class="pick">
@@ -190,10 +195,12 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
     <p class="lead">No hacemos encuestas ni pronósticos cerrados. Trabajamos con lo que ya votó cada sección y dejamos explícito cada supuesto.</p>
   </div>
   <ul class="list">
-    <li><b>Resultados oficiales</b><span>INE y el instituto electoral de cada estado, por sección y casilla, de 2015 a 2024.</span></li>
-    <li><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar elecciones, con su número vigente.</span></li>
-    <li><b>Confidencial</b><span>Acceso con clave personal; la información de cada campaña viaja cifrada.</span></li>
-    <li><b>Lista para campo</b><span>Las listas por sección se descargan para brigadas, coordinaciones y representantes.</span></li>
+    <li><b>Resultados oficiales</b><span>Cómputos del INE y resultados por casilla del instituto electoral de cada estado, de 2015 a 2024.</span></li>
+    <li><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar 2015 con 2024, y se presentan con su número vigente.</span></li>
+    <li><b>Perfil de la población</b><span>Información sociodemográfica oficial del INEGI, llevada a cada sección electoral.</span></li>
+    <li><b>Supuestos medidos</b><span>Cuando un supuesto se puede medir con datos, se mide; por ejemplo, a quién le quita votos una tercera fuerza en cada región.</span></li>
+    <li><b>Confidencial</b><span>Acceso con clave personal; la información de cada campaña viaja cifrada y se trata con estricta reserva.</span></li>
+    <li><b>Lista para campo</b><span>Las listas por sección se descargan en Excel para asignarlas a brigadas, coordinaciones y representantes.</span></li>
   </ul>
 </div></section>
 
