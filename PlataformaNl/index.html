@@ -135,6 +135,8 @@ ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
 .fl input:focus,.fl select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(217,180,95,.15)}
 .chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2e3546;border-radius:12px;background:#0d1118;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:#d9b45f}
+.dd summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 40px 0 14px;border:1px solid #2e3546;border-radius:12px;background:#0d1118;position:relative}.dd summary::-webkit-details-marker{display:none}.dd summary::after{content:"▾";position:absolute;right:14px;color:#8e97a8}.dd[open] summary{border-color:#d9b45f}.dd .chk{margin-top:8px;padding:10px;border:1px solid #2e3546;border-radius:12px;background:#0a0d13}
+.lks{display:grid;gap:10px;margin-top:22px;max-width:720px}.lks a{position:relative;display:block;padding:16px 48px 16px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--soft);text-decoration:none;color:inherit}.lks a:hover{border-color:#d9b45f}.lks b{display:block;color:#fff;font-size:16px}.lks span{display:block;color:#aab1be;font-size:14px;margin-top:2px}.lks i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:#d9b45f;font-size:18px}
 .tbl{display:grid;gap:8px}.tbl .tr{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.tbl .tr b{align-self:center}.tbl .fl{margin:0}
 .rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px 12px;align-items:end;padding:12px;margin-bottom:10px;border:1px solid var(--rule);border-radius:14px;background:rgba(255,255,255,.02)}.rep .fl{margin:0}
 .btn.x{color:#f3a7bd}.cfg [data-add]{align-self:flex-start;margin-top:4px}
@@ -344,7 +346,7 @@ function enlaza(){$('hw').querySelectorAll('button[data-s]').forEach(b=>b.onclic
 function vPerfil(){
   const pintar=()=>{if(CUR!=='perfil')return;
     let h=`<div class="hd"><div><div class="kick">${esc(P.kicker||'Perfil de la campaña')}</div><h1>${esc(P.titulo)}</h1><p class="sub">${CFG&&CFG.cfg&&CFG.cfg.a&&CFG.cfg.a.cand?esc(CFG.cfg.a.cand)+' · '+esc((CFG.cfg.b.post||[]).join(', ')):esc(P.cand||'')}${P.sub?' · '+esc(P.sub):''}</p></div><button type="button" class="btn" data-v="config">Configuración</button></div>`;
-    if(!(CFG&&CFG.actualizado))h+=`<div class="aviso"><p>Falta la configuración de tu campaña: alianzas, candidaturas y sus antecedentes. La llenamos contigo en la primera reunión y con ella la plataforma agrupa bien los votos de cada fuerza.</p><button type="button" class="btn g" data-v="config">Ver qué incluye</button></div>`;
+    if(!(CFG&&CFG.actualizado))h+=`<div class="aviso"><p>Falta la configuración de tu campaña: alianzas, candidaturas y sus antecedentes. Con ella la plataforma agrupa bien los votos de cada fuerza.</p><button type="button" class="btn g" data-v="config">Ver qué incluye</button></div>`;
     if(CFG&&CFG.actualizado&&(!B.creado||CFG.actualizado>B.creado))h+=`<div class="aviso" style="background:#1a1d14;border-color:#4a4a26"><p>Tu configuración ya se aplica en Análisis y Simulador. Territorio y Avance se actualizan en la próxima entrega del equipo DASH, cuando revisemos tus respuestas.</p></div>`;
     h+=`<div class="cards">${metaCard()}${avCard()}${ayudaCard()}</div>`;
     if(P.figs&&P.figs.length)h+=`<h2 class="sec">El territorio hoy</h2><div class="two"><div class="figs">${P.figs.map(figHTML).join('')}</div>${mapaSVG()}</div><p class="note">Cifras de los resultados oficiales por sección. Ventaja positiva = Morena y aliados adelante.</p>`;
@@ -363,17 +365,22 @@ function vCampanas(){
 /* ---------- Configuración: formulario de hechos (se guarda en la hoja de la campaña) ---------- */
 let CFG=undefined,CFGF=null,CFGQ=null,CFGP=null;
 /* Reglas que cambian los números: Verde con nosotros, PAN con PRI (o PRD), MC sin candidatura, nombres. */
-function cfgx(){const c=CFG&&CFG.cfg;if(!c||MAESTRO())return null;const o=(c.b&&c.b.otros)||{},m=k=>(o[k]||{}).modo||'',con=k=>String((o[k]||{}).con||'');
-  const verde=(c.b.post||[]).includes('PVEM')||((c.d&&c.d.acu)||[]).some(a=>/verde|pvem/i.test(a.partido||''));
-  const al=(m('PRI')==='coal'&&/PAN/i.test(con('PRI')))||(m('PAN')==='coal'&&/PRI/i.test(con('PAN')))||(m('PRD')==='coal'&&/PAN/i.test(con('PRD')));
-  const mcNo=m('MC')==='no'||m('MC')==='coal';
-  return {k:CFG.actualizado||'',verde,al,mcNo,cand:(c.a&&c.a.cand)||'',riv:(c.c&&c.c.riv)||''}}
+function cfgx(){const c=CFG&&CFG.cfg;if(!c||MAESTRO())return null;const b=c.b||{},o=b.otros||{},post=b.post||[],
+   m=k=>post.includes(k)?'own':((o[k.replace(/[^A-Za-z0-9]/g,'_')]||{}).modo||''),con=k=>String((o[k]||{}).con||'');
+  const gp={};for(const x of PART.concat(b.local?[b.local]:[]))gp[x]=m(x);
+  /* formato anterior: «En coalición» con texto libre; las que nombran al PAN van con él */
+  for(const x in gp)if(gp[x]==='coal')gp[x]=(x==='PAN'||/PAN/i.test(con(x)))?'c1':'c2';
+  if(!gp.PAN&&Object.values(gp).includes('c1'))gp.PAN='c1';
+  if(((c.d&&c.d.acu)||[]).some(a=>/verde|pvem/i.test(a.partido||''))&&!gp.PVEM)gp.PVEM='own';
+  const co=x=>/^c[123]$/.test(gp[x]||'');
+  const verde=gp.PVEM==='own',al=co('PAN')&&(gp.PRI===gp.PAN||gp.PRD===gp.PAN),mcNo=gp.MC==='no'||co('MC');
+  return {k:CFG.actualizado||'',verde,al,mcNo,cand:(c.a&&c.a.cand)||'',riv:(c.c&&c.c.riv)||'',gp,post,loc:b.local||''}}
 const PART=['Morena','PT','PVEM','PAN','PRI','PRD','MC'];
 const cfgLK=()=>'dmx_cfg_'+(avKey()||P.titulo);
 async function cfgGet(){const t=avTok(),c=avCfg();
   if(t&&c.url){try{const r=await fetch(c.url+'?a=cfg&t='+encodeURIComponent(t)).then(r=>r.json());if(r.ok&&'c' in r)return r.c}catch(e){}}
   try{return JSON.parse(localStorage.getItem(cfgLK())||'null')}catch(e){return null}}
-function cfgVacio(){return {a:{cand:'',contacto:'',wa:'',estatus:''},b:{post:['Morena','PT'],local:'',otros:{},indep:'',indepN:''},c:{riv:'',rivP:'',ant:[],rel:[]},d:{acu:[],contra:[]}}}
+function cfgVacio(){return {a:{cand:'',contacto:'',wa:'',estatus:''},b:{post:['Morena'],local:'',otros:{},indep:'',indepN:''},c:{riv:'',rivP:[],ant:[],rel:[]},d:{acu:[],contra:[]}}}
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 function setP(o,p,v){const k=p.split('.');let a=o;for(let i=0;i<k.length-1;i++){if(a[k[i]]==null)a[k[i]]=/^\d+$/.test(k[i+1])?[]:{};a=a[k[i]]}a[k[k.length-1]]=v}
 function cfgLee(){const f=$('cfgform');if(!f)return;const o=CFGF;
@@ -383,21 +390,24 @@ function cfgLee(){const f=$('cfgform');if(!f)return;const o=CFGF;
 const inp=(f,l,ph,ty)=>`<label class="fl"><span>${l}</span><input data-f="${f}" type="${ty||'text'}" value="${esc(getP(CFGF,f)||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
 const selF=(f,l,ops)=>`<label class="fl"><span>${l}</span><select data-f="${f}"><option value="">Elige…</option>${ops.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${getP(CFGF,f)===v?' selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
 const quien=[['cliente','Nuestra candidatura'],['rival','Contrincante']];
+const MODOS=[['propia','Candidatura propia'],['c1','Coalición 1'],['c2','Coalición 2'],['c3','Coalición 3'],['no','No postula']],MODOT={propia:'Candidatura propia',c1:'Coalición 1',c2:'Coalición 2',c3:'Coalición 3',coal:'En coalición',no:'No postula'};
+const ddP=(f,l,ops)=>{let a=getP(CFGF,f);if(!Array.isArray(a)){const s=String(a||'');a=ops.filter(x=>s.toUpperCase().split(/[^A-ZÁÉÍÓÚÑ0-9]+/).includes(String(x).toUpperCase()));setP(CFGF,f,a)}
+  return `<div class="fl"><span>${l}</span><details class="dd"><summary data-dds="${f}">${a.length?esc(a.join(', ')):'Elige uno o más…'}</summary><div class="chk">${ops.map(x=>`<label><input type="checkbox" data-g="${f}" data-v="${esc(x)}"${a.includes(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></details></div>`};
 function cfgForm(){const o=CFGF,todos=PART.concat(o.b.local?[o.b.local]:[]),otros=todos.filter(x=>!o.b.post.includes(x));
   const fila=(lst,i,campos)=>`<div class="rep">${campos}<button type="button" class="btn x" data-del="${lst}.${i}" aria-label="Quitar">Quitar</button></div>`;
   let h=`<form id="cfgform" class="cfg" autocomplete="off" onsubmit="return false">
-  <fieldset><legend>1. Identificación</legend><p class="ayu">Estado, cargo y territorio ya los conoce la plataforma por tu clave: ${esc(P.kicker||'')} · ${esc(P.titulo)}.</p>
-   <div class="g2">${inp('a.cand','Nombre de la persona candidata o aspirante')}${selF('a.estatus','¿Ya es candidatura registrada?',[['registrada','Sí, registrada'],['interno','Todavía en proceso interno']])}${inp('a.contacto','Persona de contacto de la coordinación')}${inp('a.wa','WhatsApp de contacto','10 dígitos','tel')}</div></fieldset>
+  <fieldset><legend>1. Identificación</legend>
+   <div class="g2">${inp('a.cand','Nombre de la persona candidata o aspirante')}${inp('a.contacto','Persona de contacto de la coordinación')}${inp('a.wa','WhatsApp de contacto','10 dígitos','tel')}</div></fieldset>
   <fieldset><legend>2. Cómo compite cada fuerza política en 2027</legend>
    <div class="fl"><span>¿Qué partidos postulan tu candidatura?</span><div class="chk">${todos.map(x=>`<label><input type="checkbox" data-f="b.post" data-v="${esc(x)}"${o.b.post.includes(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></div>
    ${inp('b.local','¿Hay un partido local con registro en el estado? Escribe su nombre','Déjalo vacío si no hay')}
-   <div class="fl"><span>¿Cómo compite cada uno de los demás partidos?</span><div class="tbl">${otros.map(x=>{const k='b.otros.'+x.replace(/[^A-Za-z0-9]/g,'_');return `<div class="tr"><b>${esc(x)}</b>${selF(k+'.modo','',[['propia','Candidatura propia'],['coal','En coalición'],['no','No postula']])}${getP(o,k+'.modo')==='coal'?inp(k+'.con','¿Con quiénes?','Ej. PRI y PRD'):''}</div>`}).join('')||'<p class="ayu">Todos los partidos postulan tu candidatura.</p>'}</div></div>
+   <div class="fl"><span>¿Cómo compite cada uno de los demás partidos? Los que van juntos llevan la misma coalición.</span><div class="tbl">${otros.map(x=>{const k='b.otros.'+x.replace(/[^A-Za-z0-9]/g,'_');return `<div class="tr"><b>${esc(x)}</b>${selF(k+'.modo','',MODOS)}</div>`}).join('')||'<p class="ayu">Todos los partidos postulan tu candidatura.</p>'}</div></div>
    <div class="g2">${selF('b.indep','¿Hay candidaturas independientes registradas?',[['si','Sí'],['no','No']])}${o.b.indep==='si'?inp('b.indepN','¿Quiénes?','Nombres separados por coma'):''}</div></fieldset>
-  <fieldset><legend>3. Antecedentes de las candidaturas</legend><p class="ayu">Solo hechos. Con ellos medimos en los resultados de 2015 a 2024 cuánto sacó cada persona frente a su partido; cada dato lo verificamos con las listas del OPLE y del INE.</p>
-   <div class="g2">${inp('c.riv','Nombre del contrincante principal')}${inp('c.rivP','Partido o coalición que lo postula')}</div>
+  <fieldset><legend>3. Antecedentes de las candidaturas</legend>
+   <div class="g2">${inp('c.riv','Nombre del contrincante principal')}${ddP('c.rivP','Partido o coalición que lo postula',todos)}</div>
    <div class="fl"><span>¿Han sido candidatos antes, aquí o en otro lugar, por cualquier partido?</span>${o.c.ant.map((r,i)=>fila('c.ant',i,`${selF(`c.ant.${i}.q`,'Quién',quien)}${selF(`c.ant.${i}.anio`,'Año',['2015','2018','2021','2024'])}${inp(`c.ant.${i}.cargo`,'Cargo','Ej. presidencia municipal')}${inp(`c.ant.${i}.terr`,'Territorio','Municipio o distrito')}${inp(`c.ant.${i}.partido`,'Partido')}`)).join('')}<button type="button" class="btn" data-add="c.ant">Agregar candidatura anterior</button></div>
    <div class="fl"><span>¿Tienen relación familiar o política directa con alguien que fue candidato en este territorio?</span>${o.c.rel.map((r,i)=>fila('c.rel',i,`${selF(`c.rel.${i}.q`,'Quién',quien)}${inp(`c.rel.${i}.nombre`,'Nombre de esa persona')}${selF(`c.rel.${i}.rel`,'Relación',[['familiar','Familiar'],['equipo','Mismo equipo o grupo'],['sucesion','Fue su sucesor o antecesor']])}${selF(`c.rel.${i}.anio`,'Año en que compitió',['2015','2018','2021','2024'])}${inp(`c.rel.${i}.partido`,'Partido')}`)).join('')}<button type="button" class="btn" data-add="c.rel">Agregar relación</button></div></fieldset>
-  <fieldset><legend>4. Acuerdos locales</legend><p class="ayu">Grupos, familias o liderazgos cuyo voto aparece en los resultados bajo otro partido, como el Verde en Huimilpan.</p>
+  <fieldset><legend>4. Acuerdos locales</legend>
    <div class="fl"><span>Grupos que se suman a tu campaña en 2027 (hasta 3)</span>${o.d.acu.map((r,i)=>fila('d.acu',i,`${inp(`d.acu.${i}.grupo`,'Grupo o liderazgo')}${inp(`d.acu.${i}.partido`,'¿Con qué partido compitió antes?')}${inp(`d.acu.${i}.donde`,'¿En qué municipios?')}<div class="fl"><span>¿En qué elecciones?</span><div class="chk">${['2021','2024'].map(y=>`<label><input type="checkbox" data-g="d.acu.${i}.anios" data-v="${y}"${(r.anios||[]).includes(y)?' checked':''}> ${y}</label>`).join('')}</div></div>${selF(`d.acu.${i}.seg`,'¿Qué tan seguro es?',[['firmado','Acuerdo firmado'],['platica','En plática']])}`)).join('')}${o.d.acu.length<3?'<button type="button" class="btn" data-add="d.acu">Agregar acuerdo</button>':''}</div>
    <div class="fl"><span>Grupos que antes iban con ustedes y ahora van en contra</span>${o.d.contra.map((r,i)=>fila('d.contra',i,`${inp(`d.contra.${i}.grupo`,'Grupo o liderazgo')}${inp(`d.contra.${i}.partido`,'¿Con qué partido va ahora?')}${inp(`d.contra.${i}.donde`,'¿En qué municipios?')}`)).join('')}<button type="button" class="btn" data-add="d.contra">Agregar grupo</button></div></fieldset>
   <div class="cfgbar"><button type="button" class="btn g" id="cfgok">Guardar configuración</button><span id="cfgmsg" role="status"></span></div></form>`;
@@ -405,9 +415,9 @@ function cfgForm(){const o=CFGF,todos=PART.concat(o.b.local?[o.b.local]:[]),otro
 function cfgFilas(o){const F=[],a=(q,r)=>{if(r!=null&&String(r).trim()!=='')F.push([q,String(r)])};
   a('Candidatura',o.a.cand);a('Estatus',{registrada:'Registrada',interno:'En proceso interno'}[o.a.estatus]);a('Contacto',o.a.contacto);a('WhatsApp',o.a.wa);
   a('Partidos que postulan',o.b.post.join(', '));a('Partido local',o.b.local);
-  for(const [k,v] of Object.entries(o.b.otros||{}))if(v&&v.modo&&!o.b.post.includes(k.replace(/_/g,' ')))a('Cómo compite '+k.replace(/_/g,' '),{propia:'Candidatura propia',coal:'En coalición'+(v.con?' con '+v.con:''),no:'No postula'}[v.modo]);
+  for(const [k,v] of Object.entries(o.b.otros||{}))if(v&&v.modo&&!o.b.post.includes(k.replace(/_/g,' ')))a('Cómo compite '+k.replace(/_/g,' '),(MODOT[v.modo]||'')+(v.modo==='coal'&&v.con?' con '+v.con:''));
   a('Candidaturas independientes',o.b.indep==='si'?('Sí: '+(o.b.indepN||'')):o.b.indep==='no'?'No':'');
-  a('Contrincante principal',[o.c.riv,o.c.rivP].filter(Boolean).join(' · '));
+  a('Contrincante principal',[o.c.riv,Array.isArray(o.c.rivP)?o.c.rivP.join(', '):o.c.rivP].filter(Boolean).join(' · '));
   o.c.ant.forEach(r=>a('Candidatura anterior ('+(r.q==='rival'?'contrincante':'nuestra')+')',[r.anio,r.cargo,r.terr,r.partido].filter(Boolean).join(' · ')));
   o.c.rel.forEach(r=>a('Relación directa ('+(r.q==='rival'?'contrincante':'nuestra')+')',[r.nombre,r.rel,r.anio,r.partido].filter(Boolean).join(' · ')));
   o.d.acu.forEach(r=>a('Acuerdo local',[r.grupo,r.partido,r.donde,(r.anios||[]).join(' y '),{firmado:'firmado',platica:'en plática'}[r.seg]].filter(Boolean).join(' · ')));
@@ -422,10 +432,9 @@ function vConfig(){
   const pinta=()=>{if(CUR!=='config')return;
     if(CFG===undefined){$('hw').innerHTML='<p class="mut">Cargando…</p>';return}
     if(!CFGF)CFGF=Object.assign(cfgVacio(),JSON.parse(JSON.stringify((CFG&&CFG.cfg)||{})));
-    $('hw').innerHTML=`<div class="hd"><div><div class="kick">Cuenta</div><h1>Configuración</h1><p class="sub">${CFG&&CFG.actualizado?'Guardada el '+esc(fecha(CFG.actualizado)):'Pendiente · la llenamos contigo en la primera reunión'}</p></div></div>
-    <p style="max-width:780px;color:#c3c8d2;margin:16px 0 4px">Son preguntas de hechos, no de opiniones. Con tus respuestas agrupamos igual los votos de cada fuerza en Análisis, Simulador, Territorio y Avance, y medimos el efecto de cada candidatura con los resultados de 2015 a 2024. Lo que quieras suponer lo mueves tú en el Simulador y lo guardas como Meta.</p>`+cfgForm();
+    $('hw').innerHTML=`<div class="hd"><div><div class="kick">Cuenta</div><h1>Configuración</h1><p class="sub">${CFG&&CFG.actualizado?'Guardada el '+esc(fecha(CFG.actualizado)):'Pendiente'}</p></div></div>`+cfgForm();
     const f=$('cfgform');
-    f.addEventListener('change',e=>{const el=e.target;if(el.dataset.f==='b.post'||/\.modo$/.test(el.dataset.f||'')||el.dataset.f==='b.indep'||el.dataset.f==='b.local'){cfgLee();pinta()}});
+    f.addEventListener('change',e=>{const el=e.target;if(el.dataset.g==='c.rivP'){cfgLee();const a=CFGF.c.rivP||[];f.querySelector('[data-dds="c.rivP"]').textContent=a.length?a.join(', '):'Elige uno o más…';return}if(el.dataset.f==='b.post'||/\.modo$/.test(el.dataset.f||'')||el.dataset.f==='b.indep'||el.dataset.f==='b.local'){cfgLee();pinta()}});
     f.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
       if(a){cfgLee();getP(CFGF,a.dataset.add).push({});pinta()}
       if(d){cfgLee();const k=d.dataset.del.split('.'),i=+k.pop();getP(CFGF,k.join('.')).splice(i,1);pinta()}});
@@ -433,9 +442,9 @@ function vConfig(){
   pinta();if(CFG===undefined)(CFGP||(CFGP=cfgGet().then(c=>{CFG=c;menu()}))).then(pinta);
 }
 function vAyuda(){
-  const S=[['ana','Análisis','Cómo está tu territorio hoy: tendencias, participación y el contexto de cada zona.'],['sim','Simulador','Cuántos votos faltan para ganar con tus supuestos. Guarda el resultado como Meta.'],['ter','Territorio','En qué secciones conseguir esos votos y qué hacer en cada una: movilizar, recuperar, bisagras o defensa.'],['ava','Avance','Qué secciones ya trabajó tu equipo. Lo que registra una persona lo ve todo el equipo.']];
+  const L=[['/guia/','Guía de usuario','Qué significa cada cifra, control y columna, herramienta por herramienta.'],['/preguntas/','Preguntas frecuentes','Datos, acceso, seguridad y contratación.'],['/terminos/','Términos y condiciones','Las reglas de uso de la plataforma.']];
   $('hw').innerHTML=`<div class="hd"><div><div class="kick">Cuenta</div><h1>Ayuda</h1><p class="sub">Escríbenos y te respondemos el mismo día.</p></div></div>
-  <p style="margin-top:18px">${waBtn()}</p><h2 class="sec">Qué hay en cada sección</h2><div class="lst">${S.map(([k,a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
+  <p style="margin-top:18px">${waBtn()}</p><div class="lks">${L.map(([u,a,b])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(a)}</b><span>${esc(b)}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>
   <p class="note">La plataforma solo usa resultados oficiales por sección y cifras agregadas; no contiene datos personales de votantes.</p>`;
 }
 
