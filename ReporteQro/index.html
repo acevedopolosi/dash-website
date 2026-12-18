@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DASH · Reporte estatal gratuito</title>
-<meta name="description" content="Reporte electoral gratuito del estado, a grandes rasgos y por municipio, rumbo a 2027.">
+<meta name="description" content="Reporte electoral gratuito del estado y de cada municipio, rumbo a 2027.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,16 +79,37 @@ footer{padding:30px 0 46px;border-top:1px solid var(--rule);color:var(--mut);fon
 [hidden]{display:none!important}
 @media (max-width:820px){.reg,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}.wrap{padding:0 20px}}
 </style>
-</head>
+<style id="dxbar-css">
+.dxbar{position:sticky;top:0;z-index:60;background:rgba(10,12,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);font-family:Archivo,system-ui,sans-serif}
+.dxbar .dxw{max-width:1120px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.dxbar .dxbrand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.dxbar .dxbrand svg{width:30px;height:30px;flex:none}
+.dxbar .dxbrand b{display:block;font-weight:800;font-stretch:125%;letter-spacing:.24em;color:#e8c675;font-size:17px;line-height:1}
+.dxbar .dxbrand small{display:block;margin-top:4px;color:#e7859f;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:8.5px;font-stretch:115%;line-height:1}
+.dxbar .dxn{display:flex;align-items:center;gap:8px}
+.dxbar .dxn a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13.5px;line-height:1;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:transform .15s}
+.dxbar .dxn a:hover{transform:translateY(-1px)}
+.dxbar .dxn .gh{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.dxbar .dxn .go{border-color:#d9b45f;color:#f0d48f;background:rgba(217,180,95,.10)}
+.dxbar .dxn .au{background:linear-gradient(180deg,#f0d48f,#d9b45f);color:#1a1407}
+@media(max-width:820px){.dxbar .dxbrand small{display:none}.dxbar .dxw{padding:0 18px}.dxbar .dxn{gap:6px}.dxbar .dxn a{padding:0 11px;font-size:12.5px}}
+@media(max-width:600px){.dxbar .dxn .gh{display:none}}
+</style></head>
 <body>
+<!--barra--><div class="dxbar" role="banner"><div class="dxw"><a class="dxbrand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a><nav class="dxn" aria-label="Principal"><a class="gh" href="/cotiza/">Cotiza</a><a class="gh" href="/demo/">Agendar demo</a><a class="au" href="/ingresar/">Ingresar</a></nav></div></div><!--/barra-->
+
+
+
+
+
 <div class="wrap">
-  <div class="top"><a class="mark" href="/">DASH</a><a class="btn o" href="/PlataformaQro/" style="min-height:40px">Ingresar</a></div>
+  
 
   <!-- registro -->
   <div id="vreg" hidden>
     <div class="cover" style="padding-bottom:10px">
       <div class="k">Reporte estatal gratuito · Rumbo a 2027</div>
-      <h1>Querétaro, <span>a grandes rasgos.</span></h1>
+      <h1>Querétaro, <span>rumbo a 2027.</span></h1>
       <p class="lead" style="margin-top:20px">Cómo ha votado el estado en doce elecciones, de 2015 a 2024, qué cambia en 2027 sin elección presidencial y cómo está cada uno de sus 18 municipios. Con datos oficiales del INE y del IEEQ.</p>
     </div>
     <div class="reg">
@@ -203,7 +224,7 @@ function pinta(D,munSel){
   const sinP=s('A24'),conP=s('P24');
   let h=`<div class="cover">
     <div class="k">Reporte estatal gratuito · Rumbo a 2027</div>
-    <h1>${esc(D.nombre)}, <span>a grandes rasgos.</span></h1>
+    <h1>${esc(D.nombre)}, <span>rumbo a 2027.</span></h1>
     <p class="lead" style="margin-top:20px">Así ha votado el estado de 2015 a 2024 y así llega cada municipio a 2027. Las cifras son oficiales; el trabajo sección por sección es lo que hace la plataforma.</p>
     <div class="stats">
       <div class="stat"><b>${N(C.ln)}</b><span>personas en el padrón de ${esc(D.nombre)} en 2024.</span></div>
@@ -235,7 +256,7 @@ function pinta(D,munSel){
     h+=`<tr data-mi="${m.mi}" class="${m.mi===mSel.mi?'on':''}"><td>${esc(m.m)}</td><td>${N(m.ln)}</td><td class="${m.mg21>0?'pos':'neg'}">${SG(m.mg21)}</td><td class="${m.mg24>0?'pos':'neg'}">${SG(m.mg24)}</td><td>${SG(c)}</td><td>${P1(m.pres)}</td><td class="lk">🔒 ${m.bis} bisagra · ${N(m.pot)} votos en juego</td></tr>`}
   h+=`</tbody></table></div>
     <p class="note">Margen: puntos de Morena y PT menos puntos del PAN en la elección de ayuntamiento. En Huimilpan se cuenta también el Verde, por el acuerdo local. En el resto de las elecciones, «Morena y aliados» incluye al PT y al Verde.</p></section>`;
-  h+=`<section><div class="cta"><div class="k">Lo que sigue</div><h2>Esto es ${esc(D.nombre)} a grandes rasgos.<br>Lo que hacemos es tu territorio, sección por sección.</h2>
+  h+=`<section><div class="cta"><div class="k">Lo que sigue</div><h2>Este es el panorama básico de ${esc(D.nombre)}.<br>Lo que hacemos es tu territorio, sección por sección.</h2>
     <p style="color:#d3d8e0;max-width:62ch">Para tu municipio o distrito: dónde se gana y dónde se pierde cada sección, cuántos votos te faltan con distintos supuestos, qué secciones trabajar primero y el avance de tu equipo en un solo lugar.</p>
     <div class="row"><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, vi el reporte estatal de '+D.nombre+' y quiero conocer el paquete de mi territorio.')}">Quiero el de mi territorio</a><a class="btn o" href="/Estrategia${EDO[0]+EDO.slice(1).toLowerCase()}/">Conoce la plataforma</a></div></div></section>`;
   $('vrep').innerHTML=h;vista('vrep');

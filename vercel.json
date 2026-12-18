@@ -57,7 +57,7 @@
     },
     {
       "source": "/analisis",
-      "destination": "/PlataformaQro/",
+      "destination": "/ingresar/",
       "permanent": false
     }
   ],
@@ -109,6 +109,15 @@
     },
     {
       "source": "/PlataformaAgs/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/ingresar/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
