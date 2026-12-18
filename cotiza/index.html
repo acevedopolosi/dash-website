@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotiza · DASH</title>
+<meta name="description" content="Solicita la cotización de DASH para tu territorio: municipio, distrito local o distrito federal. Desde $2,000 + IVA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--gu:#9f2241;--gu2:#c2365d;--gu3:#611232;--bg:#0a0c10;--ink:#eceef2;--mut:#8e97a8;--rule:#252b37;--soft:#141821;--gold:#d9b45f;--gold2:#f0d48f}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;background:radial-gradient(1000px 700px at 100% 0%,rgba(159,34,65,.5),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(97,18,50,.32),transparent 70%),var(--bg);background-repeat:no-repeat}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.mark{font-weight:800;font-stretch:125%;letter-spacing:.32em;color:var(--gold);font-size:15px;text-decoration:none}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6.6vw,70px);line-height:1.03;font-weight:800;max-width:15ch}
+h1 span{color:var(--gold2)}
+h2{font-size:clamp(28px,3.8vw,40px);line-height:1.1;font-weight:800;margin-bottom:14px;max-width:24ch}
+h3{font-size:19px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px}
+.k{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
+.lead{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:#d3d8e0;max-width:50ch}
+.mut{color:var(--mut)}
+b{color:#fff}
+/* marca */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:9;background:linear-gradient(90deg,var(--gu3),var(--gu) 45%,#e8c675)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .ico{width:30px;height:30px;flex:none}
+.brand b{display:block;font-weight:800;font-stretch:125%;letter-spacing:.24em;color:#e8c675;font-size:17px;line-height:1}
+.brand small{display:block;margin-top:4px;color:#e7859f;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:8.5px;font-stretch:115%;line-height:1}
+.brand.sm .ico{width:22px;height:22px}.brand.sm b{font-size:13px}
+.hero{position:relative}
+.hex{position:absolute;top:0;right:-120px;width:min(720px,70vw);height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+@media(max-width:860px){.hex{opacity:.45}}
+main{position:relative;z-index:0;overflow-x:clip}
+.card i{color:var(--gu2)}
+/* barra */
+header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header nav{display:flex;align-items:center;gap:26px;font-size:14.5px}
+header nav a{text-decoration:none;color:#c9ced8}
+header nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.au{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.gh{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+/* portada */
+.hero{padding-top:96px;padding-bottom:72px}
+.hero::before{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-bottom:30px;background:linear-gradient(90deg,var(--gu),var(--gold))}
+.hero .lead{margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
+.stat{background:var(--soft);border:1px solid var(--rule);border-left:4px solid var(--gu);border-radius:18px;padding:22px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,40px);font-weight:800;font-stretch:110%;line-height:1.05;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;color:#c9ced8;font-size:15px;line-height:1.45}
+section{padding:76px 0;border-top:1px solid var(--rule);scroll-margin-top:64px}
+/* qué hacemos */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--rule)}
+.card div{padding:20px 22px 22px}
+.card p{color:#c9ced8;font-size:15px;margin:0}
+.card i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e7859f;display:block;margin-bottom:8px}
+/* método */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
+.list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.list li{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.list li i{font-style:normal;grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(159,34,65,.35);border:1px solid rgba(194,54,93,.6);color:#ffd9e2;font-weight:800;font-size:14px}
+.list li b{font-size:16px}
+.list li span{color:#c9ced8;font-size:14.5px;line-height:1.5}
+/* garantías */
+.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.g{border:1px solid var(--rule);border-radius:18px;padding:22px;background:rgba(255,255,255,.02)}
+.g p{color:#c9ced8;font-size:15px;margin:0}
+.g.rnp{border-color:rgba(217,180,95,.4);background:linear-gradient(160deg,rgba(217,180,95,.08),transparent 70%)}
+.g.rnp h3{color:var(--gold2)}
+/* contacto */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;padding:34px;border-radius:22px;border:1px solid rgba(217,180,95,.35);background:linear-gradient(135deg,rgba(159,34,65,.30),rgba(20,24,33,.9) 60%)}
+.contact p{margin:0;color:#d3d8e0;max-width:46ch}
+.contact>div:first-child{flex:1 1 380px;min-width:0}
+.ways{display:flex;flex-wrap:wrap;gap:12px;flex:0 1 auto}
+.ways .btn{white-space:nowrap}
+footer{padding:34px 0 44px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.three,.stats{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:26px}.four{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{padding-top:64px;padding-bottom:52px}section{padding:56px 0}.contact{padding:24px}}
+@media(max-width:420px){.wrap{padding:0 20px}.cta .btn{width:100%}}
+
+.cz{padding-top:72px;padding-bottom:80px}
+.cz::before{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-bottom:26px;background:linear-gradient(90deg,var(--gu),var(--gold))}
+.cz .lay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;margin-top:8px}
+.price{display:inline-flex;align-items:baseline;gap:10px;margin:22px 0 8px;padding:14px 20px;border-radius:16px;border:1px solid rgba(217,180,95,.4);background:linear-gradient(160deg,rgba(217,180,95,.1),transparent 75%)}
+.price small{color:var(--mut);font-size:14px}.price b{font-size:34px;font-weight:800;font-stretch:110%;color:var(--gold2);line-height:1}
+.steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;color:#c9ced8;font-size:15px;line-height:1.5}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(159,34,65,.35);border:1px solid rgba(194,54,93,.6);color:#ffd9e2;font-weight:800;font-size:13px}
+.steps b{display:block;color:#fff;font-size:15.5px}
+.trust{margin-top:24px;font-size:14px;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px}
+form,.ok{background:var(--soft);border:1px solid var(--rule);border-radius:22px;padding:28px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,label>span{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;margin-bottom:16px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0d1016;border:1px solid #2c3342;border-radius:12px;padding:12px 14px;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8e97a8 50%),linear-gradient(135deg,#8e97a8 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#c9ced8;margin:4px 0 14px}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--gu2);flex:none}
+.chk a{color:var(--gold2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#msg{color:#ff9db3;font-size:14.5px;min-height:1.4em;margin:6px 0 10px}
+form .btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+form .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.ok h2{max-width:none}.ok .fol{display:inline-block;margin:6px 0 14px;padding:6px 14px;border-radius:999px;background:rgba(217,180,95,.14);border:1px solid rgba(217,180,95,.45);color:var(--gold2);font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ok p{color:#c9ced8}.ok .btn{margin-top:8px}
+@media(max-width:860px){.cz .lay{grid-template-columns:minmax(0,1fr);gap:30px}.cz{padding-top:52px}.row{grid-template-columns:1fr}form,.ok{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a>
+  <nav aria-label="Principal"><a href="/#plataforma">Plataforma</a><a href="/#metodo">Método</a><a class="btn au sm" href="/PlataformaQro/">Ingresar</a></nav>
+</div></header>
+<main><section class="cz" style="border-top:0"><div class="wrap">
+<div class="lay">
+ <div>
+  <div class="k">Cotiza</div>
+  <h1 style="font-size:clamp(36px,5.2vw,56px)">Tu territorio, <span>sección por sección.</span></h1>
+  <div class="price"><small>Desde</small><b>$2,000</b><small>+ IVA por territorio</small></div>
+  <p class="mut" style="font-size:15px">El precio depende del tamaño del territorio. Una sola campaña por territorio.</p>
+  <ol class="steps">
+   <li><span><b>Envía tu solicitud</b>Dinos qué territorio te interesa.</span></li>
+   <li><span><b>Confirmamos disponibilidad</b>Te escribimos en menos de 24 horas.</span></li>
+   <li><span><b>Recibes tu cotización formal</b>Por correo, desde hola@dashmexico.com, con folio y vigencia.</span></li>
+   <li><span><b>Pagas por transferencia</b>A nombre del proveedor inscrito en el INE.</span></li>
+   <li><span><b>Recibes tu acceso</b>Tu clave y, si la pides, tu factura.</span></li>
+  </ol>
+  <p class="trust">Proveedor inscrito en el Registro Nacional de Proveedores del INE, ID 202608052226154. Consulta los <a href="/terminos/">Términos</a>.</p>
+ </div>
+ <div>
+  <form id="f" novalidate>
+   <fieldset><legend>Territorio</legend>
+    <div class="row">
+     <label><span>Estado</span><select id="edo"><option value="">Elige</option><option>Querétaro</option><option>Chihuahua</option><option>Nuevo León</option><option>Michoacán</option><option>Aguascalientes</option><option>Otro</option></select></label>
+     <label><span>Tipo</span><select id="tipo"><option value="">Elige</option><option>Municipio</option><option>Distrito local</option><option>Distrito federal</option><option>Otro</option></select></label>
+    </div>
+    <label style="margin-bottom:0"><span>¿Cuál?</span><input type="text" id="terr" maxlength="100" placeholder="Ej. Corregidora, o distrito federal 5" autocomplete="off"></label>
+   </fieldset>
+   <fieldset><legend>Tus datos</legend>
+    <label><span>Nombre</span><input type="text" id="nombre" maxlength="120" autocomplete="name"></label>
+    <label><span>Tu papel</span><select id="papel"><option value="">Elige</option><option>Candidatura o aspirante</option><option>Coordinación de campaña</option><option>Equipo de campaña</option><option>Partido o dirigencia</option><option>Otro</option></select></label>
+    <div class="row">
+     <label><span>WhatsApp</span><input type="tel" id="wa" inputmode="tel" maxlength="20" placeholder="10 dígitos" autocomplete="tel"></label>
+     <label><span>Correo</span><input type="email" id="correo" maxlength="120" autocomplete="email"></label>
+    </div>
+   </fieldset>
+   <label><span>Comentario (opcional)</span><textarea id="com" maxlength="1000" placeholder="Ej. nos interesa el seguimiento a brigadas"></textarea></label>
+   <label class="chk"><input type="checkbox" id="factura"><span>Necesito factura</span></label>
+   <label class="chk"><input type="checkbox" id="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>
+   <div class="hp" aria-hidden="true"><label>Sitio<input type="text" id="sitio" tabindex="-1" autocomplete="off"></label></div>
+   <div id="msg" role="alert"></div>
+   <button class="btn au" id="enviar" type="submit">Solicitar cotización</button>
+  </form>
+  <div class="ok" id="ok" hidden>
+   <div class="k">Solicitud recibida</div>
+   <h2>Gracias, <span id="okn"></span>.</h2>
+   <div class="fol" id="okf"></div>
+   <p>Te escribimos en menos de 24 horas para confirmar la disponibilidad de tu territorio y enviarte la cotización formal.</p>
+   <a class="btn gh" id="okw" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+ </div>
+</div>
+</div></section></main>
+<footer><div class="wrap"><span class="brand sm"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b></span></span><span>Estrategia electoral · Proveedor inscrito en el Registro Nacional de Proveedores del INE · © 2026 · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span></div></footer>
+<script>
+const URL_AV='https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec';const $=id=>document.getElementById(id);
+$('f').addEventListener('submit',async ev=>{
+ ev.preventDefault();const m=$('msg');m.textContent='';
+ const d={a:'cot',edo:$('edo').value,tipo:$('tipo').value,terr:$('terr').value.trim(),nombre:$('nombre').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),com:$('com').value.trim(),factura:$('factura').checked,acepto:$('acepto').checked,sitio:$('sitio').value};
+ if(!d.edo)return m.textContent='Elige el estado.',$('edo').focus();
+ if(!d.tipo)return m.textContent='Elige el tipo de territorio.',$('tipo').focus();
+ if(!d.terr)return m.textContent='Escribe cuál territorio te interesa.',$('terr').focus();
+ if(d.nombre.length<3)return m.textContent='Escribe tu nombre.',$('nombre').focus();
+ if(!d.papel)return m.textContent='Elige tu papel.',$('papel').focus();
+ if(d.wa.length<10||d.wa.length>13)return m.textContent='Escribe tu WhatsApp a 10 dígitos.',$('wa').focus();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo))return m.textContent='Revisa tu correo.',$('correo').focus();
+ if(!d.acepto)return m.textContent='Para continuar, acepta el aviso de privacidad.';
+ const b=$('enviar');b.disabled=true;b.textContent='Enviando…';
+ try{
+  const r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json());
+  if(!r||!r.ok||!r.folio)throw new Error(r&&r.error||'cot');
+  $('okn').textContent=d.nombre.split(' ')[0];$('okf').textContent='Folio '+r.folio;
+  $('okw').href='https://wa.me/524423835199?text='+encodeURIComponent('Hola, envié la solicitud de cotización '+r.folio+' ('+d.tipo+' '+d.terr+', '+d.edo+').');
+  $('f').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){m.textContent='No pudimos enviar tu solicitud en este momento. Intenta de nuevo o escríbenos por WhatsApp al 442 383 5199.';b.disabled=false;b.textContent='Solicitar cotización'}
+});
+</script>
+</body>
+</html>
