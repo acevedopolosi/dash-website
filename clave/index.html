@@ -232,7 +232,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 <script>
 const URL_AV="https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec",WA="524423835199";const $=id=>document.getElementById(id);
 const okWa=v=>v.length>=10&&v.length<=13,okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-async function manda(d){const r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json());if(!r||!r.ok)throw new Error(r&&r.error||'envio');return r}
+async function manda(d){let r;for(let n=0;n<2;n++){try{r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(x=>x.json());break}catch(e){if(n)throw new Error('red');await new Promise(z=>setTimeout(z,1500))}}if(!r||!r.ok)throw new Error(r&&r.error||'envio');return r}
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();const m=$('msg');m.textContent='';
  const d={a:'clave',usuario:$('usuario').value.trim().toUpperCase(),edo:$('edo').value,terr:$('terr').value.trim(),nombre:$('nombre').value.trim(),wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),com:$('com').value.trim(),sitio:$('sitio').value};

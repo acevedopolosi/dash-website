@@ -174,8 +174,8 @@ async function abre(k){
 const vista=v=>{for(const x of ['vreg','vcarga','vrep'])$(x).hidden=x!==v;window.scrollTo(0,0)};
 
 async function inicio(){
-  const k=localStorage.getItem(LK);
-  if(k){try{pinta(await abre(k));return}catch(e){localStorage.removeItem(LK)}}
+  let k=null;try{k=localStorage.getItem(LK)}catch(_){}
+  if(k){try{pinta(await abre(k));return}catch(e){try{localStorage.removeItem(LK)}catch(_){}}}
   vista('vreg');
 }
 $('f').addEventListener('submit',async ev=>{
@@ -188,11 +188,13 @@ $('f').addEventListener('submit',async ev=>{
   if(!d.papel)return m.textContent='Elige tu papel.',$('papel').focus();
   if(!d.acepto)return m.textContent='Para continuar, acepta el aviso de privacidad.';
   const b=$('enviar');b.disabled=true;b.textContent='Abriendo…';
-  try{
-    const r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json());
-    if(!r||!r.ok||!r.k)throw new Error(r&&r.error||'reg');
-    const D=await abre(r.k);localStorage.setItem(LK,r.k);pinta(D,d.mun);
-  }catch(e){m.textContent='No pudimos registrarte en este momento. Intenta de nuevo o escríbenos por WhatsApp al 442 383 5199.';b.disabled=false;b.textContent='Ver el reporte de Chihuahua'}
+  const falla=x=>{m.textContent=x;b.disabled=false;b.textContent='Ver el reporte de Chihuahua'};
+  let r=null;
+  for(let n=0;n<2&&!r;n++){try{r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(x=>x.json())}catch(e){if(!n)await new Promise(z=>setTimeout(z,1500))}}
+  if(!r)return falla('No hay conexión con nuestro servidor. Revisa tu internet e intenta de nuevo, o escríbenos por WhatsApp al 442 383 5199.');
+  if(!r.ok||!r.k)return falla(r.error==='datos'?'Revisa tus datos: nombre, WhatsApp a 10 dígitos y correo.':'No pudimos registrarte en este momento. Intenta de nuevo o escríbenos por WhatsApp al 442 383 5199.');
+  try{const D=await abre(r.k);try{localStorage.setItem(LK,r.k)}catch(_){}pinta(D,d.mun)}
+  catch(e){falla('Tu registro quedó hecho, pero este navegador no pudo abrir el reporte. Ábrelo en Chrome o Safari actualizados (no desde WhatsApp o Facebook), o escríbenos por WhatsApp al 442 383 5199.')}
 });
 
 function dots(S,sel){

@@ -237,7 +237,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 <script>
 const URL_AV="https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec",WA="524423835199";const $=id=>document.getElementById(id);
 const okWa=v=>v.length>=10&&v.length<=13,okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-async function manda(d){const r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json());if(!r||!r.ok)throw new Error(r&&r.error||'envio');return r}
+async function manda(d){let r;for(let n=0;n<2;n++){try{r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(x=>x.json());break}catch(e){if(n)throw new Error('red');await new Promise(z=>setTimeout(z,1500))}}if(!r||!r.ok)throw new Error(r&&r.error||'envio');return r}
 const lee=()=>({a:'demo',nombre:$('nombre').value.trim(),edo:$('edo').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),hc:$('hc').value,hd:$('hd').value,acepto:$('acepto').checked,sitio:$('sitio').value});
 const texto=d=>'Hola, quiero agendar una demo de DASH.'+(d.nombre?' Soy '+d.nombre+(d.edo?', de '+d.edo:'')+'.':'')+(d.hd?' Hora ideal para la demo: '+d.hd.toLowerCase()+'.':'')+(d.hc?' Pueden contactarme: '+d.hc.toLowerCase()+'.':'');
 $('porwa').addEventListener('click',()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(texto(lee())),'_blank','noopener'));
