@@ -224,8 +224,8 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 <section id="estados"><div class="wrap">
   <div class="k">Dónde trabajamos</div>
   <h2>Cinco estados, más de 14 millones de personas en el padrón.</h2>
-  <p class="lead">Cada estado con sus resultados de 2015 a 2024 en la misma geografía, sección por sección.</p>
-  <div class="edos"><div class="edo"><b>Querétaro</b><span class="n">1,899,306</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Chihuahua</b><span class="n">2,988,449</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Nuevo León</b><span class="n">4,439,904</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Michoacán</b><span class="n">3,682,267</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div><div class="edo"><b>Aguascalientes</b><span class="n">1,097,614</span><span>personas en el padrón 2024</span><span class="el">2027: Gubernatura, congreso local, ayuntamientos y diputaciones federales</span></div></div>
+  <p class="lead">Cada estado con sus resultados de 2015 a 2024 en la misma geografía, sección por sección. En 2027 eligen gubernatura, congreso local, ayuntamientos y diputaciones federales.</p>
+  <div class="edos"><div class="edo"><b>Querétaro</b><span class="n">1,899,306</span><span>personas en el padrón 2024</span></div><div class="edo"><b>Chihuahua</b><span class="n">2,988,449</span><span>personas en el padrón 2024</span></div><div class="edo"><b>Nuevo León</b><span class="n">4,439,904</span><span>personas en el padrón 2024</span></div><div class="edo"><b>Michoacán</b><span class="n">3,682,267</span><span>personas en el padrón 2024</span></div><div class="edo"><b>Aguascalientes</b><span class="n">1,097,614</span><span>personas en el padrón 2024</span></div></div>
 </div></section>
 
 <section><div class="wrap arg">
@@ -296,14 +296,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
     <h2>Solo datos oficiales, supuestos a la vista.</h2>
     <p class="lead">No hacemos encuestas ni pronósticos cerrados. Trabajamos con lo que ya votó cada sección y dejamos explícito cada supuesto.</p>
   </div>
-  <ul class="list">
-    <li><b>Resultados oficiales</b><span>Cómputos del INE y resultados por casilla del instituto electoral de cada estado, de 2015 a 2024.</span></li>
-    <li><b>Geografía comparable</b><span>Las secciones que se dividieron se reconstruyen para comparar 2015 con 2024, y se presentan con su número vigente.</span></li>
-    <li><b>Perfil de la población</b><span>Información sociodemográfica oficial del INEGI, llevada a cada sección electoral.</span></li>
-    <li><b>Supuestos medidos</b><span>Cuando un supuesto se puede medir con datos, se mide; por ejemplo, a quién le quita votos una tercera fuerza en cada región.</span></li>
-    <li><b>Confidencial</b><span>Acceso con clave personal; la información de cada campaña viaja cifrada y se trata con estricta reserva.</span></li>
-    <li><b>Lista para campo</b><span>Las listas por sección se descargan en Excel para asignarlas a brigadas, coordinaciones y representantes.</span></li>
-  </ul>
+  <ul class="list"><li><b>Datos oficiales</b><span>INE, institutos electorales e INEGI, 2015 a 2024.</span></li><li><b>Geografía comparable</b><span>Las secciones divididas se reconstruyen para comparar.</span></li><li><b>Confidencial</b><span>Clave personal e información cifrada. Un solo cliente por territorio.</span></li></ul>
 </div></section>
 
 <section id="contacto"><div class="wrap">
@@ -326,6 +319,8 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 
 
 
+
+
 <script id="mx-js">(()=>{const D={"lab":["Morena y aliados","PAN","PRI"],"col":["#c43a63","#3d86f0","#1f9d55"],"s21":[0.24679981354655958,0.38348452795008786,0.19470041952024095],"s24":[0.6250736073489577,0.21624366976798964,0.04977328936521022],"p21":0.5261182063423192,"p24":0.6084557506270154,"ln":55820.0,"fuga":0.0648922388411259},el=document.getElementById('msim');if(!el)return;const nf=new Intl.NumberFormat('es-MX');
 const v=k=>+el.querySelector('[data-k='+k+']').value/100,o=k=>el.querySelector('[data-o='+k+']');
 const calc=()=>{const b=v('b'),t=v('t'),r=v('r'),a=v('a');const tv=D.ln*(D.p21+(D.p24-D.p21)*t);
@@ -336,5 +331,50 @@ o('r').textContent=Math.round(r*100)+'%';o('a').textContent=(a>0?'+':a<0?'−':'
 o('h').innerHTML='Gana <b style="color:'+D.col[g]+'">'+D.lab[g]+'</b> por '+nf.format(Math.max(10,Math.round(dif/10)*10))+' votos';
 o('bars').innerHTML=s.map((x,i)=>'<div class="mb1"><span>'+D.lab[i]+'</span><div><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+D.col[i]+'"></i></div><b>'+(x*100).toFixed(1)+'%</b></div>').join('')};
 el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc()})();</script>
+<style id="mov-css">.tag{animation:none!important}
+#metodo .list li:last-child{grid-column:1/-1}
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(190px circle at var(--lx,50%) var(--ly,50%),rgb(74,22,39),rgba(74,22,39,0) 70%);opacity:0;transition:opacity .35s}
+@media(hover:hover){.contact:hover::after{opacity:1}}
+.contact .btn:not(.au){background:#201d18;border-color:#d9b45f;color:#f0d48f}
+.promo::before{padding:2.5px}
+.promo::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:9px;background:conic-gradient(from var(--a,0deg),transparent,#f0d48f,rgba(194,54,93,.9),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(10px);opacity:.85;animation:giro 7s linear infinite;pointer-events:none;z-index:-1}
+@media(prefers-reduced-motion:reduce){.promo::after{animation:none}}</style>
+<script id="mov-js">(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+const $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const entra=(el,cuadros,ms,espera)=>el.animate(cuadros,{duration:ms,delay:espera,easing:'cubic-bezier(.3,.6,.3,1)',fill:'backwards'});
+const barrido=(paths,total,base)=>{const p=paths.map(x=>{const b=x.getBBox();return[x,b.x+b.width/2-(b.y+b.height/2)]});
+  const v=p.map(a=>a[1]),a=Math.min(...v),r=Math.max(...v)-a||1;p.forEach(([x,n])=>entra(x,[{opacity:0},{opacity:1}],450,base+(n-a)/r*total))};
+
+// 1. Al abrir: los municipios de cada estado aparecen uno tras otro
+$$('.mos svg').forEach((s,i)=>barrido($$('path',s),500,i*80));
+
+// 2. Al llegar a cada gráfica, una sola vez: se dibuja con sus propios datos
+const alVer=(el,fn)=>{if(!el)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();fn(el)}},{threshold:.6}).observe(el)};
+alVer(document.querySelector('.rows'),r=>$$('.bar i',r).forEach((b,i)=>entra(b,[{width:'0%'},{width:b.style.width}],1600,i*150)));
+alVer(document.querySelector('svg[aria-label^="Trayectoria"]'),s=>{
+  $$('path,polyline',s).filter(l=>getComputedStyle(l).stroke!=='none').forEach(l=>{const L=l.getTotalLength();
+    l.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:2400,easing:'ease-in-out',fill:'backwards'})});
+  $$('circle',s).forEach(c=>entra(c,[{opacity:0},{opacity:1}],250,+c.getAttribute('cx')/640*2200))});
+// Territorio: tres parpadeos de las bisagras, cuando el mapa está a la vista
+alVer(document.querySelector('svg.map:not([aria-label^="Ejemplo de avance"])'),m=>$$('path[fill="#e4002b"]',m).forEach(p=>p.animate([{opacity:1},{opacity:.2},{opacity:1}],{duration:900,iterations:3,easing:'ease-in-out'})));
+
+// 5. Contacto: una luz tenue sigue al cursor
+$$('.contact').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();
+  c.style.setProperty('--lx',e.clientX-b.left+'px');c.style.setProperty('--ly',e.clientY-b.top+'px')}));
+
+// 3. Módulo 4: el mapa ya está dividido; las secciones trabajadas, en proceso y pendientes toman color una tras otra
+alVer(document.querySelector('svg[aria-label^="Ejemplo de avance"]'),s=>{
+  const sel=$$('path',s).filter(p=>p.getAttribute('fill')!=='#1d212b');
+  sel.forEach((p,i)=>entra(p,[{fill:'#1d212b',fillOpacity:1,stroke:'#0a0c10',strokeWidth:'1px'},
+    {fill:p.getAttribute('fill'),fillOpacity:p.getAttribute('fill-opacity')||1,stroke:p.getAttribute('stroke'),strokeWidth:p.getAttribute('stroke-width')+'px'}],350,300+(i*37%sel.length)/sel.length*2000))});
+
+// 4. Padrón: los números corren como cronómetro
+const num=new Intl.NumberFormat('en-US');
+alVer(document.querySelector('.edos'),c=>$$('.n',c).forEach(n=>{const fin=+n.textContent.replace(/,/g,'');let t0;
+  const paso=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);n.textContent=num.format(Math.round(fin*(1-(1-k)**2)));if(k<1)requestAnimationFrame(paso)};
+  n.textContent='0';requestAnimationFrame(paso)}));
+})();</script>
 </body>
 </html>
