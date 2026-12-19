@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0c10">
+<link rel="manifest" href="/ingresar/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ingresar/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DASH">
 <title>Ingresar · DASH</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
@@ -30,6 +36,8 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 #u:focus,#k:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(217,180,95,.15)}
 #b{font-weight:800;font-size:16px;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16120a;box-shadow:0 10px 30px rgba(217,180,95,.25)}
 #b:disabled{opacity:.7;cursor:wait}
+.rec{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:normal;margin:4px 0 2px;color:#c9ced8;font-size:14.5px;font-weight:600;cursor:pointer}.rec input{width:20px;height:20px;margin:0;accent-color:#d9b45f;flex:none}
+#dmxnet{position:fixed;z-index:60;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 24px);padding:9px 16px;border-radius:999px;background:#1b2130;border:1px solid #d9b45f;color:#f0d48f;font:700 13.5px/1.3 Archivo,system-ui,sans-serif;box-shadow:0 10px 30px -10px #000;text-align:center}
 #err{color:#ff8fa8;font-weight:600;min-height:1.5em;text-align:center}
 
 /* menú lateral */
@@ -118,6 +126,11 @@ h2.sec{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:
 .leg .bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pan),#1b2130 50%,var(--mor));align-self:center}
 ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
 .note{color:#7a8294;font-size:12.5px;margin-top:22px}
+.inst{max-width:720px;margin-top:22px;padding:22px;border:1px solid rgba(217,180,95,.45);border-radius:18px;background:linear-gradient(160deg,rgba(217,180,95,.10),transparent 70%),var(--soft)}
+.inst h2{margin:0 0 8px;font-size:19px;font-stretch:110%}.inst p{margin:0 0 12px;color:#c9ced8}
+.instb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d48f,#d9b45f);color:#1a1405;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}
+.pasos{margin:4px 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}.pasos li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;color:#dfe3ea}.pasos li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(217,180,95,.16);border:1px solid rgba(217,180,95,.55);color:#f0d48f;font-weight:800}.pasos b{color:#fff}.pasos svg{vertical-align:-4px}
+.vent{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;max-width:720px;margin-top:16px}.vent div{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--soft)}.vent b{display:block;color:#fff;margin-bottom:2px}.vent span{color:#aab1bf;font-size:14px}
 .grp{margin-top:30px}
 .grp h2{font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
@@ -159,6 +172,7 @@ ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
     <input id="u" name="u" type="text" autocapitalize="characters" autocomplete="username" spellcheck="false" maxlength="24" placeholder="Ejemplo: XXX-DL01" required>
     <label for="k">Clave</label>
     <input id="k" name="k" type="password" autocapitalize="characters" autocomplete="current-password" spellcheck="false" maxlength="16" required>
+    <label class="rec"><input id="rec" type="checkbox"> Mantener la sesión abierta en este teléfono</label>
     <button id="b" type="submit">Entrar</button>
     <div id="err" role="alert"></div>
     <a class="olv" href="/clave/">¿Olvidaste tu clave?</a>
@@ -186,7 +200,7 @@ ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
 <script>
 {
 const enc=new TextEncoder(),norm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,'');
-async function pbkdf2(pass,salt,iter,bits){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,bits))}
+async function pbkdf2(pass,salt,iter,bits){const base=pass instanceof CryptoKey?pass:await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,bits))}
 const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('es-MX'),N=v=>nf.format(Math.round(v));
 const sg=v=>(v>0?'+':v<0?'−':'')+nf.format(Math.abs(Math.round(v)));
@@ -196,8 +210,9 @@ let B=null,P=null,CUR=null,PG=null,TAB=null,AV=null,META=undefined,AVS=null;
 const CARP={QRO:'PlataformaQro',CHH:'PlataformaChh',NL:'PlataformaNl',MICH:'PlataformaMich',AGS:'PlataformaAgs'};
 async function abrir(usuario,clave){
   const u=norm(usuario),c=CARP[(String(usuario).toUpperCase().match(/^[A-Z]+/)||[''])[0]];
-  if(!c||u.length<4||norm(clave).length<5)throw new Error('clave');
-  const k=u+'.'+norm(clave);
+  const kc=clave instanceof CryptoKey;
+  if(!c||u.length<4||(!kc&&norm(clave).length<5))throw new Error('clave');
+  const k=kc?clave:u+'.'+norm(clave);
   const fid=hex(await pbkdf2(k,enc.encode('dashmx-archivo'),100000,128));
   const r=await fetch('/'+c+'/d/'+fid+'.bin',{cache:'no-store'});if(r.status===404)throw new Error('clave');if(!r.ok)throw new Error('servidor '+r.status);
   const buf=new Uint8Array(await r.arrayBuffer()),sal=buf.slice(0,16),iv=buf.slice(16,28);
@@ -210,7 +225,7 @@ async function abrir(usuario,clave){
 /* Lo que se inyecta en cada página: datos del paquete, enlaces internos, se oculta la navegación propia
    (la reemplaza el menú) y el Simulador gana el botón «Guardar como meta». */
 const INJ=()=>`<script>window.__CFG=${JSON.stringify(cfgx())};<\/script><style>body>nav:first-of-type,#tabs{display:none!important}.dmx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 4px}.dmx-meta button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(180deg,#f0d48f,#d9b45f);color:#1a1405;cursor:pointer}.dmx-meta span{color:#8e97a8;font-size:14px}<\/style><script>(function(){const B=parent.__B;const of=window.fetch.bind(window);window.__H=parent.__h;window.__T=parent.__t;
-window.fetch=function(u,o){const n=String(u).split('?')[0].split('#')[0].split('/').pop();if(B.data[n]!==undefined)return Promise.resolve(new Response(B.data[n],{headers:{'Content-Type':'application/json'}}));return of(u,o)};
+window.fetch=function(u,o){const n=String(u).split('?')[0].split('#')[0].split('/').pop();if(B.data[n]!==undefined)return Promise.resolve(new Response(B.data[n],{headers:{'Content-Type':'application/json'}}));if(parent.__avf)return parent.__avf(u,o,of);return of(u,o)};
 const rs=history.replaceState.bind(history);history.replaceState=function(){try{rs.apply(null,arguments)}catch(e){}};
 document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(/^(https?:|mailto:)/.test(h))return;e.preventDefault();if(h==='#salir'){parent.__salir();return}if(h==='#inicio'){parent.__view('perfil');return}const p=h.split('#')[0];if(B.pages[p])parent.__go(p,h.split('#')[1]||'')});
 function leeMeta(){const c=document.querySelector('#scn .card');if(!c)return null;const v=c.querySelector('.verdict');if(!v)return null;
@@ -242,7 +257,8 @@ const IC={
  doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
  conf:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
  ayuda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
- salir:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'};
+ salir:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+ instalar:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v7M9.3 11.4 12 14.1l2.7-2.7M10.5 18.3h3"/>'};
 const svg=(k,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.doc}</svg>`;
 // secciones de la campaña: las de la portada (un paquete de unidad) o las pestañas de la página abierta (maestro)
 function secciones(){
@@ -260,9 +276,10 @@ function menu(){
   h+=`<div class="gl">Cuenta</div>`;
   if(!MAESTRO())h+=b('conf','Configuración',' data-v="config"',CFG&&CFG.actualizado?'':'<span class="tag">Pendiente</span>');
   h+=b('ayuda','Ayuda',' data-v="ayuda"');
+  if(!esApp())h+=b('instalar','Instalar app',' data-v="instalar"');
   $('nvs').innerHTML=h+`<div class="sp"></div>`+`<button type="button" class="nv" data-x="1" style="color:var(--mut)">${svg('salir')}<span class="lbl">Salir</span></button>`;
   $('mbot').innerHTML=S.slice(0,4).map((x,i)=>`<button type="button" data-s="${i}"${x.off?' disabled':''}${cur(x.k)}><i>${svg(x.k,22)}</i>${esc(x.t)}</button>`).join('');
-  const t=CUR==='app'?(S.find(x=>x.k===a)||{}).t:{perfil:'Perfil de la campaña',campanas:'Campañas',config:'Configuración',ayuda:'Ayuda'}[CUR];
+  const t=CUR==='app'?(S.find(x=>x.k===a)||{}).t:{perfil:'Perfil de la campaña',campanas:'Campañas',config:'Configuración',ayuda:'Ayuda',instalar:'Instalar app'}[CUR];
   $('mt1').textContent=t||P.titulo;$('mt2').textContent=P.titulo;
   document.title=(t?t+' · ':'')+P.titulo+' · DASH';
 }
@@ -286,8 +303,8 @@ window.__tab=t=>{TAB=t;guardar({p:PG,h:window.__h||'',t});menu()};
 window.__go=(p,h,t)=>{if(CFG===undefined&&!MAESTRO()){(CFGP||(CFGP=cfgGet().then(c=>{CFG=c;menu()}))).then(()=>__go(p,h,t));return}window.__h=h==null?'':String(h);window.__t=t||'';PG=p;TAB=t||(MAESTRO()&&/^(gob|dl|df|mun)\.html$/.test(p)?'sim':'');
   const ifr=$('app');ifr.srcdoc=B.pages[p].replace(/<head>/i,'<head>'+INJ()+(MAESTRO()?'':'<style>#todos{display:none!important}</style>'));ifr.hidden=false;$('view').hidden=true;CUR='app';guardar({p,h:window.__h,t:t||''});menu()};
 window.__view=v=>{if(v==='perfil'&&MAESTRO())v='campanas';$('app').hidden=true;$('app').srcdoc='';$('view').hidden=false;CUR=v;if(MAESTRO()&&v==='campanas'){PG=null;TAB=null}guardar({v});
-  ({perfil:vPerfil,campanas:vCampanas,config:vConfig,ayuda:vAyuda}[v]||vPerfil)();menu();window.scrollTo(0,0)};
-window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}location.reload()};
+  ({perfil:vPerfil,campanas:vCampanas,config:vConfig,ayuda:vAyuda,instalar:vInstalar}[v]||vPerfil)();menu();window.scrollTo(0,0)};
+window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}recBorra().then(()=>location.reload())};
 
 /* ---------- hoja compartida (Avance y Meta) ---------- */
 function avCfg(){if(AV!==null)return AV;try{AV=JSON.parse(B.data['avance.json'])}catch(e){AV=false}return AV}
@@ -458,18 +475,76 @@ function vAyuda(){
   <p class="note">La plataforma solo usa resultados oficiales por sección y cifras agregadas; no contiene datos personales de votantes.</p>`;
 }
 
+/* ---------- Instalar app (PWA): se instala desde el navegador, sin tiendas ---------- */
+const esApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let BIP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;if(CUR==='instalar')vInstalar()});
+addEventListener('appinstalled',()=>{BIP=null;if(CUR==='instalar')vInstalar();if(P)menu()});
+function vInstalar(){
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  const comp='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  let caja;
+  if(esApp())caja=`<h2>Ya la tienes instalada</h2><p>Estás usando DASH como app. Ábrela desde el ícono de tu pantalla de inicio.</p>`;
+  else if(BIP)caja=`<h2>Instálala en un toque</h2><p>Tu teléfono te pedirá confirmar. Al terminar, DASH aparece en tu pantalla de inicio.</p><button type="button" class="instb" id="instb">${svg('instalar',22)} Instalar DASH</button>`;
+  else if(ios)caja=`<h2>En iPhone, desde Safari</h2><ol class="pasos"><li><span>Toca <b>Compartir</b> ${comp} en la barra de Safari.</span></li><li><span>Elige <b>Agregar a inicio</b>. Si no lo ves, desliza la lista hacia abajo.</span></li><li><span>Toca <b>Agregar</b>. El ícono de DASH queda en tu pantalla de inicio.</span></li></ol>`;
+  else if(and)caja=`<h2>En Android, desde Chrome</h2><ol class="pasos"><li><span>Toca el menú <b>⋮</b> arriba a la derecha.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li><li><span>Confirma. El ícono de DASH queda con tus apps.</span></li></ol>`;
+  else caja=`<h2>En la computadora</h2><p>En Chrome o Edge, busca el ícono de instalar al final de la barra de direcciones, o abre el menú y elige <b>Instalar DASH</b>.</p><p>Para tu teléfono, entra desde él a <b>dashmexico.com/ingresar</b> y abre esta misma opción.</p>`;
+  $('hw').innerHTML=`<div class="hd"><div><div class="kick">Cuenta</div><h1>Instalar app</h1><p class="sub">Lleva DASH en tu pantalla de inicio. No se descarga de ninguna tienda: se instala desde aquí, en segundos.</p></div></div>
+  <div class="inst">${caja}</div>
+  <div class="vent"><div><b>Se abre como app</b><span>Con su ícono y a pantalla completa, sin la barra del navegador.</span></div><div><b>Funciona sin señal</b><span>Abre tu último paquete y registra tu Avance; se envía solo al volver la señal.</span></div><div><b>Siempre al día</b><span>Se actualiza sola cada vez que hay cambios. Casi no ocupa espacio.</span></div></div>
+  <p class="note">Para no escribir tu clave cada vez, marca «Mantener la sesión abierta en este teléfono» al entrar. Hazlo solo en tu teléfono personal. Si lo pierdes, avísanos para cambiar tu clave.</p>`;
+  const ib=$('instb');if(ib)ib.onclick=async()=>{const e=BIP;if(!e)return;BIP=null;e.prompt();try{await e.userChoice}catch(_){}vInstalar();menu()};
+}
+
 async function entrar(usuario,clave,silencioso){
   const b=$('b'),err=$('err');b.disabled=true;b.textContent='Abriendo…';err.textContent='';
-  try{B=await abrir(usuario,clave);window.__B=B;P=B.portada;try{sessionStorage.setItem('dmx_k',JSON.stringify({u:usuario,k:clave}))}catch(e){}
+  try{B=await abrir(usuario,clave);window.__B=B;P=B.portada;if(typeof clave==='string'){try{sessionStorage.setItem('dmx_k',JSON.stringify({u:usuario,k:clave}))}catch(e){}if($('rec')&&$('rec').checked)recGuarda(usuario,clave)}avEnv()
     $('camp').innerHTML=`<b>${esc(P.titulo)}</b><span>${esc(P.kicker||'')}</span>`;
     $('login').hidden=true;$('shell').hidden=false;
     let s=null;try{s=JSON.parse(sessionStorage.getItem('dmx_p'))}catch(e){}
     if(s&&s.p&&B.pages[s.p])__go(s.p,s.h,s.t);else __view(s&&s.v||'perfil')}
-  catch(e){$('login').hidden=false;$('shell').hidden=true;if(!silencioso)err.textContent=e.message==='clave'?'Usuario o clave incorrectos.':'No se pudo abrir ('+(e.message||e.name)+'). Avísale al equipo con este mensaje.'}
+  catch(e){if(e.message==='clave')recBorra();$('login').hidden=false;$('shell').hidden=true;if(!silencioso)err.textContent=e.message==='clave'?'Usuario o clave incorrectos.':'No se pudo abrir ('+(e.message||e.name)+'). Avísale al equipo con este mensaje.'}
   finally{b.disabled=false;b.textContent='Entrar'}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();entrar($('u').value.trim(),$('k').value)});
-let g=null;try{g=JSON.parse(sessionStorage.getItem('dmx_k'))}catch(e){}if(g&&g.u&&g.k){$('login').hidden=true;entrar(g.u,g.k,true)}
+/* ---------- app instalable y Avance sin señal ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/ingresar/sw.js',{scope:'/ingresar/'}).catch(()=>{});
+const AVQK='dmx_avq',ahoraL=()=>new Date().toLocaleString('sv-SE').slice(0,16);
+let avQ=[];try{avQ=JSON.parse(localStorage.getItem(AVQK))||[]}catch(e){avQ=[]}
+const avQs=()=>{try{localStorage.setItem(AVQK,JSON.stringify(avQ))}catch(e){}};
+const jresp=o=>new Response(typeof o==='string'?o:JSON.stringify(o),{headers:{'Content-Type':'application/json'}});
+function avPint(){let el=document.getElementById('dmxnet');const off=!navigator.onLine,n=avQ.length;
+  const t=off?(n?`Sin señal · ${n} ${n===1?'registro':'registros'} de Avance por enviar`:'Sin señal · puedes seguir registrando tu Avance'):(n?`${n} ${n===1?'registro':'registros'} de Avance por enviar · se mandan solos al volver la señal`:'');
+  if(!t){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='dmxnet';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t}
+function avMezcla(tx,t){let j;try{j=JSON.parse(tx)}catch(e){j={ok:true,s:[]}}if(!j.ok||!Array.isArray(j.s))return tx;
+  for(const it of avQ){if(it.b.t!==t)continue;const r=Object.assign({},it.b,{actualizado:it.h+' · por enviar'});delete r.a;delete r.t;const i=j.s.findIndex(x=>String(x.seccion)===String(r.seccion));if(i>=0)j.s[i]=Object.assign({},j.s[i],r);else j.s.push(r)}
+  return JSON.stringify(j)}
+window.__avf=function(u,o,of){const c=avCfg(),s=String(u);if(!c||!c.url||!s.startsWith(c.url))return of(u,o);
+  if(o&&String(o.method||'').toUpperCase()==='POST'){let b;try{b=JSON.parse(o.body)}catch(e){return of(u,o)}if(!b||b.a!=='save')return of(u,o);
+    const encola=()=>{const h=ahoraL();avQ.push({url:c.url,b,h});avQs();avPint();return jresp({ok:true,actualizado:h+' · por enviar'})};
+    if(!navigator.onLine)return Promise.resolve(encola());
+    return of(u,o).catch(encola)}
+  const q=new URL(s).searchParams,a=q.get('a'),t=q.get('t')||'';
+  if(a==='list'){const k='dmx_avc_'+t;
+    return of(u,o).then(r=>r.text()).then(tx=>{try{if(JSON.parse(tx).ok)localStorage.setItem(k,tx)}catch(e){}return jresp(avMezcla(tx,t))})
+      .catch(e=>{let tx=null;try{tx=localStorage.getItem(k)}catch(_){}if(!tx&&!avQ.some(x=>x.b.t===t))throw e;return jresp(avMezcla(tx||'{"ok":true,"s":[]}',t))})}
+  if(a==='hist')return of(u,o).catch(()=>jresp({ok:true,h:[]}));
+  return of(u,o)};
+let avBusy=false;
+async function avEnv(){if(avBusy||!avQ.length||!navigator.onLine){avPint();return}avBusy=true;avPint();
+  try{while(avQ.length){const it=avQ[0];let r;try{r=await fetch(it.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(it.b)}).then(x=>x.json())}catch(e){break}
+    avQ.shift();avQs();if(!r||!r.ok)console.warn('Avance: registro rechazado',r)}}
+  finally{avBusy=false;avPint()}}
+addEventListener('online',avEnv);addEventListener('offline',avPint);setInterval(avEnv,60000);
+/* «Mantener la sesión»: se guarda en el teléfono una llave no exportable (CryptoKey), nunca la clave en texto. */
+function recDB(){return new Promise((ok,no)=>{const r=indexedDB.open('dmx',1);r.onupgradeneeded=()=>r.result.createObjectStore('ses');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function recOp(modo,fn){try{const db=await recDB();return await new Promise((ok,no)=>{const tx=db.transaction('ses',modo),q=fn(tx.objectStore('ses'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>no(tx.error)})}catch(e){return null}}
+async function recGuarda(usuario,clave){const k=await crypto.subtle.importKey('raw',enc.encode(norm(usuario)+'.'+norm(clave)),'PBKDF2',false,['deriveBits']);return recOp('readwrite',st=>st.put({u:usuario,k},'kr'))}
+const recBorra=()=>recOp('readwrite',st=>st.delete('kr'));
+try{localStorage.removeItem('dmx_kr')}catch(e){}
+(async()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('dmx_k'))}catch(e){}
+  if(!(g&&g.u&&g.k)){const r=await recOp('readonly',st=>st.get('kr'));if(r&&r.u&&r.k)g=r}
+  if(!g){avPint();return}setTimeout(avEnv,1500);$('login').hidden=true;entrar(g.u,g.k,true)})();
 }
 </script>
 </body>

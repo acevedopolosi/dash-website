@@ -1,0 +1,18 @@
+{
+  "name": "DASH · Estrategia electoral",
+  "short_name": "DASH",
+  "description": "Tu territorio, sección por sección.",
+  "lang": "es-MX",
+  "id": "/ingresar/",
+  "start_url": "/ingresar/",
+  "scope": "/ingresar/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "icons": [
+    {"src": "/ingresar/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/ingresar/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/ingresar/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
