@@ -508,7 +508,9 @@ async function entrar(usuario,clave,silencioso){
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();entrar($('u').value.trim(),$('k').value)});
 /* ---------- app instalable y Avance sin señal ---------- */
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/ingresar/sw.js',{scope:'/ingresar/'}).catch(()=>{});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/ingresar/sw.js',{scope:'/ingresar/',updateViaCache:'none'}).catch(()=>{});
+  /* Si entra una versión nueva del service worker con un paquete ya abierto, recarga una vez para leer el paquete con la nueva. */
+  const sw0=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sw0||!window.__B)return;try{if(sessionStorage.getItem('dmx_swr'))return;sessionStorage.setItem('dmx_swr','1')}catch(e){return}location.reload()})}
 const AVQK='dmx_avq',ahoraL=()=>new Date().toLocaleString('sv-SE').slice(0,16);
 let avQ=[];try{avQ=JSON.parse(localStorage.getItem(AVQK))||[]}catch(e){avQ=[]}
 const avQs=()=>{try{localStorage.setItem(AVQK,JSON.stringify(avQ))}catch(e){}};
