@@ -156,7 +156,8 @@ form .btn[disabled]{opacity:.6;cursor:wait;transform:none}
 .ok h2{max-width:none}.ok .fol{display:inline-block;margin:6px 0 14px;padding:6px 14px;border-radius:999px;background:rgba(217,180,95,.14);border:1px solid rgba(217,180,95,.45);color:var(--gold2);font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .ok p{color:#c9ced8}.ok .btn{margin-top:8px}
 @media(max-width:860px){.cz .lay{grid-template-columns:minmax(0,1fr);gap:30px}.cz{padding-top:52px}.row{grid-template-columns:1fr}form,.ok{padding:22px}}
-</style><style id="dxbar-css">
+</style>
+<style id="dxbar-css">
 .dxbar{position:sticky;top:0;z-index:60;background:rgba(10,12,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);font-family:Archivo,system-ui,sans-serif}
 .dxbar .dxw{max-width:1120px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
 .dxbar .dxbrand{display:flex;align-items:center;gap:11px;text-decoration:none}
@@ -221,6 +222,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
    </fieldset>
    <label><span>Comentario (opcional)</span><textarea id="com" maxlength="1000" placeholder="Ej. nos interesa el seguimiento a brigadas"></textarea></label>
    <label class="chk"><input type="checkbox" id="factura"><span>Necesito factura</span></label>
+   <label class="chk"><input type="checkbox" id="ine"><span>Necesito comprobar ante el INE</span></label>
    <label class="chk"><input type="checkbox" id="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>
    <div class="hp" aria-hidden="true"><label>Sitio<input type="text" id="sitio" tabindex="-1" autocomplete="off"></label></div>
    <div id="msg" role="alert"></div>
@@ -242,7 +244,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 const URL_AV='https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec';const $=id=>document.getElementById(id);
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();const m=$('msg');m.textContent='';
- const d={a:'cot',edo:$('edo').value,tipo:$('tipo').value,terr:$('terr').value.trim(),nombre:$('nombre').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),com:$('com').value.trim(),factura:$('factura').checked,acepto:$('acepto').checked,sitio:$('sitio').value};
+ const d={a:'cot',edo:$('edo').value,tipo:$('tipo').value,terr:$('terr').value.trim(),nombre:$('nombre').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),com:$('com').value.trim(),factura:$('ine').checked?'Comprobar ante el INE':$('factura').checked?'Factura':'Sin factura',acepto:$('acepto').checked,sitio:$('sitio').value};
  if(!d.edo)return m.textContent='Elige el estado.',$('edo').focus();
  if(!d.tipo)return m.textContent='Elige el tipo de territorio.',$('tipo').focus();
  if(!d.terr)return m.textContent='Escribe cuál territorio te interesa.',$('terr').focus();
