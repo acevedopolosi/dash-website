@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cotiza · DASH</title>
-<meta name="description" content="Solicita la cotización de DASH para tu territorio: municipio, distrito local o distrito federal. Desde $2,000 + IVA.">
+<meta name="description" content="Solicita la cotización de DASH para tu territorio: municipio, distrito local o distrito federal. Precio de precampaña 2027: desde $2,000 + IVA, según el número de secciones.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -129,6 +129,8 @@ footer a{color:#c9ced8;text-decoration:none}footer a:hover{color:var(--gold2);te
 .cz::before{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-bottom:26px;background:linear-gradient(90deg,var(--gu),var(--gold))}
 .cz .lay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;margin-top:8px}
 .price{display:inline-flex;align-items:baseline;gap:10px;margin:22px 0 8px;padding:14px 20px;border-radius:16px;border:1px solid rgba(217,180,95,.4);background:linear-gradient(160deg,rgba(217,180,95,.1),transparent 75%)}
+.ptag{display:inline-block;margin:24px 0 0;padding:5px 12px;border-radius:999px;background:rgba(159,34,65,.35);border:1px solid rgba(194,54,93,.6);color:#ffd9e2;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ptag+.price{margin-top:12px}
 .price small{color:var(--mut);font-size:14px}.price b{font-size:34px;font-weight:800;font-stretch:110%;color:var(--gold2);line-height:1}
 .steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;color:#c9ced8;font-size:15px;line-height:1.5}
@@ -190,8 +192,9 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
  <div>
   <div class="k">Cotiza</div>
   <h1 style="font-size:clamp(36px,5.2vw,56px)">Tu territorio, <span>sección por sección.</span></h1>
+  <div class="ptag">Precio de precampaña 2027</div>
   <div class="price"><small>Desde</small><b>$2,000</b><small>+ IVA por territorio</small></div>
-  <p class="mut" style="font-size:15px">El precio depende del tamaño del territorio. Una sola campaña por territorio.</p>
+  <p class="mut" style="font-size:15px">El precio depende del número de secciones de tu territorio: municipio, distrito local o distrito federal. Una sola campaña por territorio.</p>
   <ol class="steps">
    <li><span><b>Envía tu solicitud</b>Dinos qué territorio te interesa.</span></li>
    <li><span><b>Confirmamos disponibilidad</b>Te escribimos en menos de 24 horas.</span></li>
