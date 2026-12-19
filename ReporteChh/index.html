@@ -78,7 +78,8 @@ td.lk{color:#e9dcb8;text-align:left}
 footer{padding:30px 0 46px;border-top:1px solid var(--rule);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#c9ced8}
 [hidden]{display:none!important}
 @media (max-width:820px){.reg,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}.wrap{padding:0 20px}}
-</style><style id="dxbar-css">
+</style>
+<style id="dxbar-css">
 .dxbar{position:sticky;top:0;z-index:60;background:rgba(10,12,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);font-family:Archivo,system-ui,sans-serif}
 .dxbar .dxw{max-width:1120px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
 .dxbar .dxbrand{display:flex;align-items:center;gap:11px;text-decoration:none}
@@ -115,7 +116,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
     <div class="cover" style="padding-bottom:10px">
       <div class="k">Reporte estatal gratuito · Rumbo a 2027</div>
       <h1>Chihuahua, <span>rumbo a 2027.</span></h1>
-      <p class="lead" style="margin-top:20px">Cómo ha votado el estado en diez elecciones, de 2015 a 2024, qué cambia en 2027 sin elección presidencial y cómo está cada uno de sus 66 municipios. Con datos oficiales del INE y del IEE Chihuahua.</p>
+      <p class="lead" style="margin-top:20px">Cómo ha votado el estado en diez elecciones, de 2015 a 2024, qué cambia en 2027 sin elección presidencial y cómo está cada uno de sus 67 municipios. Con datos oficiales del INE y del IEE Chihuahua.</p>
     </div>
     <div class="reg">
       <div>
@@ -124,7 +125,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
         <ul>
           <li>La tendencia del estado en diez elecciones, de 2015 a 2024, con su mapa por municipio.</li>
           <li>El voto que se pierde cuando no hay presidencial en la boleta.</li>
-          <li>Un mapa y una tabla de los 66 municipios.</li>
+          <li>Un mapa y una tabla de los 67 municipios.</li>
           <li>Cuántas secciones definen cada municipio, para que veas el tamaño de lo que está en juego.</li>
         </ul>
       </div>
@@ -155,7 +156,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 </div>
 <script>
 {
-const URL_AV='https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec',EDO='CHH',MUNS=["Ahumada", "Aldama", "Allende", "Aquiles Serdán", "Ascensión", "Bachíniva", "Balleza", "Batopilas", "Bocoyna", "Buenaventura", "Camargo", "Carichí", "Casas Grandes", "Chihuahua", "Chínipas", "Coronado", "Coyame del Sotol", "Cuauhtémoc", "Cusihuiriachi", "Delicias", "Dr. Belisario Domínguez", "El Tule", "Galeana", "Gran Morelos", "Guachochi", "Guadalupe", "Guadalupe y Calvo", "Guazapares", "Guerrero", "Gómez Farías", "Hidalgo del Parral", "Huejotitán", "Ignacio Zaragoza", "Janos", "Jiménez", "Julimes", "Juárez", "La Cruz", "López", "Madera", "Maguarichi", "Manuel Benavides", "Matachí", "Matamoros", "Meoqui", "Morelos", "Moris", "Namiquipa", "Nonoava", "Nuevo Casas Grandes", "Ojinaga", "Práxedis G. Guerrero", "Riva Palacio", "Rosales", "Rosario", "San Francisco de Borja", "San Francisco de Conchos", "San Francisco del Oro", "Santa Bárbara", "Santa Isabel", "Satevó", "Saucillo", "Temósachic", "Urique", "Uruachi", "Valle de Zaragoza"],LK='dmx_rep_'+EDO;
+const URL_AV='https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_hS3GBqLh5kREd5S15ZJ-m4qcLwZCLv2fuYv8Aj20tqXA/exec',EDO='CHH',MUNS=["Ahumada", "Aldama", "Allende", "Aquiles Serdán", "Ascensión", "Bachíniva", "Balleza", "Batopilas", "Bocoyna", "Buenaventura", "Camargo", "Carichí", "Casas Grandes", "Chihuahua", "Chínipas", "Coronado", "Coyame del Sotol", "Cuauhtémoc", "Cusihuiriachi", "Delicias", "Dr. Belisario Domínguez", "El Tule", "Galeana", "Gran Morelos", "Guachochi", "Guadalupe", "Guadalupe y Calvo", "Guazapares", "Guerrero", "Gómez Farías", "Hidalgo del Parral", "Huejotitán", "Ignacio Zaragoza", "Janos", "Jiménez", "Julimes", "Juárez", "La Cruz", "López", "Madera", "Maguarichi", "Manuel Benavides", "Matachí", "Matamoros", "Meoqui", "Morelos", "Moris", "Namiquipa", "Nonoava", "Nuevo Casas Grandes", "Ocampo", "Ojinaga", "Práxedis G. Guerrero", "Riva Palacio", "Rosales", "Rosario", "San Francisco de Borja", "San Francisco de Conchos", "San Francisco del Oro", "Santa Bárbara", "Santa Isabel", "Satevó", "Saucillo", "Temósachic", "Urique", "Uruachi", "Valle de Zaragoza"],LK='dmx_rep_'+EDO;
 const WA='524423835199';
 const $=id=>document.getElementById(id),enc=new TextEncoder();
 const nf=new Intl.NumberFormat('es-MX'),N=v=>nf.format(Math.round(v)),P1=v=>v.toFixed(1)+'%',SG=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
