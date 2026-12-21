@@ -514,16 +514,34 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/ingresar/sw.
   const sw0=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sw0||!window.__B)return;try{if(sessionStorage.getItem('dmx_swr'))return;sessionStorage.setItem('dmx_swr','1')}catch(e){return}location.reload()})}
 const AVQK='dmx_avq',ahoraL=()=>new Date().toLocaleString('sv-SE').slice(0,16);
 let avQ=[];try{avQ=JSON.parse(localStorage.getItem(AVQK))||[]}catch(e){avQ=[]}
-const avQs=()=>{try{localStorage.setItem(AVQK,JSON.stringify(avQ))}catch(e){}};
+const avQs=()=>{try{localStorage.setItem(AVQK,JSON.stringify(avQ));return true}catch(e){return false}};
+/* Personas (Estructura) capturadas sin señal: esperan en la misma cola; las que el servidor rechace se apartan para corregirlas. */
+const AVXK='dmx_avx';
+const avX=()=>{try{return JSON.parse(localStorage.getItem(AVXK))||[]}catch(e){return []}},avXs=a=>{try{localStorage.setItem(AVXK,JSON.stringify(a))}catch(e){}};
+const esP=(it,t,id)=>it.b.a==='perset'&&(!t||it.b.t===t)&&(!id||it.b.persona.id===id);
+window.__pp={
+  lista:t=>avQ.filter(it=>esP(it,t)).map(it=>Object.assign({},it.b.persona,{pendiente:true,actualizado:'por enviar'})),
+  quita:id=>{avQ=avQ.filter(it=>!esP(it,null,id));avQs();avPint()},
+  rechazadas:t=>avX().filter(x=>x.t===t),
+  olvida:id=>avXs(avX().filter(x=>x.persona.id!==id))};
+function perEnvia(c,u,o,of,b){
+  const encola=()=>{const antes=avQ,h=ahoraL();avQ=avQ.filter(it=>!esP(it,b.t,b.persona.id)).concat({url:c.url,b,h});
+    if(!avQs()){avQ=antes;return jresp({ok:false,error:'no hay espacio en el teléfono'})}
+    window.__pp.olvida(b.persona.id);avPint();return jresp({ok:true,guardado:true,pendiente:true,persona:Object.assign({},b.persona,{pendiente:true,actualizado:'por enviar'})})};
+  if(!navigator.onLine)return Promise.resolve(encola());
+  const corta=new AbortController(),reloj=setTimeout(()=>corta.abort(),20000);  // señal muy débil: se guarda y se manda después
+  return of(u,Object.assign({},o,{signal:corta.signal})).then(r=>r.text()).then(tx=>{if(JSON.parse(tx).ok){window.__pp.quita(b.persona.id);window.__pp.olvida(b.persona.id)}return jresp(tx)})
+    .catch(encola).finally(()=>clearTimeout(reloj))}
 const jresp=o=>new Response(typeof o==='string'?o:JSON.stringify(o),{headers:{'Content-Type':'application/json'}});
 function avPint(){let el=document.getElementById('dmxnet');const off=!navigator.onLine,n=avQ.length;
   const t=off?(n?`Sin señal · ${n} ${n===1?'registro':'registros'} de Avance por enviar`:'Sin señal · puedes seguir registrando tu Avance'):(n?`${n} ${n===1?'registro':'registros'} de Avance por enviar · se mandan solos al volver la señal`:'');
   if(!t){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='dmxnet';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t}
 function avMezcla(tx,t){let j;try{j=JSON.parse(tx)}catch(e){j={ok:true,s:[]}}if(!j.ok||!Array.isArray(j.s))return tx;
-  for(const it of avQ){if(it.b.t!==t)continue;const r=Object.assign({},it.b,{actualizado:it.h+' · por enviar'});delete r.a;delete r.t;const i=j.s.findIndex(x=>String(x.seccion)===String(r.seccion));if(i>=0)j.s[i]=Object.assign({},j.s[i],r);else j.s.push(r)}
+  for(const it of avQ){if(it.b.t!==t||it.b.a!=='save')continue;const r=Object.assign({},it.b,{actualizado:it.h+' · por enviar'});delete r.a;delete r.t;const i=j.s.findIndex(x=>String(x.seccion)===String(r.seccion));if(i>=0)j.s[i]=Object.assign({},j.s[i],r);else j.s.push(r)}
   return JSON.stringify(j)}
 window.__avf=function(u,o,of){const c=avCfg(),s=String(u);if(!c||!c.url||!s.startsWith(c.url))return of(u,o);
-  if(o&&String(o.method||'').toUpperCase()==='POST'){let b;try{b=JSON.parse(o.body)}catch(e){return of(u,o)}if(!b||b.a!=='save')return of(u,o);
+  if(o&&String(o.method||'').toUpperCase()==='POST'){let b;try{b=JSON.parse(o.body)}catch(e){return of(u,o)}if(b&&b.a==='perset'&&b.persona)return perEnvia(c,u,o,of,b);
+    if(!b||b.a!=='save')return of(u,o);
     const encola=()=>{const h=ahoraL();avQ.push({url:c.url,b,h});avQs();avPint();return jresp({ok:true,actualizado:h+' · por enviar'})};
     if(!navigator.onLine)return Promise.resolve(encola());
     return of(u,o).catch(encola)}
@@ -535,9 +553,13 @@ window.__avf=function(u,o,of){const c=avCfg(),s=String(u);if(!c||!c.url||!s.star
   return of(u,o)};
 let avBusy=false;
 async function avEnv(){if(avBusy||!avQ.length||!navigator.onLine){avPint();return}avBusy=true;avPint();
+  let personas=false;
   try{while(avQ.length){const it=avQ[0];let r;try{r=await fetch(it.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(it.b)}).then(x=>x.json())}catch(e){break}
-    avQ.shift();avQs();if(!r||!r.ok)console.warn('Avance: registro rechazado',r)}}
-  finally{avBusy=false;avPint()}}
+    const i=avQ.indexOf(it);if(i>=0){avQ.splice(i,1);avQs()}  // si se corrigió mientras se enviaba, la versión nueva sigue en la cola
+    if(it.b.a==='perset'){personas=true;if(i>=0&&(!r||!r.ok))avXs(avX().filter(x=>x.persona.id!==it.b.persona.id).concat({t:it.b.t,persona:it.b.persona,error:(r&&r.error)||'error'}))}
+    else if(!r||!r.ok)console.warn('Avance: registro rechazado',r)}}
+  finally{avBusy=false;avPint()}
+  if(personas)try{$('app').contentWindow.GEN.enviado()}catch(e){}}
 addEventListener('online',avEnv);addEventListener('offline',avPint);setInterval(avEnv,60000);
 /* «Mantener la sesión»: se guarda en el teléfono una llave no exportable (CryptoKey), nunca la clave en texto. */
 function recDB(){return new Promise((ok,no)=>{const r=indexedDB.open('dmx',1);r.onupgradeneeded=()=>r.result.createObjectStore('ses');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
