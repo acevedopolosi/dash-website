@@ -246,6 +246,7 @@ window.addEventListener('load',function(){
 /* ---------- estado guardado en la pestaña ---------- */
 function guardar(o){try{o?sessionStorage.setItem('dmx_p',JSON.stringify(o)):sessionStorage.removeItem('dmx_p')}catch(e){}}
 const MAESTRO=()=>!!(P&&P.grupos);
+const EQUIPO=()=>!!(P&&P.equipo);  // clave de equipo: solo Avance
 const TABS=[['ana','Análisis'],['sim','Simulador'],['ter','Territorio'],['ava','Avance']];
 const IC={
  perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -271,11 +272,11 @@ function menu(){
   const b=(k,t,attr,extra)=>`<button type="button" class="nv"${attr}${cur(k)}>${svg(k)}<span class="lbl">${esc(t)}</span>${extra||''}</button>`;
   let h='';
   if(MAESTRO())h+=b('camp','Campañas',' data-v="campanas"');
-  else h+=b('perfil','Perfil de la campaña',' data-v="perfil"');
+  else if(!EQUIPO())h+=b('perfil','Perfil de la campaña',' data-v="perfil"');
   h+=`<div class="sec4"><div class="gl">Estrategia</div>`+S.map((x,i)=>b(x.k,x.t,` data-s="${i}"${x.off?' disabled':''}`)).join('')+(MAESTRO()&&!(PG&&TAB)?`<div class="hint">Elige una campaña para abrir sus secciones.</div>`:'')+`</div>`;
   h+=`<div class="gl">Cuenta</div>`;
-  if(!MAESTRO())h+=b('conf','Configuración',' data-v="config"',CFG&&CFG.actualizado?'':'<span class="tag">Pendiente</span>');
-  h+=b('ayuda','Ayuda',' data-v="ayuda"');
+  if(!MAESTRO()&&!EQUIPO())h+=b('conf','Configuración',' data-v="config"',CFG&&CFG.actualizado?'':'<span class="tag">Pendiente</span>');
+  if(!EQUIPO())h+=b('ayuda','Ayuda',' data-v="ayuda"');
   if(!esApp())h+=b('instalar','Instalar app',' data-v="instalar"');
   $('nvs').innerHTML=h+`<div class="sp"></div>`+`<button type="button" class="nv" data-x="1" style="color:var(--mut)">${svg('salir')}<span class="lbl">Salir</span></button>`;
   $('mbot').innerHTML=S.slice(0,4).map((x,i)=>`<button type="button" data-s="${i}"${x.off?' disabled':''}${cur(x.k)}><i>${svg(x.k,22)}</i>${esc(x.t)}</button>`).join('');
@@ -300,9 +301,9 @@ $('colapsa').onclick=()=>{document.body.classList.toggle('mini');const m=documen
 try{if(localStorage.getItem('dmx_mini'))document.body.classList.add('mini')}catch(e){}
 
 window.__tab=t=>{TAB=t;guardar({p:PG,h:window.__h||'',t});menu()};
-window.__go=(p,h,t)=>{if(CFG===undefined&&!MAESTRO()){(CFGP||(CFGP=cfgGet().then(c=>{CFG=c;menu()}))).then(()=>__go(p,h,t));return}window.__h=h==null?'':String(h);window.__t=t||'';PG=p;TAB=t||(MAESTRO()&&/^(gob|dl|df|mun)\.html$/.test(p)?'sim':'');
+window.__go=(p,h,t)=>{if(CFG===undefined&&!MAESTRO()&&!EQUIPO()){(CFGP||(CFGP=cfgGet().then(c=>{CFG=c;menu()}))).then(()=>__go(p,h,t));return}window.__h=h==null?'':String(h);window.__t=t||'';PG=p;TAB=t||(MAESTRO()&&/^(gob|dl|df|mun)\.html$/.test(p)?'sim':'');
   const ifr=$('app');ifr.srcdoc=B.pages[p].replace(/<head>/i,'<head>'+INJ()+(MAESTRO()?'':'<style>#todos{display:none!important}</style>'));ifr.hidden=false;$('view').hidden=true;CUR='app';guardar({p,h:window.__h,t:t||''});menu()};
-window.__view=v=>{if(v==='perfil'&&MAESTRO())v='campanas';$('app').hidden=true;$('app').srcdoc='';$('view').hidden=false;CUR=v;if(MAESTRO()&&v==='campanas'){PG=null;TAB=null}guardar({v});
+window.__view=v=>{if(EQUIPO()&&v!=='instalar'){__go('equipo.html','','ava');return}if(v==='perfil'&&MAESTRO())v='campanas';$('app').hidden=true;$('app').srcdoc='';$('view').hidden=false;CUR=v;if(MAESTRO()&&v==='campanas'){PG=null;TAB=null}guardar({v});
   ({perfil:vPerfil,campanas:vCampanas,config:vConfig,ayuda:vAyuda,instalar:vInstalar}[v]||vPerfil)();menu();window.scrollTo(0,0)};
 window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}recBorra().then(()=>location.reload())};
 
@@ -472,7 +473,7 @@ function vAyuda(){
   const L=[['/guia/','Guía de usuario','Qué significa cada cifra, control y columna, herramienta por herramienta.'],['/preguntas/','Preguntas frecuentes','Datos, acceso, seguridad y contratación.'],['/terminos/','Términos y condiciones','Las reglas de uso de la plataforma.']];
   $('hw').innerHTML=`<div class="hd"><div><div class="kick">Cuenta</div><h1>Ayuda</h1><p class="sub">Escríbenos y te respondemos el mismo día.</p></div></div>
   <p style="margin-top:18px">${waBtn()}</p><div class="lks">${L.map(([u,a,b])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(a)}</b><span>${esc(b)}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>
-  <p class="note">La plataforma solo usa resultados oficiales por sección y cifras agregadas; no contiene datos personales de votantes.</p>`;
+  <p class="note">El análisis usa resultados oficiales por sección y cifras agregadas. Los únicos datos de personas son los que tu campaña registre en Estructura.</p>`;
 }
 
 /* ---------- Instalar app (PWA): se instala desde el navegador, sin tiendas ---------- */
