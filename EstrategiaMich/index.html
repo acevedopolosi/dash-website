@@ -213,14 +213,27 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 .mx.msimx .viz>.vk{grid-column:1/-1;grid-row:1;margin:0}
 .mx.msimx .msim label:nth-of-type(1){grid-row:2}.mx.msimx .msim label:nth-of-type(2){grid-row:3}
 .mx.msimx .msim label:nth-of-type(3){grid-row:4}.mx.msimx .msim label:nth-of-type(4){grid-row:5}
-.mx.msimx .mder{grid-column:2;grid-row:2/span 5}
+.mx.msimx .mder{grid-column:2;grid-row:2/span 5;position:relative;display:flex;flex-direction:column;isolation:isolate}
+.mx.msimx .m3d canvas{top:-20px;right:calc(-1 * max(28px,(100vw - 1064px)/2) - 70px);width:620px;height:430px}
+.mx.msimx .mres{margin-top:280px!important}
 .mx.msimx .mb>div:not(.viz){display:block;grid-column:1;grid-row:6;margin-top:8px}}
 @media(max-width:760px){
 .mx.msimx .msim{display:flex;flex-direction:column;align-items:stretch}
 .mx.msimx .mder{order:-1;position:sticky;top:58px;z-index:5;background:#0a0c10;padding-bottom:4px}
-.mx.msimx .mres{background:#12151c;padding:14px 16px}
+.mx.msimx .mres{padding:14px 16px;margin-top:165px!important}
+.mx.msimx .m3d canvas{top:-10px;right:-50px;width:100%;height:220px}
 .mx.msimx .mb>div:not(.viz){grid-template-columns:minmax(0,1fr)}
 .mx.msimx .mh1{font-size:16px;margin-bottom:6px}.mx.msimx .mb1{margin:4px 0;font-size:13px}}
+/* Mapa detrás, arriba a la derecha (puede salirse de la pantalla); el recuadro de barras es de cristal */
+body{overflow-x:clip}
+.mx.msimx .m3d{display:contents}
+.mx.msimx .m3d canvas{position:absolute;z-index:0;margin:0;max-width:none;pointer-events:none}
+.mx.msimx .mres{position:relative;z-index:1;border:1px solid rgba(255,255,255,.16)!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.015) 46%,rgba(255,255,255,.055)),rgba(16,19,26,.2)!important;
+ -webkit-backdrop-filter:blur(3.5px) saturate(160%);backdrop-filter:blur(3.5px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.5)}
+.mx.msimx .smapl{position:relative;z-index:1}
+.mx.msimx .mres .mh1,.mx.msimx .mres .mb1{text-shadow:0 1px 3px #0a0c10,0 0 10px #0a0c10}
 /* Nombres de módulo: cada uno hace lo que hace el módulo */
 .mx .mt>.k{display:none}
 .mn{position:relative;width:fit-content;max-width:100%;margin:0 0 14px;padding-bottom:18px}
@@ -487,7 +500,10 @@ const plano=gl?null:cv.getContext('2d');
 let meta=null,hoy=null,prev=0,anim=0;
 const dibuja=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||!hoy)return;const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(W*dpr),h=Math.round(H*dpr);
  if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;
- const e=Math.min((W-40)/(x1-x0),(H-40)/(y1-y0+ALTO))*dpr,ox=(w-(x1-x0)*e)/2-x0*e,oy=(h-(y1-y0+ALTO)*e)/2-(y0-ALTO)*e;
+ // si el recuadro de barras va encima del mapa, cada municipio se acomoda igual: dos terceras partes a la vista y el resto detrás
+ const caja=el.querySelector('.mres'),corte=(caja.offsetTop-cv.offsetTop)*dpr,capas=corte>0&&corte<h,largo=y1-y0+ALTO*.5;
+ const e=capas?Math.min((W-40)*dpr/(x1-x0),(corte-12*dpr)/(.66*largo),(h-12*dpr)/largo):Math.min((W-40)/(x1-x0),(H-40)/(y1-y0+ALTO))*dpr;
+ const ox=(w-(x1-x0)*e)/2-x0*e,oy=capas?Math.max(6*dpr,Math.min(h-largo*e-6*dpr,corte-.66*largo*e))-(y0-ALTO*.5)*e:(h-(y1-y0+ALTO)*e)/2-(y0-ALTO)*e;
  if(gl){hoy.forEach((s,i)=>tex.set([s.c[0]/255,s.c[1]/255,s.c[2]/255,s.h/ALTO],i*4));
   gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,N,1,gl.RGBA,gl.FLOAT,tex);gl.viewport(0,0,w,h);gl.uniform4f(uT,e,ox,oy,dpr);gl.uniform2f(uR,w,h);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,M.length/8)}
