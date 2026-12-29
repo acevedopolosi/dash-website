@@ -169,6 +169,10 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 .mb1{display:grid;grid-template-columns:130px 1fr 56px;gap:12px;align-items:center;margin:7px 0;font-size:14px;color:#c9ced8}
 .mb1 div{height:12px;border-radius:6px;background:#1a1e27;overflow:hidden}.mb1 div i{display:block;height:100%;border-radius:6px;transition:width .25s}
 .mb1 b{text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+.m3d canvas{display:block;width:100%;height:340px;margin-top:14px;background:radial-gradient(closest-side,rgba(159,34,65,.28),transparent)}
+.mh1{font-variant-numeric:tabular-nums}
+.smapl{margin:8px 0 0!important;font-size:12.5px;color:#8e97a8;text-align:center}
+@media(max-width:760px){.m3d canvas{height:22vh;margin-top:6px}.smapl{font-size:11.5px}}
 .hmap{margin:0;position:relative}.hmap svg{display:block;width:100%;height:auto;max-height:560px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .hmap svg path{stroke:#0a0c10;stroke-width:1.2;transition:fill .9s}
 .hmap figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;font-size:13.5px;color:#8e97a8}
@@ -196,14 +200,16 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 /* Simulador: controles a la izquierda, resultado a la derecha */
 .mx.msimx .mb{grid-template-columns:minmax(0,1fr);gap:28px}
 .mx.msimx .mb>.viz{order:-1}
-.mx.msimx .msim{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:center}
+.mx.msimx .msim{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:repeat(3,auto) 1fr;column-gap:44px;row-gap:26px;align-items:start}
 .mx.msimx .msim label{grid-column:1}
-.mx.msimx .mres{grid-column:2;grid-row:1/span 4;margin:0;padding:24px 26px;border:1px solid #2a3040;border-radius:18px;background:var(--soft)}
+.mx.msimx .mder{grid-column:2;grid-row:1/span 4;min-width:0}
+.mx.msimx .mres{margin:0;padding:24px 26px;border:1px solid #2a3040;border-radius:18px;background:var(--soft)}
 .mx.msimx .mb>div:not(.viz){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
 .mx.msimx .mb>div:not(.viz)>p{margin:0}
 @media(max-width:760px){
 .mx.msimx .msim{display:flex;flex-direction:column;align-items:stretch}
-.mx.msimx .mres{order:-1;position:sticky;top:58px;z-index:5;background:#12151c;padding:14px 16px}
+.mx.msimx .mder{order:-1;position:sticky;top:58px;z-index:5;background:#0a0c10;padding-bottom:4px}
+.mx.msimx .mres{background:#12151c;padding:14px 16px}
 .mx.msimx .mb>div:not(.viz){grid-template-columns:minmax(0,1fr)}
 .mx.msimx .mh1{font-size:16px;margin-bottom:6px}.mx.msimx .mb1{margin:4px 0;font-size:13px}}
 /* Nombres de módulo: cada uno hace lo que hace el módulo */
@@ -287,7 +293,7 @@ p,li{font-size:14.5px}
 .btn{min-height:44px;font-size:14.5px}
 .wrap{padding-left:18px!important;padding-right:18px!important}
 section{padding-top:40px!important;padding-bottom:40px!important}}
-</style><!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="DASH"><meta property="og:locale" content="es_MX"><meta property="og:url" content="https://www.dashmexico.com/EstrategiaAgs/"><meta property="og:title" content="DASH · Estrategia Electoral 2027 · Aguascalientes"><meta property="og:description" content="Plataforma de inteligencia electoral por sección para las campañas de Aguascalientes 2027."><meta property="og:image" content="https://www.dashmexico.com/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/og--><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E"></head>
+</style></head>
 <body>
 <!--barra--><div class="dxbar" role="banner"><div class="dxw"><a class="dxbrand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a><nav class="dxn" aria-label="Principal"><a class="gh" href="/cotiza/">Cotiza</a><a class="gh" href="/demo/">Agendar demo</a><a class="go" href="/reporte/">Reporte gratis</a><a class="au" href="/ingresar/">Ingresar</a></nav></div></div><!--/barra-->
 <div class="wrap">
@@ -340,7 +346,8 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
  <label><span>Participación</span><input type="range" min="0" max="100" value="0" data-k="t"><small><i>Como 2021</i><i>Como 2024</i></small></label>
  <label><span>Arrastre de la candidatura</span><input type="range" min="-10" max="10" value="0" data-k="a"><small><i>−10 pts</i><b data-o="a">0 pts</b><i>+10 pts</i></small></label>
  <label><span>Votos Sheinbaum que se recuperan</span><input type="range" min="0" max="50" value="0" data-k="r"><small><i>0%</i><b data-o="r">0%</b><i>50%</i></small></label>
- <div class="mres"><div class="mh1" data-o="h"></div><div class="mbars" data-o="bars"></div></div>
+ <div class="mder"><div class="mres"><div class="mh1" data-o="h"></div><div class="mbars" data-o="bars"></div></div>
+ <div class="m3d"><canvas role="img" aria-label="Mapa en relieve de las secciones; cambia con los controles"></canvas><p class="smapl" data-o="m"></p></div></div>
 </div></figure></div></div></section>
 <section><div class="mx"><div class="mt"><div class="k">3 · Territorio</div><div class="mn mn-territorio"><span class="pal">Territorio</span><i class="deco"></i></div><h2>Qué hacer en cada sección.</h2><p>Con base solo en lo que ya pasó en las urnas, cada sección queda en una acción de campaña.</p></div><div class="mb"><div><div class="segs">
 <div class="seg" style="--c:#b3264f"><b>Movilizar bastiones</b>Votos propios que hay que sacar a votar.</div>
@@ -409,22 +416,95 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 
 <footer class="wrap"><span>Estrategia Electoral 2027 · Aguascalientes · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><span><a href="https://wa.me/524423835199">WhatsApp 442 383 5199</a> · <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></span></footer>
 <script>
-(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.35202712247492585,0.17940387060319254,0.07166737298111786,0.17587229834722418],"s24":[0.44507300029116925,0.32099746266794227,0.037315419491701675,0.04280188012145918],"p21":0.5372239508234045,"p24":0.578409200269464,"ln":41564.0,"fuga":0.12166715194875422},el=document.getElementById('msim');if(!el)return;const nf=new Intl.NumberFormat('es-MX');
+(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.35202712247492585,0.17940387060319254,0.07166737298111786,0.17587229834722418],"s24":[0.44507300029116925,0.32099746266794227,0.037315419491701675,0.04280188012145918],"p21":0.5372239508234045,"p24":0.578409200269464,"ln":41564.0,"fuga":0.12166715194875422,"geo":[["M469,67L475,63L476,64L478,70L486,70L488,64L491,64L496,67L496,65L495,63L500,59L502,61L517,60L538,61L548,63L540,97L536,108L499,115L497,151L456,145L456,151L454,154L452,156L448,156L444,154L443,156L444,159L444,161L442,162L438,161L438,162L439,164L443,167L442,169L442,173L443,175L443,176L442,177L438,174L437,175L432,176L434,184L431,185L429,189L429,190L430,192L433,195L435,194L435,193L436,192L437,193L436,194L436,196L435,198L431,199L429,199L427,199L427,203L431,211L427,213L426,215L417,215L417,216L415,216L390,218L390,221L384,219L383,209L384,204L383,198L383,192L384,185L384,180L388,174L389,174L388,145L392,138L396,138L404,138L445,144L445,126L444,125L443,122L448,104L428,103L430,96L443,97L446,65L452,66L453,64L452,60L455,61L463,59L464,63L463,63L464,63L468,76Z",0],["M349,262L342,262L342,257L327,257L337,245L328,245L334,220L317,219L314,218L308,219L308,208L309,205L318,199L333,184L337,173L336,170L344,163L349,163L355,139L359,139L359,139L364,139L361,159L367,156L368,159L388,163L389,174L388,174L384,180L384,185L383,192L383,198L384,204L383,209L384,223L384,227L382,232L376,237L375,245L369,246L368,250L371,255L369,260L367,273L361,272L361,266L359,265L359,264Z",1],["M453,52L460,52L462,47L467,46L467,47L469,46L472,56L469,57L468,76L464,63L463,63L464,63L463,59L455,61L452,60L451,57Z",2],["M431,4L454,7L457,0L458,8L473,6L477,7L499,19L499,28L536,28L560,29L554,50L553,50L550,59L548,63L538,61L517,60L502,61L500,59L495,63L496,65L496,67L491,64L488,64L486,70L478,70L476,64L475,63L469,67L469,57L472,56L469,46L467,47L467,46L462,47L461,49L460,52L453,52L457,47L454,45L457,43L455,42L454,39L451,36L450,33L443,31L442,25L440,23L439,24L438,23L438,21L435,19L433,14L434,13L434,10L434,8L431,6Z",3],["M320,269L329,270L329,271L327,271L328,278L332,278L333,287L328,287L320,275Z",4],["M308,219L302,215L290,216L288,217L290,217L290,222L291,232L293,235L298,237L301,236L302,240L304,242L304,248L303,251L294,250L294,252L296,254L296,256L291,262L299,265L305,264L303,270L303,270L303,278L304,278L304,279L302,283L305,283L299,287L299,288L293,288L293,284L298,279L296,271L298,268L254,265L248,276L245,286L245,291L243,292L241,291L241,290L242,285L238,284L236,285L232,287L228,287L226,290L223,291L219,291L218,289L214,288L209,289L206,289L199,284L195,283L192,281L191,279L191,279L191,277L187,275L187,273L186,273L185,270L184,270L181,269L180,270L179,270L175,267L171,267L167,263L165,263L164,261L162,261L159,260L155,256L147,258L146,261L143,261L141,265L139,265L136,264L135,261L133,259L130,259L128,258L123,258L121,257L120,257L119,256L118,254L119,252L119,249L116,245L117,244L113,242L112,240L113,238L118,232L119,225L118,223L119,223L120,222L120,219L118,219L117,219L110,216L104,217L100,215L94,214L92,213L91,210L93,208L94,206L93,198L94,195L95,188L92,187L89,184L85,183L83,180L80,181L77,179L68,175L68,174L63,173L59,171L56,167L53,167L51,165L50,165L49,166L46,168L41,169L38,160L3,154L4,152L3,150L1,150L2,148L3,146L2,145L0,144L14,137L17,139L19,138L22,138L23,140L26,139L30,140L32,142L40,142L51,92L72,89L72,76L76,52L94,49L136,38L142,47L160,64L151,71L153,80L160,87L160,91L165,97L171,99L181,108L185,111L190,113L192,118L195,123L198,124L197,125L202,127L207,131L213,133L218,132L222,130L232,128L252,120L265,117L269,117L272,115L276,114L279,115L287,117L295,122L302,125L304,131L302,131L300,135L302,139L300,140L302,142L325,144L325,135L352,142L354,139L355,139L349,163L344,163L336,170L337,173L333,184L318,199L309,205L308,208Z",5],["M303,274L303,270L303,270L305,267L305,264L308,264L313,264L313,267L318,267L319,266L321,266L320,274L326,283L324,284L323,286L322,286L318,278L317,275L313,275L313,270L311,270L311,273L304,272L304,274Z",6],["M340,287L339,295L333,295L330,302L321,302L314,305L311,305L283,290L284,281L286,281L290,284L293,287L293,288L299,288L299,287L305,283L302,283L304,278L303,278L303,274L304,274L304,272L311,273L311,270L313,270L313,275L317,275L318,278L322,286L323,286L324,284L326,283L328,287Z",7],["M266,342L266,348L267,350L269,353L270,358L275,361L280,367L281,369L281,370L278,380L282,381L282,382L284,381L285,382L287,382L290,382L291,377L295,378L296,377L300,377L316,394L316,392L319,392L323,393L327,392L327,391L330,391L330,389L332,392L332,385L330,384L330,368L341,369L346,372L359,372L362,375L376,375L376,382L362,382L361,409L354,414L347,423L346,426L288,421L272,416L269,432L267,448L264,451L247,445L222,432L236,372L243,373L257,345L259,344L261,345L263,343L264,342Z",8],["M275,361L276,359L281,360L285,360L283,357L282,358L281,355L282,355L282,354L288,352L287,349L288,349L291,356L294,357L293,358L292,358L289,365L288,365L287,366L289,367L289,369L290,370L291,373L283,370L282,381L278,380L281,370L280,367Z",9],["M288,349L296,348L301,345L305,345L316,341L317,342L332,343L327,363L330,364L330,384L332,385L332,392L330,389L330,391L327,391L327,392L323,393L319,392L316,392L316,394L300,377L296,377L295,378L291,377L290,382L287,382L285,382L284,381L282,382L283,370L291,373L290,370L289,369L289,367L287,366L288,365L289,365L292,358L293,358L294,357L291,356Z",10],["M309,242L304,242L302,240L301,236L298,237L293,235L291,232L290,222L290,217L288,217L290,216L302,215L308,219L314,218L317,219L334,220L332,231L328,231L324,233L321,233L317,237L316,238L312,238L313,243Z",11],["M431,270L392,275L394,342L423,344L422,352L425,363L419,372L416,378L396,381L396,382L376,382L376,375L362,375L359,372L346,372L341,369L330,368L330,364L327,363L332,343L317,342L316,341L305,345L301,345L296,348L287,349L288,352L282,354L282,355L281,355L282,358L283,357L285,360L281,360L276,359L275,361L270,358L269,353L267,350L266,348L266,339L268,334L265,333L262,333L261,331L262,329L260,327L257,327L255,325L253,322L252,321L249,317L248,307L247,306L246,304L246,303L248,301L246,298L246,294L250,291L249,290L245,291L245,286L248,276L254,265L298,268L296,271L298,279L293,284L293,287L286,281L284,281L283,290L311,305L314,305L321,302L330,302L333,295L339,295L340,277L354,277L354,271L361,272L367,273L369,260L371,255L368,250L369,246L375,245L376,237L382,232L384,228L384,219L390,221L390,218L415,216L417,216L417,215L426,215L426,216L429,219L428,221L426,225L429,226L430,228L427,231L426,236L429,241L429,244L432,246L433,247L433,248L433,249L429,253L429,254L426,256L428,259L426,261L426,262L429,262L430,265L430,266L428,266Z",12],["M361,272L354,271L354,277L340,277L340,287L333,287L332,278L328,278L327,271L329,271L329,270L327,270L327,267L339,268L348,270L349,262L359,264L359,265L361,266Z",13],["M321,266L321,265L326,265L326,265L327,265L327,270L320,269Z",14],["M327,257L328,257L327,265L326,265L326,265L321,265L321,263L325,256Z",15],["M328,257L342,257L342,262L349,262L348,270L339,268L327,267Z",16],["M332,231L328,245L337,245L327,257L325,256L322,261L314,261L313,255L311,253L309,242L313,243L312,238L316,238L317,237L321,233L324,233L328,231Z",17],["M314,261L322,261L321,263L321,266L319,266L318,267L315,267L315,264Z",18],["M309,264L310,256L313,256L314,260L315,264L315,267L313,267L313,264Z",19],["M304,242L309,242L311,253L313,255L313,256L310,256L309,264L299,265L291,262L296,256L296,254L294,252L294,250L303,251L304,248Z",20]],"sec":[[[0.4286,0.2582,0.0913,0.1014],[0.4865,0.3141,0.0447,0.0342],0.5762,0.5763,2183,0.0906],[[0.298,0.189,0.0887,0.2254],[0.4569,0.3554,0.0308,0.0391],0.5,0.556,1795,0.1553],[[0.3201,0.2276,0.0352,0.1906],[0.4484,0.3752,0.0326,0.0305],0.561,0.5994,1972,0.099],[[0.2812,0.2241,0.1184,0.1649],[0.3953,0.3146,0.0395,0.0237],0.5032,0.5507,997,0.2149],[[0.3562,0.1587,0.0879,0.161],[0.4972,0.3127,0.0442,0.0484],0.6397,0.6641,1057,0.1068],[[0.3891,0.2333,0.0846,0.1144],[0.4353,0.3483,0.0475,0.0359],0.4679,0.4559,2202,0.1245],[[0.377,0.1628,0.0571,0.1515],[0.4241,0.2917,0.0352,0.0586],0.6019,0.6314,1785,0.1136],[[0.366,0.1611,0.0666,0.1598],[0.4385,0.2766,0.0275,0.0401],0.5428,0.6088,6634,0.1443],[[0.2623,0.2213,0.0738,0.2049],[0.4727,0.3618,0.0527,0.0295],0.5133,0.5859,751,0.0818],[[0.391,0.1588,0.0784,0.1535],[0.4469,0.3217,0.0377,0.034],0.5378,0.6084,2321,0.0857],[[0.408,0.1181,0.092,0.1472],[0.3849,0.3484,0.0452,0.0186],0.5062,0.5911,1367,0.1423],[[0.3288,0.2166,0.1172,0.1744],[0.4875,0.33,0.0487,0.0259],0.457,0.4742,2444,0.0725],[[0.397,0.1985,0.0687,0.1424],[0.4112,0.3751,0.0377,0.0172],0.5155,0.5679,1229,0.1017],[[0.3035,0.14,0.051,0.2518],[0.4729,0.2881,0.04,0.0359],0.5215,0.5808,2734,0.1348],[[0.3889,0.1567,0.0222,0.1978],[0.4396,0.349,0.0523,0.0505],0.6686,0.6989,651,0.0791],[[0.377,0.2129,0.0678,0.1483],[0.3961,0.3643,0.0454,0.0725],0.7132,0.7163,867,0.0789],[[0.3126,0.1653,0.0543,0.2116],[0.4337,0.3438,0.0326,0.0478],0.5148,0.5596,5229,0.1415],[[0.3009,0.1645,0.0952,0.2273],[0.403,0.3942,0.0213,0.064],0.5397,0.6118,868,0.1808],[[0.3645,0.1813,0.063,0.124],[0.3775,0.3398,0.0451,0.1418],0.6591,0.7089,766,0.0976],[[0.3488,0.1923,0.0322,0.1896],[0.5213,0.2984,0.0174,0.0465],0.6719,0.6293,820,0.0407],[[0.3479,0.1269,0.0942,0.2339],[0.4673,0.2696,0.0463,0.0552],0.4666,0.5135,2892,0.1347]]},el=document.getElementById('msim');
+window.dxSim=(D,el)=>{const nf=new Intl.NumberFormat('es-MX');
 const v=k=>+el.querySelector('[data-k='+k+']').value/100,o=k=>el.querySelector('[data-o='+k+']');
-const base=(b,t)=>{const s21=[...D.s21,Math.max(0,1-D.s21.reduce((q,x)=>q+x,0))],s24=[...D.s24,Math.max(0,1-D.s24.reduce((q,x)=>q+x,0))];
- const Va=D.ln*D.p21,Vb=D.ln*D.p24,x=Vb-Va;let V;
- if(x>0){const d=s21.map((a,i)=>Math.max(0,s24[i]*Vb-a*Va)),Dd=d.reduce((q,y)=>q+y,0),qx=Dd?d.map(y=>y/Dd):s24,ex=qx.map(q=>x*q);
-  const rb=s24.map((c,i)=>Math.max(0,c*Vb-ex[i])),R=rb.reduce((q,y)=>q+y,0)||1;V=s21.map((a,i)=>Va*((1-b)*a+b*rb[i]/R)+t*ex[i])}
- else V=s21.map((a,i)=>(Va+t*x)*((1-b)*a+b*s24[i]));
- const T=V.reduce((q,y)=>q+y,0)||1;return [V.slice(0,-1).map(y=>y/T),T]};
-const calc=()=>{const b=v('b'),t=v('t'),r=v('r'),a=v('a');let [s,tv]=base(b,t);
-const otros=s.reduce((q,x)=>q+x,0)-s[0];let add=D.fuga*r+a;add=Math.max(-s[0],Math.min(add,otros));
-s=s.map((x,i)=>i===0?x+add:x-(otros?add*x/otros:0));const V=s.map(x=>x*tv),ord=V.map((x,i)=>[x,i]).sort((p,q)=>q[0]-p[0]);
+const suma=A=>A.reduce((q,x)=>q+x,0);
+// un territorio (todo el municipio o una sección) con los cuatro controles: [porcentajes, votos]
+const calcula=(s1,s2,p21,p24,ln,fuga,b,t,r,a)=>{const s21=[...s1,Math.max(0,1-suma(s1))],s24=[...s2,Math.max(0,1-suma(s2))];
+ const Va=ln*p21,Vb=ln*p24,x=Vb-Va;let V;
+ if(x>0){const d=s21.map((q,i)=>Math.max(0,s24[i]*Vb-q*Va)),Dd=suma(d),qx=Dd?d.map(y=>y/Dd):s24,ex=qx.map(q=>x*q);
+  const rb=s24.map((c,i)=>Math.max(0,c*Vb-ex[i])),R=suma(rb)||1;V=s21.map((q,i)=>Va*((1-b)*q+b*rb[i]/R)+t*ex[i])}
+ else V=s21.map((q,i)=>(Va+t*x)*((1-b)*q+b*s24[i]));
+ const T=suma(V)||1,s=V.slice(0,-1).map(y=>y/T),otros=suma(s)-s[0],add=Math.max(-s[0],Math.min(fuga*r+a,otros));
+ return [s.map((q,i)=>i===0?q+add:q-(otros?add*q/otros:0)),T]};
+// Mapa inclinado en curvas de nivel (lo dibuja la tarjeta gráfica): color = quién gana, altura e intensidad = ventaja
+const cv=el.querySelector('canvas'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INC=.58,cg=Math.cos(-.2),sg=Math.sin(-.2),gira=(x,y)=>[x*cg-y*sg,(x*sg+y*cg)*INC],rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const anillos=D.geo.flatMap(([d,i])=>d.split('M').slice(1).map(r=>{const n=r.match(/-?\d+/g).map(Number),P=[];
+ for(let k=0;k<n.length;k+=2){const u=P[P.length-1];if(!u||u[0]!==n[k]||u[1]!==n[k+1])P.push([n[k],n[k+1]])}return {P,i}})).filter(a=>a.P.length>2);
+let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;anillos.forEach(a=>a.P.forEach(q=>{const [x,y]=gira(...q);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
+const ALTO=(x1-x0)*.13;
+// triángulos de cada tapa (recorte de orejas)
+const orejas=P=>{const cruz=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let area=0;P.forEach((a,k)=>{const b=P[(k+1)%P.length];area+=a[0]*b[1]-b[0]*a[1]});
+ const s=area<0?-1:1,V=P.slice(),T=[];let k=0,sin=0;
+ while(V.length>3&&sin<=V.length){const n=V.length,a=V[(k+n-1)%n],b=V[k%n],c=V[(k+1)%n],g=cruz(a,b,c)*s;
+  if(g===0||(g>0&&!V.some(q=>q!==a&&q!==b&&q!==c&&cruz(a,b,q)*s>=0&&cruz(b,c,q)*s>=0&&cruz(c,a,q)*s>=0))){if(g)T.push(a,b,c);V.splice(k%n,1);sin=0}else{k++;sin++}}
+ if(V.length===3)T.push(...V);return T};
+// vértices: punto, otro extremo (para el grosor de las líneas), tipo, lado, altura o transparencia, sección
+const M=[],vert=(p,o,tipo,lado,f,i)=>M.push(p[0],p[1],o[0],o[1],tipo,lado,f,i);
+const linea=(a,b,tipo,f,i)=>{vert(a,b,tipo,1,f,i);vert(a,b,tipo,-1,f,i);vert(b,a,tipo,1,f,i);vert(a,b,tipo,1,f,i);vert(b,a,tipo,1,f,i);vert(b,a,tipo,-1,f,i)};
+for(let k=-160;k<=720;k+=40){const f=Math.max(0,1-Math.abs(k-280)/460)*.16;linea([k,-160],[k,720],3,f,0);linea([-160,k],[720,k],3,f,0)}
+anillos.forEach(({P,i})=>{P.forEach((a,k)=>{const b=P[(k+1)%P.length];[[a,0],[b,0],[b,1],[a,0],[b,1],[a,1]].forEach(([q,f])=>vert(q,q,0,0,f,i))});
+ orejas(P).forEach(q=>vert(q,q,1,0,1,i));P.forEach((a,k)=>linea(a,P[(k+1)%P.length],2,1,i))});
+if(window.__gl3d&&!window.__gl3d.canvas.isConnected){const x=window.__gl3d.getExtension('WEBGL_lose_context');x&&x.loseContext()}
+const gl=cv.getContext('webgl2',{antialias:true});if(gl)window.__gl3d=gl;
+const N=D.sec.length,tex=new Float32Array(N*4);let uT,uR;
+if(gl){const prog=gl.createProgram(),sombra=(tipo,src)=>{const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(prog,s)};
+ sombra(gl.VERTEX_SHADER,`#version 300 es
+in vec4 A;in vec4 B;uniform sampler2D uS;uniform vec4 uT;uniform vec2 uR;uniform float uAlto;
+out float vZ;flat out vec3 vC;flat out float vT;flat out float vA;
+vec2 gira(vec2 p){return vec2(p.x*${cg}-p.y*${sg},(p.x*${sg}+p.y*${cg})*${INC});}
+void main(){float t=B.x;vec4 d=texelFetch(uS,ivec2(int(B.w),0),0);float h=d.a*uAlto;
+ float z=t<.5?h*B.z:t<1.5?h:t<2.5?h+.8:-10.;vec2 g=gira(A.xy);vec2 s=g*uT.x+uT.yz-vec2(0.,z*uT.x);
+ if(t>1.5){vec2 u=gira(A.zw)*uT.x+uT.yz-vec2(0.,z*uT.x);vec2 n=normalize(u-s);s+=vec2(-n.y,n.x)*B.y*(t<2.5?.7:.45)*uT.w;}
+ vZ=z*uT.x;vC=d.rgb;vT=t;vA=B.z;
+ gl_Position=vec4(s.x/uR.x*2.-1.,1.-s.y/uR.y*2.,t>2.5?.99:-(g.y+z)/2000.,1.);}`);
+ sombra(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in float vZ;flat in vec3 vC;flat in float vT;flat in float vA;uniform vec4 uT;out vec4 o;
+void main(){vec3 f=vec3(.043,.051,.071);
+ if(vT<.5){float L=6.*uT.w,m=abs(mod(vZ+L*.5,L)-L*.5)/max(fwidth(vZ),.001);o=vec4(mix(f,min(vC*1.1,1.),(1.-smoothstep(.45,1.25,m))*.75),1.);}
+ else if(vT<1.5)o=vec4(mix(f,min(vC*1.25,1.),.26),1.);
+ else if(vT<2.5)o=vec4(min(vC*1.45,1.),1.);
+ else o=vec4(vec3(.941,.831,.561)*vA,vA);}`);
+ gl.linkProgram(prog);gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(M),gl.STATIC_DRAW);
+ ['A','B'].forEach((n,k)=>{const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,k*16)});
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,N,1,0,gl.RGBA,gl.FLOAT,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ uT=gl.getUniformLocation(prog,'uT');uR=gl.getUniformLocation(prog,'uR');gl.uniform1f(gl.getUniformLocation(prog,'uAlto'),ALTO);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+const plano=gl?null:cv.getContext('2d');
+let meta=null,hoy=null,prev=0,anim=0;
+const dibuja=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||!hoy)return;const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(W*dpr),h=Math.round(H*dpr);
+ if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;
+ const e=Math.min((W-40)/(x1-x0),(H-40)/(y1-y0+ALTO))*dpr,ox=(w-(x1-x0)*e)/2-x0*e,oy=(h-(y1-y0+ALTO)*e)/2-(y0-ALTO)*e;
+ if(gl){hoy.forEach((s,i)=>tex.set([s.c[0]/255,s.c[1]/255,s.c[2]/255,s.h/ALTO],i*4));
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,N,1,gl.RGBA,gl.FLOAT,tex);gl.viewport(0,0,w,h);gl.uniform4f(uT,e,ox,oy,dpr);gl.uniform2f(uR,w,h);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,M.length/8)}
+ else{plano.clearRect(0,0,w,h);plano.setTransform(e*cg,e*INC*sg,-e*sg,e*INC*cg,ox,oy);   // sin WebGL: mapa inclinado plano
+  anillos.forEach(({P,i})=>{plano.beginPath();P.forEach((q,k)=>plano[k?'lineTo':'moveTo'](...q));plano.closePath();plano.fillStyle='rgb('+hoy[i].c.map(Math.round)+')';plano.fill();plano.lineWidth=dpr/e;plano.strokeStyle='#0b0d12';plano.stroke()});plano.setTransform(1,0,0,1,0,0)}};
+// cada cuadro se acerca un poco a la meta; mover un control solo cambia la meta, sin reiniciar el movimiento
+const copia=m=>m.map(s=>({h:s.h,c:s.c.slice()}));
+const cuadro=t=>{const k=1-Math.exp(-(prev?Math.min(50,Math.max(0,t-prev)):16)/110);prev=t;let falta=0;
+ hoy.forEach((s,i)=>{const m=meta[i];s.h+=(m.h-s.h)*k;falta=Math.max(falta,Math.abs(m.h-s.h)/ALTO);
+  for(let j=0;j<3;j++){s.c[j]+=(m.c[j]-s.c[j])*k;falta=Math.max(falta,Math.abs(m.c[j]-s.c[j])/255)}});
+ if(falta<.004){hoy=copia(meta);anim=0}else anim=requestAnimationFrame(cuadro);dibuja()};
+const relieve=G=>{meta=G.map(([i,m])=>{const f=Math.min(1,.55+m*1.6),c=rgb(D.col[i]);return {h:ALTO*(.08+.92*Math.min(1,m/.5)),c:c.map(v=>v*f)}});
+ if(!hoy||quieto||document.hidden){hoy=copia(meta);dibuja();return}
+ if(!anim){prev=0;anim=requestAnimationFrame(cuadro)}};
+new ResizeObserver(dibuja).observe(cv);
+const calc=()=>{const b=v('b'),t=v('t'),r=v('r'),a=v('a');const [s,tv]=calcula(D.s21,D.s24,D.p21,D.p24,D.ln,D.fuga,b,t,r,a);
+const V=s.map(x=>x*tv),ord=V.map((x,i)=>[x,i]).sort((p,q)=>q[0]-p[0]);
 const g=ord[0][1],dif=ord[0][0]-ord[1][0],mx=Math.max(...s);
 o('r').textContent=Math.round(r*100)+'%';o('a').textContent=(a>0?'+':a<0?'−':'')+Math.abs(Math.round(a*100))+' pts';
 o('h').innerHTML='Gana <b style="color:'+D.col[g]+'">'+D.lab[g]+'</b> por '+nf.format(Math.max(10,Math.round(dif/10)*10))+' votos';
-o('bars').innerHTML=s.map((x,i)=>'<div class="mb1"><span>'+D.lab[i]+'</span><div><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+D.col[i]+'"></i></div><b>'+(x*100).toFixed(1)+'%</b></div>').join('')};
-el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc()})();/* Controles deslizables en pantallas táctiles: el control se mueve desde el primer contacto.
+o('bars').innerHTML=s.map((x,i)=>'<div class="mb1"><span>'+D.lab[i]+'</span><div><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+D.col[i]+'"></i></div><b>'+(x*100).toFixed(1)+'%</b></div>').join('');
+const G=D.sec.map(z=>{const q=calcula(z[0],z[1],z[2],z[3],z[4],z[5],b,t,r,a)[0],p=q.map((x,i)=>[x,i]).sort((m,n)=>n[0]-m[0]);return [p[0][1],p[0][0]-p[1][0]]});
+relieve(G);
+o('m').textContent=D.lab[0]+' gana en '+G.filter(x=>x[0]===0).length+' de '+G.length+' secciones · más alto y más intenso, mayor ventaja'};
+el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc()};
+if(el)window.dxSim(D,el)})();/* Controles deslizables en pantallas táctiles: el control se mueve desde el primer contacto.
    Arrastre horizontal: mueve el control. Arrastre vertical: la página se desplaza como siempre.
    Toque sin arrastre: el control salta a ese punto. Se inyecta con scripts/11_tema.py y en la portada. */
 (()=>{if(window.__toque)return;window.__toque=1;
@@ -448,9 +528,10 @@ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,entre=v=>Mat
 const hp=[...document.querySelectorAll('#hx path')];
 if(!quieto&&hp.length&&hp[0].animate)hp.forEach((p,i)=>p.animate([{strokeDasharray:1,strokeDashoffset:1,fillOpacity:0},{strokeDasharray:1,strokeDashoffset:0,fillOpacity:0,offset:.7},{strokeDasharray:1,strokeDashoffset:0,fillOpacity:1}],{duration:1400,delay:i/hp.length*2400,easing:'ease-in-out',fill:'backwards'}));
 // Avance: el nombre y el mapa se llenan al bajar y se vacían al subir
-const nom=document.querySelector('.mn-avance'),mapa=document.querySelector('svg[aria-label^="Ejemplo de avance"]');
-const sec=mapa?[...mapa.querySelectorAll('path[data-e]')]:[],fin=sec.map(x=>x.getAttribute('fill'));
-const orden=sec.map((x,i)=>i).filter(i=>sec[i].dataset.e!=='N').sort((a,b)=>sec[b].getBBox().y-sec[a].getBBox().y);
+const nom=document.querySelector('.mn-avance');let mapa,sec,fin,orden;
+const mira=()=>{mapa=document.querySelector('svg[aria-label^="Ejemplo de avance"]');
+ sec=mapa?[...mapa.querySelectorAll('path[data-e]')]:[];fin=sec.map(x=>x.getAttribute('fill'));
+ orden=sec.map((x,i)=>i).filter(i=>sec[i].dataset.e!=='N').sort((a,b)=>sec[b].getBBox().y-sec[a].getBBox().y)};mira();
 const parte=(el,de,a)=>{const y=el.getBoundingClientRect().top+scrollY,i=y-innerHeight*de,f=Math.min(y-innerHeight*a,document.documentElement.scrollHeight-innerHeight);return entre((scrollY-i)/Math.max(1,f-i))};
 const avance=()=>{if(nom)nom.style.setProperty('--av',quieto?1:parte(nom,.92,.3).toFixed(3));
  if(mapa&&!quieto){const k=parte(mapa,.85,.15)*(orden.length+3);orden.forEach((i,n)=>sec[i].setAttribute('fill',k>n+.5?fin[i]:'#c43a63'))}};
@@ -467,6 +548,7 @@ const baja=()=>{const c=scrollY+innerHeight/2;figs.forEach(f=>{const u=(c-f.y)/i
 const todo=()=>{avance();baja()};let espera;
 addEventListener('scroll',todo,{passive:true});
 addEventListener('resize',()=>{clearTimeout(espera);espera=setTimeout(()=>{arma();avance()},200)});
+addEventListener('dx:estado',()=>{mira();arma();avance()});
 addEventListener('load',()=>{arma();avance()});arma();avance()})();</script>
 <script>addEventListener('beforeprint',()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
 document.querySelectorAll('svg[aria-label^="Ejemplo de avance"] path[data-e]').forEach(p=>p.setAttribute('fill',{T:'#f0d48f',P:'url(#av-ray)',N:'#c43a63'}[p.dataset.e]))})</script>

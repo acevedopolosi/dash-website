@@ -169,6 +169,10 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 .mb1{display:grid;grid-template-columns:130px 1fr 56px;gap:12px;align-items:center;margin:7px 0;font-size:14px;color:#c9ced8}
 .mb1 div{height:12px;border-radius:6px;background:#1a1e27;overflow:hidden}.mb1 div i{display:block;height:100%;border-radius:6px;transition:width .25s}
 .mb1 b{text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+.m3d canvas{display:block;width:100%;height:340px;margin-top:14px;background:radial-gradient(closest-side,rgba(159,34,65,.28),transparent)}
+.mh1{font-variant-numeric:tabular-nums}
+.smapl{margin:8px 0 0!important;font-size:12.5px;color:#8e97a8;text-align:center}
+@media(max-width:760px){.m3d canvas{height:22vh;margin-top:6px}.smapl{font-size:11.5px}}
 .hmap{margin:0;position:relative}.hmap svg{display:block;width:100%;height:auto;max-height:560px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .hmap svg path{stroke:#0a0c10;stroke-width:1.2;transition:fill .9s}
 .hmap figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;font-size:13.5px;color:#8e97a8}
@@ -196,14 +200,16 @@ footer{padding:34px 0 50px;border-top:1px solid var(--rule);color:var(--mut);fon
 /* Simulador: controles a la izquierda, resultado a la derecha */
 .mx.msimx .mb{grid-template-columns:minmax(0,1fr);gap:28px}
 .mx.msimx .mb>.viz{order:-1}
-.mx.msimx .msim{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:center}
+.mx.msimx .msim{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:repeat(3,auto) 1fr;column-gap:44px;row-gap:26px;align-items:start}
 .mx.msimx .msim label{grid-column:1}
-.mx.msimx .mres{grid-column:2;grid-row:1/span 4;margin:0;padding:24px 26px;border:1px solid #2a3040;border-radius:18px;background:var(--soft)}
+.mx.msimx .mder{grid-column:2;grid-row:1/span 4;min-width:0}
+.mx.msimx .mres{margin:0;padding:24px 26px;border:1px solid #2a3040;border-radius:18px;background:var(--soft)}
 .mx.msimx .mb>div:not(.viz){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
 .mx.msimx .mb>div:not(.viz)>p{margin:0}
 @media(max-width:760px){
 .mx.msimx .msim{display:flex;flex-direction:column;align-items:stretch}
-.mx.msimx .mres{order:-1;position:sticky;top:58px;z-index:5;background:#12151c;padding:14px 16px}
+.mx.msimx .mder{order:-1;position:sticky;top:58px;z-index:5;background:#0a0c10;padding-bottom:4px}
+.mx.msimx .mres{background:#12151c;padding:14px 16px}
 .mx.msimx .mb>div:not(.viz){grid-template-columns:minmax(0,1fr)}
 .mx.msimx .mh1{font-size:16px;margin-bottom:6px}.mx.msimx .mb1{margin:4px 0;font-size:13px}}
 /* Nombres de módulo: cada uno hace lo que hace el módulo */
@@ -287,7 +293,7 @@ p,li{font-size:14.5px}
 .btn{min-height:44px;font-size:14.5px}
 .wrap{padding-left:18px!important;padding-right:18px!important}
 section{padding-top:40px!important;padding-bottom:40px!important}}
-</style><!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="DASH"><meta property="og:locale" content="es_MX"><meta property="og:url" content="https://www.dashmexico.com/EstrategiaQro/"><meta property="og:title" content="DASH · Estrategia Electoral 2027 · Querétaro"><meta property="og:description" content="Plataforma de inteligencia electoral por sección para las campañas de Querétaro 2027."><meta property="og:image" content="https://www.dashmexico.com/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/og--><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 40 40'%3E%3Crect x='-3' y='-3' width='40' height='40' rx='8' fill='%230a0c10'/%3E%3Crect x='0' y='0' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='12' y='0' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='24' y='0' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='0' y='12' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3Crect x='12' y='12' width='10' height='10' rx='1.7' fill='%23f0d48f'/%3E%3Crect x='24' y='12' width='10' height='10' rx='1.7' fill='%23c2365d'/%3E%3Crect x='0' y='24' width='10' height='10' rx='1.7' fill='%231f2533'/%3E%3Crect x='12' y='24' width='10' height='10' rx='1.7' fill='%23611232'/%3E%3Crect x='24' y='24' width='10' height='10' rx='1.7' fill='%239f2241'/%3E%3C/svg%3E"></head>
+</style></head>
 <body>
 <!--barra--><div class="dxbar" role="banner"><div class="dxw"><a class="dxbrand" href="/" aria-label="DASH, inicio"><svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="10" height="10" rx="1.7" fill="#611232"/><rect x="12" y="0" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="24" y="0" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="0" y="12" width="10" height="10" rx="1.7" fill="#9f2241"/><rect x="12" y="12" width="10" height="10" rx="1.7" fill="#f0d48f"/><rect x="24" y="12" width="10" height="10" rx="1.7" fill="#c2365d"/><rect x="0" y="24" width="10" height="10" rx="1.7" fill="#1f2533"/><rect x="12" y="24" width="10" height="10" rx="1.7" fill="#611232"/><rect x="24" y="24" width="10" height="10" rx="1.7" fill="#9f2241"/></svg><span><b>DASH</b><small>Inteligencia electoral</small></span></a><nav class="dxn" aria-label="Principal"><a class="gh" href="/cotiza/">Cotiza</a><a class="gh" href="/demo/">Agendar demo</a><a class="go" href="/reporte/">Reporte gratis</a><a class="au" href="/ingresar/">Ingresar</a></nav></div></div><!--/barra-->
 <div class="wrap">
@@ -340,7 +346,8 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
  <label><span>Participación</span><input type="range" min="0" max="100" value="0" data-k="t"><small><i>Como 2021</i><i>Como 2024</i></small></label>
  <label><span>Arrastre de la candidatura</span><input type="range" min="-10" max="10" value="0" data-k="a"><small><i>−10 pts</i><b data-o="a">0 pts</b><i>+10 pts</i></small></label>
  <label><span>Votos Sheinbaum que se recuperan</span><input type="range" min="0" max="50" value="0" data-k="r"><small><i>0%</i><b data-o="r">0%</b><i>50%</i></small></label>
- <div class="mres"><div class="mh1" data-o="h"></div><div class="mbars" data-o="bars"></div></div>
+ <div class="mder"><div class="mres"><div class="mh1" data-o="h"></div><div class="mbars" data-o="bars"></div></div>
+ <div class="m3d"><canvas role="img" aria-label="Mapa en relieve de las secciones; cambia con los controles"></canvas><p class="smapl" data-o="m"></p></div></div>
 </div></figure></div></div></section>
 <section><div class="mx"><div class="mt"><div class="k">3 · Territorio</div><div class="mn mn-territorio"><span class="pal">Territorio</span><i class="deco"></i></div><h2>Qué hacer en cada sección.</h2><p>Con base solo en lo que ya pasó en las urnas, cada sección queda en una acción de campaña.</p></div><div class="mb"><div><div class="segs">
 <div class="seg" style="--c:#b3264f"><b>Movilizar bastiones</b>Votos propios que hay que sacar a votar.</div>
@@ -409,22 +416,95 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 
 <footer class="wrap"><span>Estrategia Electoral 2027 · Querétaro · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><span><a href="https://wa.me/524423835199">WhatsApp 442 383 5199</a> · <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></span></footer>
 <script>
-(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.15140905502351285,0.46280849895307724,0.18875502008032127,0.008100779185116534],"s24":[0.4803786714135448,0.2349434959678507,0.1754052377484694,0.03770531596407476],"p21":0.5258379510134831,"p24":0.6261208774507321,"ln":59217.0,"fuga":0.20983358955686815},el=document.getElementById('msim');if(!el)return;const nf=new Intl.NumberFormat('es-MX');
+(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.15140905502351285,0.46280849895307724,0.18875502008032127,0.008100779185116534],"s24":[0.4803786714135448,0.2349434959678507,0.1754052377484694,0.03770531596407476],"p21":0.5258379510134831,"p24":0.6261208774507321,"ln":59217.0,"fuga":0.20983358955686815,"geo":[["M337,171L338,172L336,167L343,161L335,155L336,153L327,149L318,158L317,159L316,160L309,157L305,154L301,156L304,160L304,161L308,165L307,172L321,172L324,174L326,178L328,174L329,175L334,169Z",0],["M338,172L337,171L329,181L330,181L326,186L331,191L333,186L334,183L338,185L342,180L348,185L352,181L355,180L370,165L374,163L356,147L336,167Z",1],["M296,131L287,139L286,138L277,149L278,151L258,158L263,162L260,166L265,168L265,175L259,183L262,188L267,186L266,191L267,194L268,194L269,196L275,193L277,193L282,186L287,198L292,196L299,198L298,203L306,208L308,204L318,204L318,205L327,208L327,209L331,191L326,186L330,181L329,181L337,171L334,169L329,175L328,174L326,178L324,174L321,172L307,172L308,165L304,161L304,160L301,156L305,154L309,157L316,160L317,159L318,158L327,149L336,153L335,155L343,161L356,147L361,144L366,114L363,111L359,108L348,119L345,116L334,128L331,125L320,138Z",2],["M334,214L337,202L339,202L337,201L337,200L338,200L342,200L338,197L341,194L343,191L348,185L342,180L338,185L334,183L333,185L324,220L333,219Z",3],["M348,185L343,191L341,194L338,197L342,200L338,200L337,200L337,201L342,204L344,204L344,206L347,209L351,209L351,208L354,205L359,209L362,205L356,200L360,194L364,201L368,196L372,194L366,186L375,175L369,166L355,180L352,181Z",4],["M344,58L342,61L313,97L317,101L315,103L320,107L344,78L370,77L370,74L405,79L419,85L437,85L438,75L464,92L465,69L477,69L481,39L483,39L485,5L465,1L459,0L449,1L442,0L442,33L419,31L419,25L352,26L342,30Z",5],["M280,81L307,104L343,60L343,60L344,58L344,55L342,30L335,31L312,26L305,28L299,29L294,32L281,33L268,38L235,39L229,24L222,11L215,15L234,63L243,60L252,93L279,89Z",6],["M359,108L363,111L366,114L361,144L383,134L384,131L391,120L404,130L409,133L412,127L419,131L432,123L430,120L432,118L435,114L432,112L438,104L446,99L448,82L438,75L437,85L419,85L405,79L370,74L370,77L345,78L342,113L348,119Z",7],["M476,171L455,166L458,158L457,157L457,155L456,152L454,152L455,149L456,150L456,149L452,136L450,133L449,132L449,130L451,126L452,126L453,126L459,123L457,117L452,111L452,110L451,104L449,100L447,100L446,99L438,104L432,112L435,114L432,118L430,120L432,123L419,131L412,127L409,133L404,130L391,120L384,131L383,134L361,144L356,147L463,239L463,227L489,242L491,237L498,240L500,231L502,227L503,223L517,225L524,220L541,222L544,224L546,228L551,225L556,222L560,204L559,205L549,205L544,206L543,210L541,211L537,209L536,211L534,209L533,210L532,208L522,201L518,204L512,202L502,203L503,198L500,198L499,197L514,178L514,175L508,159L506,147L507,141L506,129L504,123L495,109L487,108L496,122L493,127L491,132L486,138L481,138L478,141L477,142L477,144L476,143L476,144L475,146L477,148L476,151L480,151L480,154L484,154L485,153L486,154L484,159L483,160L481,160L481,157L480,156L477,156L477,158L476,158L475,159L476,161L477,164L478,168L477,169Z",8],["M345,116L342,113L345,78L320,107L315,103L317,101L313,97L307,104L280,81L279,89L252,93L253,97L257,104L248,109L257,114L260,107L268,119L264,125L261,126L265,132L268,134L267,136L269,138L267,139L267,141L266,142L266,143L262,145L265,148L271,143L277,149L286,138L287,139L296,131L320,138L331,125L334,128Z",9],["M477,137L477,139L475,140L477,142L478,141L481,138L486,138L491,132L493,127L496,122L487,108L472,99L464,92L448,82L446,99L447,100L449,100L451,104L452,110L452,111L457,117L459,123L453,126L452,126L451,126L449,130L449,132L450,133L452,136L456,149L462,149L462,151L463,150L465,150L468,141L470,140L473,135Z",10],["M476,171L477,169L478,168L477,164L476,161L475,159L476,158L477,158L477,156L480,156L481,157L481,160L483,160L484,159L486,154L485,153L484,154L480,154L480,151L476,151L477,147L475,145L476,144L476,143L477,143L475,140L477,139L477,137L473,135L470,140L468,141L465,150L463,150L462,151L462,149L456,149L456,150L455,149L454,152L456,152L457,155L457,157L458,158L455,166Z",11],["M219,173L250,152L266,143L266,142L267,141L267,139L269,138L267,136L268,134L265,132L261,126L207,143L201,132L225,114L228,115L231,106L177,98L171,100L171,101L168,102L144,110L150,126L163,122L167,126L168,133L171,138L152,158L151,163L145,173L127,175L115,206L120,204L128,203L130,198L149,192L151,195L154,213L191,188L193,189L205,171Z",12],["M296,222L295,217L296,214L305,217L304,221L307,221L315,217L316,214L324,218L327,208L318,205L318,204L308,204L306,208L298,203L299,198L292,196L287,198L282,186L277,193L275,193L269,196L268,194L267,194L266,191L267,186L262,188L259,183L265,175L265,168L260,166L263,162L258,158L278,151L271,143L265,148L262,145L250,152L219,173L205,171L193,189L193,190L196,200L198,205L198,211L197,216L209,206L210,240L239,238L233,250L240,248L240,248L244,247L244,256L247,255L250,254L253,253L259,248L260,242L264,242L270,251L274,249L274,247L273,240L272,239L270,230L286,221L289,224L289,222L291,223Z",13],["M372,194L368,196L364,201L365,205L367,204L370,207L368,209L373,214L374,213L375,214L374,215L379,220L380,219L381,220L380,220L383,223L384,221L378,205L381,208L384,206L388,210L389,209L394,214L392,217L399,223L406,232L405,232L405,237L403,240L401,239L400,237L399,236L389,237L386,240L380,241L379,243L377,242L375,242L374,245L375,249L372,251L367,255L370,256L372,255L375,255L379,259L379,271L402,276L402,279L395,289L387,295L385,298L385,300L406,300L408,297L413,297L417,296L431,295L448,307L454,291L448,287L447,285L448,280L447,277L446,246L451,252L458,254L459,257L464,257L463,255L466,247L466,243L480,255L483,260L485,259L485,257L489,242L463,227L463,239L374,163L369,166L375,175L366,186Z",14],["M385,225L388,226L387,227L392,229L390,231L396,236L399,236L402,240L404,239L405,237L405,232L406,232L399,223L392,217L394,214L389,209L388,210L384,206L381,208L378,205Z",15],["M191,188L154,213L151,195L149,192L130,198L128,203L120,204L115,206L113,208L108,211L99,234L106,263L111,278L116,304L120,303L127,304L141,297L147,296L153,292L156,291L164,291L177,288L178,293L180,287L188,283L193,281L191,277L194,276L193,272L201,271L201,263L213,257L209,249L211,251L212,250L203,240L210,240L209,206L197,216L198,211L198,205L196,200L193,190Z",16],["M270,251L264,242L260,242L259,248L253,253L250,254L247,255L244,256L244,247L240,248L240,248L233,250L239,238L203,240L212,250L211,251L209,249L213,257L201,263L201,271L203,271L210,266L224,266L228,264L228,265L233,265L233,272L232,274L232,276L236,280L250,273L254,270L255,267L273,257L281,259L289,253L292,251L292,253L293,255L293,251L295,251L296,247L303,247L302,241L300,241L300,243L298,243L297,243L296,241L294,242L295,240L298,236L296,222L291,223L289,222L289,224L286,221L270,230L272,239L273,240L274,247L274,249Z",17],["M296,222L298,236L295,240L294,242L296,241L297,243L298,243L300,243L300,241L302,241L303,247L296,247L295,251L293,251L293,256L299,264L304,265L302,262L303,262L305,261L306,259L301,257L302,255L306,255L307,253L310,254L310,252L316,253L316,250L324,218L316,214L315,217L307,221L304,221L305,217L296,214L295,217Z",18],["M210,313L209,316L210,317L214,320L216,325L219,326L225,332L228,341L233,337L247,334L251,334L254,335L269,334L272,319L270,316L268,315L314,285L315,283L316,281L317,278L316,253L310,252L310,254L307,253L306,255L302,255L301,257L306,259L305,261L302,262L304,265L299,263L293,256L292,253L292,251L289,253L281,259L273,257L255,267L254,270L250,273L236,280L232,276L232,274L233,272L233,265L228,265L228,264L224,266L210,266L203,271L193,272L194,276L191,277L193,281L188,283L180,287L178,293L176,304L174,310L185,323L201,315Z",19],["M266,355L266,358L269,361L273,369L269,373L269,376L268,379L276,376L291,377L297,379L341,381L351,343L352,343L357,328L368,341L361,361L368,370L385,321L378,320L376,322L375,327L375,334L373,341L371,341L370,336L367,332L366,328L365,327L364,328L362,327L358,326L359,324L363,324L376,309L380,313L399,317L406,315L410,316L420,319L424,322L427,323L441,308L447,309L448,307L431,295L417,296L413,297L408,297L406,300L385,300L385,298L387,295L395,289L402,279L402,276L379,271L379,259L375,255L372,255L370,256L367,255L372,251L375,249L374,245L349,242L350,251L338,257L334,251L326,271L315,283L314,285L268,315L270,316L272,319L269,334L254,335L251,334L247,334L233,337L228,341L232,345L235,344L236,355L238,354L241,355L241,353L243,354L245,354L245,352L247,352L249,354L250,356L251,356L254,358L257,358Z",20],["M188,370L189,363L197,360L199,357L201,357L201,358L203,355L206,354L212,348L228,341L225,332L219,326L216,325L214,320L210,317L209,316L210,313L201,315L185,323L174,310L176,304L178,293L177,288L164,291L156,291L153,292L147,296L141,297L127,304L120,303L116,304L111,278L105,279L97,275L94,276L94,275L93,275L92,273L85,272L76,274L80,278L84,277L85,282L57,298L34,307L23,304L15,298L4,298L0,300L0,303L4,301L12,314L28,334L45,375L44,376L40,378L42,380L43,383L45,386L41,390L40,392L39,392L39,393L41,398L39,401L39,403L40,404L40,407L42,408L46,421L57,421L60,429L61,429L61,430L65,430L65,428L71,426L72,428L100,420L99,413L101,411L105,417L113,425L116,430L116,434L131,433L141,431L149,437L156,434L157,431L165,423L164,414L166,410L168,408L172,407L164,396L170,392L168,389L171,388L171,387L171,386L173,385L183,375L183,373L185,373Z",21],["M218,345L212,348L206,354L203,355L202,356L201,358L201,357L199,357L197,360L189,363L188,370L185,373L183,373L183,375L173,385L171,386L171,387L171,388L168,389L170,392L164,396L172,407L168,408L166,410L164,414L165,423L157,431L156,434L149,437L149,444L141,453L121,452L120,451L111,452L102,451L103,454L103,460L105,475L89,484L100,499L95,503L98,512L215,507L226,484L241,475L306,379L297,379L291,377L276,376L268,379L269,376L269,373L273,369L269,361L266,358L266,355L257,358L254,358L251,356L250,356L249,354L247,352L245,352L245,354L243,354L241,353L241,355L238,354L236,355L235,344L232,345L228,341Z",22],["M364,201L360,194L356,200L362,205L359,209L354,205L351,208L351,209L347,209L344,206L344,204L342,204L340,202L337,202L333,219L324,220L316,250L317,278L316,281L326,271L334,251L338,257L350,251L349,242L374,245L375,242L377,242L379,243L380,241L386,240L389,237L396,236L390,231L392,229L387,227L388,226L385,225L384,221L383,223L380,220L381,220L380,219L379,220L374,215L375,214L374,213L373,214L368,209L370,207L367,204L365,205Z",23]],"sec":[[[0.0978,0.4611,0.2726,0.0118],[0.3657,0.293,0.2085,0.0579],0.5457,0.6332,2129,0.1558],[[0.1035,0.4251,0.3118,0.0134],[0.4187,0.3161,0.171,0.0477],0.5786,0.6664,1448,0.1109],[[0.1435,0.4595,0.2321,0.0036],[0.4344,0.2814,0.1898,0.0375],0.5504,0.5935,4084,0.1559],[[0.1041,0.4673,0.3051,0.0018],[0.4301,0.3057,0.1655,0.0469],0.5939,0.6684,1948,0.1713],[[0.1757,0.4223,0.2282,0.0052],[0.5026,0.2408,0.1617,0.0405],0.4937,0.5831,3262,0.6067],[[0.1048,0.57,0.1454,0.009],[0.4495,0.2044,0.2349,0.0529],0.5588,0.5938,2068,0.2305],[[0.2299,0.4014,0.1224,0.0071],[0.5066,0.1639,0.2243,0.0489],0.535,0.6324,2750,0.2415],[[0.2119,0.3742,0.2074,0.0099],[0.5026,0.1553,0.2368,0.0303],0.5023,0.6449,2357,0.2112],[[0.1223,0.5448,0.1949,0.0048],[0.4433,0.2212,0.2188,0.0334],0.5371,0.6346,1653,0.2412],[[0.1061,0.4607,0.2785,0.008],[0.2376,0.2259,0.4501,0.0211],0.6354,0.7345,1868,0.3703],[[0.2322,0.4341,0.0962,0.0105],[0.5744,0.1691,0.1403,0.0351],0.4982,0.6358,2018,0.1988],[[0.2267,0.499,0.1017,0.0107],[0.5615,0.1844,0.1536,0.0326],0.4528,0.5478,2406,0.2132],[[0.2595,0.3849,0.1996,0.005],[0.4803,0.1957,0.2197,0.0342],0.5244,0.6042,3239,0.1099],[[0.1408,0.4875,0.1464,0.0064],[0.5161,0.1824,0.1837,0.0538],0.5733,0.695,2272,0.1754],[[0.1176,0.7369,0.0524,0.0039],[0.5261,0.3222,0.0747,0.0223],0.6836,0.738,2313,0.2472],[[0.0746,0.7099,0.0856,0.0055],[0.4268,0.4165,0.0933,0.0146],0.6362,0.7753,1762,0.2372],[[0.1448,0.3283,0.2803,0.0143],[0.4822,0.2414,0.1715,0.0393],0.4628,0.58,2850,0.1264],[[0.1741,0.2978,0.2807,0.0154],[0.5109,0.1564,0.159,0.0204],0.4582,0.5941,2636,0.2548],[[0.1684,0.2995,0.2986,0.0102],[0.4833,0.1837,0.1576,0.0278],0.3663,0.5282,3400,0.2316],[[0.1325,0.3683,0.136,0.0052],[0.5872,0.156,0.14,0.0381],0.4336,0.586,1389,0.1351],[[0.0847,0.4754,0.1488,0.0066],[0.5408,0.2296,0.1216,0.0357],0.5416,0.6204,4381,0.1313],[[0.2122,0.2846,0.1689,0.0185],[0.5755,0.1393,0.1384,0.0635],0.4949,0.6103,2941,0.0306],[[0.1433,0.32,0.26,0.02],[0.5755,0.1367,0.1655,0.0576],0.4587,0.607,687,0.0695],[[0.1142,0.6757,0.1123,0.0038],[0.4241,0.3882,0.1124,0.0328],0.5577,0.6731,3356,0.2541]]},el=document.getElementById('msim');
+window.dxSim=(D,el)=>{const nf=new Intl.NumberFormat('es-MX');
 const v=k=>+el.querySelector('[data-k='+k+']').value/100,o=k=>el.querySelector('[data-o='+k+']');
-const base=(b,t)=>{const s21=[...D.s21,Math.max(0,1-D.s21.reduce((q,x)=>q+x,0))],s24=[...D.s24,Math.max(0,1-D.s24.reduce((q,x)=>q+x,0))];
- const Va=D.ln*D.p21,Vb=D.ln*D.p24,x=Vb-Va;let V;
- if(x>0){const d=s21.map((a,i)=>Math.max(0,s24[i]*Vb-a*Va)),Dd=d.reduce((q,y)=>q+y,0),qx=Dd?d.map(y=>y/Dd):s24,ex=qx.map(q=>x*q);
-  const rb=s24.map((c,i)=>Math.max(0,c*Vb-ex[i])),R=rb.reduce((q,y)=>q+y,0)||1;V=s21.map((a,i)=>Va*((1-b)*a+b*rb[i]/R)+t*ex[i])}
- else V=s21.map((a,i)=>(Va+t*x)*((1-b)*a+b*s24[i]));
- const T=V.reduce((q,y)=>q+y,0)||1;return [V.slice(0,-1).map(y=>y/T),T]};
-const calc=()=>{const b=v('b'),t=v('t'),r=v('r'),a=v('a');let [s,tv]=base(b,t);
-const otros=s.reduce((q,x)=>q+x,0)-s[0];let add=D.fuga*r+a;add=Math.max(-s[0],Math.min(add,otros));
-s=s.map((x,i)=>i===0?x+add:x-(otros?add*x/otros:0));const V=s.map(x=>x*tv),ord=V.map((x,i)=>[x,i]).sort((p,q)=>q[0]-p[0]);
+const suma=A=>A.reduce((q,x)=>q+x,0);
+// un territorio (todo el municipio o una sección) con los cuatro controles: [porcentajes, votos]
+const calcula=(s1,s2,p21,p24,ln,fuga,b,t,r,a)=>{const s21=[...s1,Math.max(0,1-suma(s1))],s24=[...s2,Math.max(0,1-suma(s2))];
+ const Va=ln*p21,Vb=ln*p24,x=Vb-Va;let V;
+ if(x>0){const d=s21.map((q,i)=>Math.max(0,s24[i]*Vb-q*Va)),Dd=suma(d),qx=Dd?d.map(y=>y/Dd):s24,ex=qx.map(q=>x*q);
+  const rb=s24.map((c,i)=>Math.max(0,c*Vb-ex[i])),R=suma(rb)||1;V=s21.map((q,i)=>Va*((1-b)*q+b*rb[i]/R)+t*ex[i])}
+ else V=s21.map((q,i)=>(Va+t*x)*((1-b)*q+b*s24[i]));
+ const T=suma(V)||1,s=V.slice(0,-1).map(y=>y/T),otros=suma(s)-s[0],add=Math.max(-s[0],Math.min(fuga*r+a,otros));
+ return [s.map((q,i)=>i===0?q+add:q-(otros?add*q/otros:0)),T]};
+// Mapa inclinado en curvas de nivel (lo dibuja la tarjeta gráfica): color = quién gana, altura e intensidad = ventaja
+const cv=el.querySelector('canvas'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INC=.58,cg=Math.cos(-.2),sg=Math.sin(-.2),gira=(x,y)=>[x*cg-y*sg,(x*sg+y*cg)*INC],rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const anillos=D.geo.flatMap(([d,i])=>d.split('M').slice(1).map(r=>{const n=r.match(/-?\d+/g).map(Number),P=[];
+ for(let k=0;k<n.length;k+=2){const u=P[P.length-1];if(!u||u[0]!==n[k]||u[1]!==n[k+1])P.push([n[k],n[k+1]])}return {P,i}})).filter(a=>a.P.length>2);
+let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;anillos.forEach(a=>a.P.forEach(q=>{const [x,y]=gira(...q);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
+const ALTO=(x1-x0)*.13;
+// triángulos de cada tapa (recorte de orejas)
+const orejas=P=>{const cruz=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let area=0;P.forEach((a,k)=>{const b=P[(k+1)%P.length];area+=a[0]*b[1]-b[0]*a[1]});
+ const s=area<0?-1:1,V=P.slice(),T=[];let k=0,sin=0;
+ while(V.length>3&&sin<=V.length){const n=V.length,a=V[(k+n-1)%n],b=V[k%n],c=V[(k+1)%n],g=cruz(a,b,c)*s;
+  if(g===0||(g>0&&!V.some(q=>q!==a&&q!==b&&q!==c&&cruz(a,b,q)*s>=0&&cruz(b,c,q)*s>=0&&cruz(c,a,q)*s>=0))){if(g)T.push(a,b,c);V.splice(k%n,1);sin=0}else{k++;sin++}}
+ if(V.length===3)T.push(...V);return T};
+// vértices: punto, otro extremo (para el grosor de las líneas), tipo, lado, altura o transparencia, sección
+const M=[],vert=(p,o,tipo,lado,f,i)=>M.push(p[0],p[1],o[0],o[1],tipo,lado,f,i);
+const linea=(a,b,tipo,f,i)=>{vert(a,b,tipo,1,f,i);vert(a,b,tipo,-1,f,i);vert(b,a,tipo,1,f,i);vert(a,b,tipo,1,f,i);vert(b,a,tipo,1,f,i);vert(b,a,tipo,-1,f,i)};
+for(let k=-160;k<=720;k+=40){const f=Math.max(0,1-Math.abs(k-280)/460)*.16;linea([k,-160],[k,720],3,f,0);linea([-160,k],[720,k],3,f,0)}
+anillos.forEach(({P,i})=>{P.forEach((a,k)=>{const b=P[(k+1)%P.length];[[a,0],[b,0],[b,1],[a,0],[b,1],[a,1]].forEach(([q,f])=>vert(q,q,0,0,f,i))});
+ orejas(P).forEach(q=>vert(q,q,1,0,1,i));P.forEach((a,k)=>linea(a,P[(k+1)%P.length],2,1,i))});
+if(window.__gl3d&&!window.__gl3d.canvas.isConnected){const x=window.__gl3d.getExtension('WEBGL_lose_context');x&&x.loseContext()}
+const gl=cv.getContext('webgl2',{antialias:true});if(gl)window.__gl3d=gl;
+const N=D.sec.length,tex=new Float32Array(N*4);let uT,uR;
+if(gl){const prog=gl.createProgram(),sombra=(tipo,src)=>{const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(prog,s)};
+ sombra(gl.VERTEX_SHADER,`#version 300 es
+in vec4 A;in vec4 B;uniform sampler2D uS;uniform vec4 uT;uniform vec2 uR;uniform float uAlto;
+out float vZ;flat out vec3 vC;flat out float vT;flat out float vA;
+vec2 gira(vec2 p){return vec2(p.x*${cg}-p.y*${sg},(p.x*${sg}+p.y*${cg})*${INC});}
+void main(){float t=B.x;vec4 d=texelFetch(uS,ivec2(int(B.w),0),0);float h=d.a*uAlto;
+ float z=t<.5?h*B.z:t<1.5?h:t<2.5?h+.8:-10.;vec2 g=gira(A.xy);vec2 s=g*uT.x+uT.yz-vec2(0.,z*uT.x);
+ if(t>1.5){vec2 u=gira(A.zw)*uT.x+uT.yz-vec2(0.,z*uT.x);vec2 n=normalize(u-s);s+=vec2(-n.y,n.x)*B.y*(t<2.5?.7:.45)*uT.w;}
+ vZ=z*uT.x;vC=d.rgb;vT=t;vA=B.z;
+ gl_Position=vec4(s.x/uR.x*2.-1.,1.-s.y/uR.y*2.,t>2.5?.99:-(g.y+z)/2000.,1.);}`);
+ sombra(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in float vZ;flat in vec3 vC;flat in float vT;flat in float vA;uniform vec4 uT;out vec4 o;
+void main(){vec3 f=vec3(.043,.051,.071);
+ if(vT<.5){float L=6.*uT.w,m=abs(mod(vZ+L*.5,L)-L*.5)/max(fwidth(vZ),.001);o=vec4(mix(f,min(vC*1.1,1.),(1.-smoothstep(.45,1.25,m))*.75),1.);}
+ else if(vT<1.5)o=vec4(mix(f,min(vC*1.25,1.),.26),1.);
+ else if(vT<2.5)o=vec4(min(vC*1.45,1.),1.);
+ else o=vec4(vec3(.941,.831,.561)*vA,vA);}`);
+ gl.linkProgram(prog);gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(M),gl.STATIC_DRAW);
+ ['A','B'].forEach((n,k)=>{const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,k*16)});
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,N,1,0,gl.RGBA,gl.FLOAT,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ uT=gl.getUniformLocation(prog,'uT');uR=gl.getUniformLocation(prog,'uR');gl.uniform1f(gl.getUniformLocation(prog,'uAlto'),ALTO);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+const plano=gl?null:cv.getContext('2d');
+let meta=null,hoy=null,prev=0,anim=0;
+const dibuja=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||!hoy)return;const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(W*dpr),h=Math.round(H*dpr);
+ if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;
+ const e=Math.min((W-40)/(x1-x0),(H-40)/(y1-y0+ALTO))*dpr,ox=(w-(x1-x0)*e)/2-x0*e,oy=(h-(y1-y0+ALTO)*e)/2-(y0-ALTO)*e;
+ if(gl){hoy.forEach((s,i)=>tex.set([s.c[0]/255,s.c[1]/255,s.c[2]/255,s.h/ALTO],i*4));
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,N,1,gl.RGBA,gl.FLOAT,tex);gl.viewport(0,0,w,h);gl.uniform4f(uT,e,ox,oy,dpr);gl.uniform2f(uR,w,h);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,M.length/8)}
+ else{plano.clearRect(0,0,w,h);plano.setTransform(e*cg,e*INC*sg,-e*sg,e*INC*cg,ox,oy);   // sin WebGL: mapa inclinado plano
+  anillos.forEach(({P,i})=>{plano.beginPath();P.forEach((q,k)=>plano[k?'lineTo':'moveTo'](...q));plano.closePath();plano.fillStyle='rgb('+hoy[i].c.map(Math.round)+')';plano.fill();plano.lineWidth=dpr/e;plano.strokeStyle='#0b0d12';plano.stroke()});plano.setTransform(1,0,0,1,0,0)}};
+// cada cuadro se acerca un poco a la meta; mover un control solo cambia la meta, sin reiniciar el movimiento
+const copia=m=>m.map(s=>({h:s.h,c:s.c.slice()}));
+const cuadro=t=>{const k=1-Math.exp(-(prev?Math.min(50,Math.max(0,t-prev)):16)/110);prev=t;let falta=0;
+ hoy.forEach((s,i)=>{const m=meta[i];s.h+=(m.h-s.h)*k;falta=Math.max(falta,Math.abs(m.h-s.h)/ALTO);
+  for(let j=0;j<3;j++){s.c[j]+=(m.c[j]-s.c[j])*k;falta=Math.max(falta,Math.abs(m.c[j]-s.c[j])/255)}});
+ if(falta<.004){hoy=copia(meta);anim=0}else anim=requestAnimationFrame(cuadro);dibuja()};
+const relieve=G=>{meta=G.map(([i,m])=>{const f=Math.min(1,.55+m*1.6),c=rgb(D.col[i]);return {h:ALTO*(.08+.92*Math.min(1,m/.5)),c:c.map(v=>v*f)}});
+ if(!hoy||quieto||document.hidden){hoy=copia(meta);dibuja();return}
+ if(!anim){prev=0;anim=requestAnimationFrame(cuadro)}};
+new ResizeObserver(dibuja).observe(cv);
+const calc=()=>{const b=v('b'),t=v('t'),r=v('r'),a=v('a');const [s,tv]=calcula(D.s21,D.s24,D.p21,D.p24,D.ln,D.fuga,b,t,r,a);
+const V=s.map(x=>x*tv),ord=V.map((x,i)=>[x,i]).sort((p,q)=>q[0]-p[0]);
 const g=ord[0][1],dif=ord[0][0]-ord[1][0],mx=Math.max(...s);
 o('r').textContent=Math.round(r*100)+'%';o('a').textContent=(a>0?'+':a<0?'−':'')+Math.abs(Math.round(a*100))+' pts';
 o('h').innerHTML='Gana <b style="color:'+D.col[g]+'">'+D.lab[g]+'</b> por '+nf.format(Math.max(10,Math.round(dif/10)*10))+' votos';
-o('bars').innerHTML=s.map((x,i)=>'<div class="mb1"><span>'+D.lab[i]+'</span><div><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+D.col[i]+'"></i></div><b>'+(x*100).toFixed(1)+'%</b></div>').join('')};
-el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc()})();/* Controles deslizables en pantallas táctiles: el control se mueve desde el primer contacto.
+o('bars').innerHTML=s.map((x,i)=>'<div class="mb1"><span>'+D.lab[i]+'</span><div><i style="width:'+(x/mx*100).toFixed(1)+'%;background:'+D.col[i]+'"></i></div><b>'+(x*100).toFixed(1)+'%</b></div>').join('');
+const G=D.sec.map(z=>{const q=calcula(z[0],z[1],z[2],z[3],z[4],z[5],b,t,r,a)[0],p=q.map((x,i)=>[x,i]).sort((m,n)=>n[0]-m[0]);return [p[0][1],p[0][0]-p[1][0]]});
+relieve(G);
+o('m').textContent=D.lab[0]+' gana en '+G.filter(x=>x[0]===0).length+' de '+G.length+' secciones · más alto y más intenso, mayor ventaja'};
+el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc()};
+if(el)window.dxSim(D,el)})();/* Controles deslizables en pantallas táctiles: el control se mueve desde el primer contacto.
    Arrastre horizontal: mueve el control. Arrastre vertical: la página se desplaza como siempre.
    Toque sin arrastre: el control salta a ese punto. Se inyecta con scripts/11_tema.py y en la portada. */
 (()=>{if(window.__toque)return;window.__toque=1;
@@ -448,9 +528,10 @@ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,entre=v=>Mat
 const hp=[...document.querySelectorAll('#hx path')];
 if(!quieto&&hp.length&&hp[0].animate)hp.forEach((p,i)=>p.animate([{strokeDasharray:1,strokeDashoffset:1,fillOpacity:0},{strokeDasharray:1,strokeDashoffset:0,fillOpacity:0,offset:.7},{strokeDasharray:1,strokeDashoffset:0,fillOpacity:1}],{duration:1400,delay:i/hp.length*2400,easing:'ease-in-out',fill:'backwards'}));
 // Avance: el nombre y el mapa se llenan al bajar y se vacían al subir
-const nom=document.querySelector('.mn-avance'),mapa=document.querySelector('svg[aria-label^="Ejemplo de avance"]');
-const sec=mapa?[...mapa.querySelectorAll('path[data-e]')]:[],fin=sec.map(x=>x.getAttribute('fill'));
-const orden=sec.map((x,i)=>i).filter(i=>sec[i].dataset.e!=='N').sort((a,b)=>sec[b].getBBox().y-sec[a].getBBox().y);
+const nom=document.querySelector('.mn-avance');let mapa,sec,fin,orden;
+const mira=()=>{mapa=document.querySelector('svg[aria-label^="Ejemplo de avance"]');
+ sec=mapa?[...mapa.querySelectorAll('path[data-e]')]:[];fin=sec.map(x=>x.getAttribute('fill'));
+ orden=sec.map((x,i)=>i).filter(i=>sec[i].dataset.e!=='N').sort((a,b)=>sec[b].getBBox().y-sec[a].getBBox().y)};mira();
 const parte=(el,de,a)=>{const y=el.getBoundingClientRect().top+scrollY,i=y-innerHeight*de,f=Math.min(y-innerHeight*a,document.documentElement.scrollHeight-innerHeight);return entre((scrollY-i)/Math.max(1,f-i))};
 const avance=()=>{if(nom)nom.style.setProperty('--av',quieto?1:parte(nom,.92,.3).toFixed(3));
  if(mapa&&!quieto){const k=parte(mapa,.85,.15)*(orden.length+3);orden.forEach((i,n)=>sec[i].setAttribute('fill',k>n+.5?fin[i]:'#c43a63'))}};
@@ -467,6 +548,7 @@ const baja=()=>{const c=scrollY+innerHeight/2;figs.forEach(f=>{const u=(c-f.y)/i
 const todo=()=>{avance();baja()};let espera;
 addEventListener('scroll',todo,{passive:true});
 addEventListener('resize',()=>{clearTimeout(espera);espera=setTimeout(()=>{arma();avance()},200)});
+addEventListener('dx:estado',()=>{mira();arma();avance()});
 addEventListener('load',()=>{arma();avance()});arma();avance()})();</script>
 <script>addEventListener('beforeprint',()=>{document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
 document.querySelectorAll('svg[aria-label^="Ejemplo de avance"] path[data-e]').forEach(p=>p.setAttribute('fill',{T:'#f0d48f',P:'url(#av-ray)',N:'#c43a63'}[p.dataset.e]))})</script>
