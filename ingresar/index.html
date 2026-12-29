@@ -207,7 +207,7 @@ const sg=v=>(v>0?'+':v<0?'−':'')+nf.format(Math.abs(Math.round(v)));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WA='524423835199';
 let B=null,P=null,CUR=null,PG=null,TAB=null,AV=null,META=undefined,AVS=null;
-const CARP={QRO:'PlataformaQro',CHH:'PlataformaChh',NL:'PlataformaNl',MICH:'PlataformaMich',AGS:'PlataformaAgs'};
+const CARP={QRO:'PlataformaQro',CHH:'PlataformaChh',NL:'PlataformaNl',MICH:'PlataformaMich',AGS:'PlataformaAgs',JAL:'PlataformaJal'};
 async function abrir(usuario,clave){
   const u=norm(usuario),c=CARP[(String(usuario).toUpperCase().match(/^[A-Z]+/)||[''])[0]];
   const kc=clave instanceof CryptoKey;

@@ -138,6 +138,15 @@
       ]
     },
     {
+      "source": "/PlataformaJal/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/ingresar/(.*)",
       "headers": [
         {
