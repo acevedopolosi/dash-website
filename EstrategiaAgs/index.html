@@ -334,7 +334,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 <li>Crecimiento de MC, medido según a quién le quita votos en cada zona.</li>
 <li>Arrastre de cada candidatura, alianzas de tu campaña y crecimiento del padrón.</li>
 <li>Escenarios listos, y el que elijas se guarda como la meta del equipo.</li></ul>
-<p class="mut">Es una proyección con supuestos explícitos, no una encuesta: sirve para ver qué te mueve más el resultado.</p></div><figure class="viz" style="margin:0"><div class="vk">Ejemplo real · Un municipio de Aguascalientes</div>
+<p class="mut">Es una proyección con supuestos explícitos, no una encuesta: sirve para ver qué te mueve más el resultado.</p></div><figure class="viz" style="margin:0"><div class="vk">Ejemplo real · Rincón de Romos, Aguascalientes</div>
 <div class="msim" id="msim">
  <label><span>Base de preferencias</span><input type="range" min="0" max="100" value="100" data-k="b"><small><i>Como 2021</i><i>Como 2024</i></small></label>
  <label><span>Participación</span><input type="range" min="0" max="100" value="0" data-k="t"><small><i>Como 2021</i><i>Como 2024</i></small></label>
@@ -409,7 +409,7 @@ section{padding-top:40px!important;padding-bottom:40px!important}}
 
 <footer class="wrap"><span>Estrategia Electoral 2027 · Aguascalientes · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></span><span><a href="https://wa.me/524423835199">WhatsApp 442 383 5199</a> · <a href="mailto:hola@dashmexico.com">hola@dashmexico.com</a></span></footer>
 <script>
-(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.2641786013601066,0.531881171584348,0.06235213711161348,0.04209588782676732],"s24":[0.2987611365668565,0.513825095092266,0.05265887705415508,0.07468854676778955],"p21":0.4736922290373569,"p24":0.5892962207099905,"ln":732545.0,"fuga":0.11901937982700389},el=document.getElementById('msim');if(!el)return;const nf=new Intl.NumberFormat('es-MX');
+(()=>{const D={"lab":["Morena y aliados","PAN","PRI","MC"],"col":["#c43a63","#3d86f0","#1f9d55","#f07d00"],"s21":[0.35202712247492585,0.17940387060319254,0.07166737298111786,0.17587229834722418],"s24":[0.44507300029116925,0.32099746266794227,0.037315419491701675,0.04280188012145918],"p21":0.5372239508234045,"p24":0.578409200269464,"ln":41564.0,"fuga":0.12166715194875422},el=document.getElementById('msim');if(!el)return;const nf=new Intl.NumberFormat('es-MX');
 const v=k=>+el.querySelector('[data-k='+k+']').value/100,o=k=>el.querySelector('[data-o='+k+']');
 const base=(b,t)=>{const s21=[...D.s21,Math.max(0,1-D.s21.reduce((q,x)=>q+x,0))],s24=[...D.s24,Math.max(0,1-D.s24.reduce((q,x)=>q+x,0))];
  const Va=D.ln*D.p21,Vb=D.ln*D.p24,x=Vb-Va;let V;
