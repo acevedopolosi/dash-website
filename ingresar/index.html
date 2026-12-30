@@ -143,6 +143,7 @@ ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
 .lst div{padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--rule)}
 .lst b{display:block}.lst span{color:#c3c8d2;font-size:14px}
 #vcfg{margin-top:16px;padding:10px;border:1px solid var(--rule);border-radius:16px;background:#0e121a;text-align:center}#vcfg.fijo{position:sticky;top:calc(var(--top) + 6px);z-index:5;box-shadow:0 18px 30px -18px #000}#vcfg video{display:block;width:100%;max-height:34vh;border-radius:10px;background:#000}#vcfg p{margin:14px 0 6px;color:var(--mut)}#vcfg span{display:block;margin-top:8px;font-size:13.5px;color:var(--mut)}#vcfg a{color:var(--gold2)}
+@media(min-width:1150px){#hw.wrap:has(#vcfg.fijo){max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:20px;align-items:start;align-content:start}#hw:has(#vcfg.fijo)>#vcfgh{grid-column:1/-1}#hw:has(#vcfg.fijo)>#vcfgf{grid-column:1;grid-row:2}#hw:has(#vcfg.fijo)>#vcfg.fijo{grid-column:2;grid-row:2}#vcfg.fijo video{max-height:80vh}}
 .envbox{margin-top:14px;padding:14px;border:1px solid var(--rule);border-radius:12px}.envbox p{margin:0 0 10px}.envbox p:last-child{margin:8px 0 0}.envbox a{color:var(--gold2)}.cfg :disabled{opacity:.55}
 .cfg fieldset{margin:22px 0 0;padding:20px 22px 22px;border:1px solid var(--rule);border-radius:18px;background:var(--card)}
 .cfg legend{padding:0 8px;font-weight:800;font-size:18px;font-stretch:108%}
