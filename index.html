@@ -384,6 +384,22 @@ let f=0;addEventListener('focusin',e=>{if(!f&&e.target.form&&pg!=='/ingresar/'){
 </div>
 
 <!--edos--><div class="wrap"><div class="edob" role="group" aria-label="Estados donde trabajamos"><span>Elige tu estado</span><button type="button" data-e="QRO" data-c="Qro" aria-pressed="false">Querétaro</button><button type="button" data-e="CHH" data-c="Chh" aria-pressed="false">Chihuahua</button><button type="button" data-e="NL" data-c="Nl" aria-pressed="false">Nuevo León</button><button type="button" data-e="MICH" data-c="Mich" aria-pressed="false">Michoacán</button><button type="button" data-e="AGS" data-c="Ags" aria-pressed="false">Aguascalientes</button><button type="button" data-e="JAL" data-c="Jal" aria-pressed="false">Jalisco</button><button type="button" data-e="GTO" data-c="Gto" aria-pressed="false">Guanajuato</button></div><div class="edof" id="edof" aria-live="polite" hidden></div></div><!--/edos-->
+<!--recorrido--><div class="wrap rec" id="recorrido"><style>
+.rec{padding-top:44px;padding-bottom:10px;text-align:center}
+.rec .k{margin-bottom:14px}
+.rec figure{position:relative;margin:0 auto;max-width:920px;border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,90,.35);background:#0b0c10}
+.rec video{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+.rec button{position:absolute;right:12px;top:12px;font:600 14px/1 inherit;font-family:inherit;color:#111;background:#e9c56b;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+</style>
+<div class="k">La plataforma en 36 segundos</div>
+<figure><video id="recv" muted loop playsinline preload="none" poster="/video/recorrido.jpg" src="/video/recorrido.mp4" aria-label="Recorrido en video por la plataforma DASH"></video>
+<button type="button" id="recb">Ver con sonido</button></figure>
+<script>(function(){var v=document.getElementById('recv'),b=document.getElementById('recb'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,pausado=false;
+function sonido(){v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play();b.hidden=true}
+b.addEventListener('click',sonido);v.addEventListener('click',function(){if(!v.controls)sonido()});
+if(!('IntersectionObserver' in window)||quieto){v.controls=true;return}
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(v.muted&&!pausado)v.play().catch(function(){v.controls=true})}else v.pause()},{threshold:.35}).observe(v)})();</script>
+</div><!--/recorrido-->
 <section><div class="wrap arg">
   <div>
     <div class="k">El reto</div>
