@@ -265,7 +265,7 @@ $('f').addEventListener('submit',async ev=>{
  b.disabled=false;b.textContent='Ver el video';
  if(!r.ok)return m.textContent=ERR[r.error]||'No pudimos conectar. Intenta de nuevo.';
  $('v').src=r.url;$('f').hidden=true;$('sala').hidden=false;
- $('hasta').textContent='Disponible hasta el '+new Date(r.vence).toLocaleString('es-MX',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).replace(/\.$/,'')+'.';
+ $('hasta').textContent=r.fija?'':'Disponible hasta el '+new Date(r.vence).toLocaleString('es-MX',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).replace(/\.$/,'')+'.';
  setTimeout(()=>{$('v').pause();$('v').removeAttribute('src');$('v').load();$('sala').hidden=true;$('f').hidden=false;m.textContent=ERR.vencida},Math.max(0,r.vence-Date.now()));
 });
 $('v').addEventListener('error',()=>{if(!$('v').getAttribute('src'))return;$('sala').hidden=true;$('f').hidden=false;$('msg').textContent='No se pudo cargar el video. Vuelve a intentarlo.'});
