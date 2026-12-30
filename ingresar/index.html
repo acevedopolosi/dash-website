@@ -321,7 +321,7 @@ try{if(localStorage.getItem('dmx_mini'))document.body.classList.add('mini')}catc
 
 window.__tab=t=>{TAB=t;guardar({p:PG,h:window.__h||'',t});menu()};
 window.__go=(p,h,t)=>{if(CFG===undefined&&!MAESTRO()&&!EQUIPO()){(CFGP||(CFGP=cfgGet().then(c=>{CFG=c;menu()}))).then(()=>__go(p,h,t));return}window.__h=h==null?'':String(h);window.__t=t||'';PG=p;TAB=t||(MAESTRO()&&/^(gob|dl|df|mun)\.html$/.test(p)?'sim':'');
-  const ifr=$('app');ifr.srcdoc=B.pages[p].replace(/<head>/i,'<head>'+INJ()+(MAESTRO()?'':'<style>#todos{display:none!important}</style>'));ifr.hidden=false;$('view').hidden=true;CUR='app';guardar({p,h:window.__h,t:t||''});menu()};
+  const ifr=$('app');ifr.srcdoc=arrPag(B.pages[p]).replace(/<head>/i,'<head>'+INJ()+(MAESTRO()?'':'<style>#todos{display:none!important}</style>'));ifr.hidden=false;$('view').hidden=true;CUR='app';guardar({p,h:window.__h,t:t||''});menu()};
 window.__view=v=>{if(EQUIPO()&&v!=='instalar'){__go('equipo.html','','ava');return}if(v==='perfil'&&MAESTRO())v='campanas';$('app').hidden=true;$('app').srcdoc='';$('view').hidden=false;CUR=v;if(MAESTRO()&&v==='campanas'){PG=null;TAB=null}guardar({v});
   ({perfil:vPerfil,campanas:vCampanas,config:vConfig,ayuda:vAyuda,instalar:vInstalar}[v]||vPerfil)();menu();window.scrollTo(0,0)};
 window.__salir=()=>{try{sessionStorage.removeItem('dmx_k');sessionStorage.removeItem('dmx_p')}catch(e){}recBorra().then(()=>location.reload())};
@@ -412,6 +412,14 @@ function vCampanas(){
 /* ---------- Configuración: formulario de hechos (se guarda en la hoja de la campaña) ---------- */
 let CFG=undefined,CFGF=null,CFGQ=null,CFGP=null;
 /* Reglas que cambian los números: Verde con nosotros, PAN con PRI (o PRD), MC sin candidatura, nombres. */
+/* arrastre cargado por DASH: valores en décimas de punto */
+function arrPag(h){
+  const i=h.indexOf('const PRESETS=['),f=i<0?-1:h.indexOf(']];',i);if(f<0)return h;
+  const js="{const A=window.__CFG&&window.__CFG.arr;if(A)for(const k of ['cm','cp']){const v=A[k],c=CTL.find(x=>x[0]===k);if(typeof v!=='number'||!c)continue;c[2]=Math.min(c[2],v);c[3]=Math.max(c[3],v);c[4]=v;PRESETS[0][1][k]=v}}";
+  h=h.slice(0,f+3)+js+h.slice(f+3);
+  const m='?o.cmBy[m]:(CAND[m]';
+  return h.split(m).join('?o.cmBy[m]:(window.__CFG&&window.__CFG.arr&&typeof window.__CFG.arr.cm==="number")?window.__CFG.arr.cm:(CAND[m]');
+}
 function cfgx(){const c=CFG&&CFG.cfg;if(!c||MAESTRO())return null;const b=c.b||{},o=b.otros||{},post=b.post||[],
    m=k=>post.includes(k)?'own':((o[k.replace(/[^A-Za-z0-9]/g,'_')]||{}).modo||''),con=k=>String((o[k]||{}).con||'');
   const gp={};for(const x of PART.concat(b.local?[b.local]:[]))gp[x]=m(x);
@@ -421,7 +429,7 @@ function cfgx(){const c=CFG&&CFG.cfg;if(!c||MAESTRO())return null;const b=c.b||{
   if(((c.d&&c.d.acu)||[]).some(a=>/verde|pvem/i.test(a.partido||''))&&!gp.PVEM)gp.PVEM='own';
   const co=x=>/^c[123]$/.test(gp[x]||'');
   const verde=gp.PVEM==='own',al=co('PAN')&&(gp.PRI===gp.PAN||gp.PRD===gp.PAN),mcNo=gp.MC==='no'||co('MC');
-  return {k:CFG.actualizado||'',verde,al,mcNo,cand:(c.a&&c.a.cand)||'',riv:(c.c&&c.c.riv)||'',gp,post,loc:b.local||''}}
+  return {k:CFG.actualizado||'',verde,al,mcNo,cand:(c.a&&c.a.cand)||'',riv:(c.c&&c.c.riv)||'',gp,post,loc:b.local||'',arr:CFG.arr||null}}
 const PART=['Morena','PT','PVEM','PAN','PRI','PRD','MC'];
 const cfgLK=()=>'dmx_cfg_'+(avKey()||P.titulo);
 async function cfgGet(){const t=avTok(),c=avCfg();
@@ -455,7 +463,7 @@ function cfgForm(){const o=CFGF,todos=PART.concat(o.b.local?[o.b.local]:[]),otro
    <div class="fl"><span>¿Han sido candidatos antes, aquí o en otro lugar, por cualquier partido?</span>${o.c.ant.map((r,i)=>fila('c.ant',i,`${selF(`c.ant.${i}.q`,'Quién',quien)}${selF(`c.ant.${i}.anio`,'Año',['2015','2018','2021','2024'])}${inp(`c.ant.${i}.cargo`,'Cargo','Ej. presidencia municipal')}${inp(`c.ant.${i}.terr`,'Territorio','Municipio o distrito')}${inp(`c.ant.${i}.partido`,'Partido')}`)).join('')}<button type="button" class="btn" data-add="c.ant">Agregar candidatura anterior</button></div>
    <div class="fl"><span>¿Tienen relación familiar o política directa con alguien que fue candidato en este territorio?</span>${o.c.rel.map((r,i)=>fila('c.rel',i,`${selF(`c.rel.${i}.q`,'Quién',quien)}${inp(`c.rel.${i}.nombre`,'Nombre de esa persona')}${selF(`c.rel.${i}.rel`,'Relación',[['familiar','Familiar'],['equipo','Mismo equipo o grupo'],['sucesion','Fue su sucesor o antecesor']])}${selF(`c.rel.${i}.anio`,'Año en que compitió',['2015','2018','2021','2024'])}${inp(`c.rel.${i}.partido`,'Partido')}`)).join('')}<button type="button" class="btn" data-add="c.rel">Agregar relación</button></div></fieldset>
   <fieldset><legend>4. Acuerdos locales</legend>
-   <div class="fl"><span>Grupos que se suman a tu campaña en 2027 (hasta 3)</span>${o.d.acu.map((r,i)=>fila('d.acu',i,`${inp(`d.acu.${i}.grupo`,'Grupo o liderazgo')}${inp(`d.acu.${i}.partido`,'¿Con qué partido compitió antes?')}${inp(`d.acu.${i}.donde`,'¿En qué municipios?')}<div class="fl"><span>¿En qué elecciones?</span><div class="chk">${['2021','2024'].map(y=>`<label><input type="checkbox" data-g="d.acu.${i}.anios" data-v="${y}"${(r.anios||[]).includes(y)?' checked':''}> ${y}</label>`).join('')}</div></div>${selF(`d.acu.${i}.seg`,'¿Qué tan seguro es?',[['firmado','Acuerdo firmado'],['platica','En plática']])}`)).join('')}${o.d.acu.length<3?'<button type="button" class="btn" data-add="d.acu">Agregar acuerdo</button>':''}</div>
+   <div class="fl"><span>Grupos que se suman a tu campaña en 2027 (hasta 3)</span>${o.d.acu.map((r,i)=>fila('d.acu',i,`${inp(`d.acu.${i}.grupo`,'Grupo o liderazgo')}${inp(`d.acu.${i}.partido`,'¿Con qué partido compitió antes?')}${inp(`d.acu.${i}.donde`,'¿En qué municipios?')}<div class="fl"><span>¿En qué elecciones?</span><div class="chk">${['2021','2024'].map(y=>`<label><input type="checkbox" data-g="d.acu.${i}.anios" data-v="${y}"${(r.anios||[]).includes(y)?' checked':''}> ${y}</label>`).join('')}</div></div>${selF(`d.acu.${i}.seg`,'¿Qué tan seguro es?',[['firmado','Acuerdo en firme'],['platica','En plática']])}`)).join('')}${o.d.acu.length<3?'<button type="button" class="btn" data-add="d.acu">Agregar acuerdo</button>':''}</div>
    <div class="fl"><span>Grupos que antes iban con ustedes y ahora van en contra</span>${o.d.contra.map((r,i)=>fila('d.contra',i,`${inp(`d.contra.${i}.grupo`,'Grupo o liderazgo')}${inp(`d.contra.${i}.partido`,'¿Con qué partido va ahora?')}${inp(`d.contra.${i}.donde`,'¿En qué municipios?')}`)).join('')}<button type="button" class="btn" data-add="d.contra">Agregar grupo</button></div></fieldset>
   <div class="cfgbar"><button type="button" class="btn g" id="cfgok">Guardar configuración</button><span id="cfgmsg" role="status"></span></div></form>`;
   return h}
@@ -467,11 +475,11 @@ function cfgFilas(o){const F=[],a=(q,r)=>{if(r!=null&&String(r).trim()!=='')F.pu
   a('Contrincante principal',[o.c.riv,Array.isArray(o.c.rivP)?o.c.rivP.join(', '):o.c.rivP].filter(Boolean).join(' · '));
   o.c.ant.forEach(r=>a('Candidatura anterior ('+(r.q==='rival'?'contrincante':'nuestra')+')',[r.anio,r.cargo,r.terr,r.partido].filter(Boolean).join(' · ')));
   o.c.rel.forEach(r=>a('Relación directa ('+(r.q==='rival'?'contrincante':'nuestra')+')',[r.nombre,r.rel,r.anio,r.partido].filter(Boolean).join(' · ')));
-  o.d.acu.forEach(r=>a('Acuerdo local',[r.grupo,r.partido,r.donde,(r.anios||[]).join(' y '),{firmado:'firmado',platica:'en plática'}[r.seg]].filter(Boolean).join(' · ')));
+  o.d.acu.forEach(r=>a('Acuerdo local',[r.grupo,r.partido,r.donde,(r.anios||[]).join(' y '),{firmado:'en firme',platica:'en plática'}[r.seg]].filter(Boolean).join(' · ')));
   o.d.contra.forEach(r=>a('Grupo en contra',[r.grupo,r.partido,r.donde].filter(Boolean).join(' · ')));return F}
 async function cfgGuardar(){cfgLee();const m=$('cfgmsg'),b=$('cfgok'),o=CFGF;b.disabled=true;m.textContent='Guardando…';
   try{const t=avTok(),c=avCfg();let r={actualizado:new Date().toLocaleString('sv-SE').slice(0,16),cfg:o},comp=false;
-    if(t&&c.url){const x=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'cfgset',t,cfg:o,filas:cfgFilas(o)})}).then(r=>r.json());if(!x.ok)throw new Error(x.error||'error');if(x.actualizado){r.actualizado=x.actualizado;comp=true}}
+    if(t&&c.url){const x=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'cfgset',t,cfg:o,filas:cfgFilas(o)})}).then(r=>r.json());if(!x.ok)throw new Error(x.error||'error');if(x.actualizado){r.actualizado=x.actualizado;comp=true}if(CFG&&CFG.arr)r.arr=CFG.arr}
     try{localStorage.setItem(cfgLK(),JSON.stringify(r))}catch(e){}CFG=r;menu();{const sb=document.querySelector('#hw .hd .sub');if(sb)sb.textContent='Guardada el '+fecha(r.actualizado)}
     m.textContent=(comp?'Guardada para todo el equipo':'Guardada en este navegador')+' el '+fecha(r.actualizado)+'.'}
   catch(e){m.textContent='No se pudo guardar: '+e.message}finally{b.disabled=false}}
