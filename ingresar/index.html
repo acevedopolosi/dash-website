@@ -499,7 +499,7 @@ async function cfgGuardar(){cfgLee();const m=$('cfgmsg'),b=$('cfgok'),o=CFGF;b.d
     try{localStorage.setItem(cfgLK(),JSON.stringify(r))}catch(e){}CFG=r;menu();{const sb=document.querySelector('#hw .hd .sub');if(sb)sb.textContent='Guardada el '+fecha(r.actualizado)}
     m.textContent=(comp?'Guardada para todo el equipo':'Guardada en este navegador')+' el '+fecha(r.actualizado)+'.'}
   catch(e){m.textContent='No se pudo guardar: '+e.message}finally{b.disabled=false}}
-const VIDEO_CFG='';
+const VIDEO_CFG='/video/configuracion.mp4';
 function vConfig(){
   const pinta=()=>{if(CUR!=='config')return;
     if(CFG===undefined){$('hw').innerHTML='<p class="mut">Cargando…</p>';return}
