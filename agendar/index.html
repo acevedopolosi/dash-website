@@ -252,8 +252,6 @@ let f=0;addEventListener('focusin',e=>{if(!f&&e.target.form&&pg!=='/ingresar/'){
    <div class="hp" aria-hidden="true"><label>Sitio<input type="text" id="sitio" tabindex="-1" autocomplete="off"></label></div>
    <div id="msg" role="alert"></div>
    <button class="btn au" id="enviar" type="submit">Quiero mi demo</button>
-   <div class="sep">o</div>
-   <button class="btn wa2" id="porwa" type="button">Pedirla por WhatsApp</button>
    <p class="mut" style="font-size:14px;margin:14px 0 0;text-align:center">¿Prefieres en vivo? <button type="button" id="vivo" aria-expanded="false" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">Agéndala aquí</button></p>
   </form>
   <div class="ok" id="ok" hidden>
@@ -275,7 +273,6 @@ let VIVO=false;
 const lee=()=>({a:'demo',vivo:VIVO,nombre:$('nombre').value.trim(),edo:$('edo').value,terr:$('terr').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),hc:$('hc').value,hd:$('hd').value,acepto:$('acepto').checked,sitio:$('sitio').value});
 const texto=d=>'Hola, quiero '+(d.vivo?'agendar una demo en vivo':'mi demo en video')+' de DASH.'+(d.nombre?' Soy '+d.nombre+'.':'')+(d.terr||d.edo?' Territorio: '+[d.terr,d.edo].filter(Boolean).join(', ')+'.':'')+(d.papel?' Papel: '+d.papel+'.':'')+(d.vivo&&d.hd?' Hora ideal: '+d.hd.toLowerCase()+'.':'');
 $('vivo').addEventListener('click',()=>{VIVO=!VIVO;$('horas').hidden=!VIVO;$('vivo').setAttribute('aria-expanded',VIVO);$('vivo').textContent=VIVO?'Mejor solo el video':'Agéndala aquí';$('enviar').textContent=VIVO?'Solicitar demo en vivo':'Quiero mi demo';if(VIVO)$('hc').focus()});
-$('porwa').addEventListener('click',()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(texto(lee())),'_blank','noopener'));
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();const m=$('msg'),d=lee();m.textContent='';
  const falta=(t,id)=>{m.textContent=t;$(id).focus()};
@@ -290,7 +287,7 @@ $('f').addEventListener('submit',async ev=>{
  if(!d.acepto)return falta('Para continuar, acepta el aviso de privacidad.','acepto');
  const b=$('enviar'),rot=b.textContent;b.disabled=true;b.textContent='Enviando…';
  try{await manda(d);$('okn').textContent=d.nombre.split(' ')[0];$('okt').textContent=d.vivo?'Te contactamos en el horario que elegiste para agendar la demo en vivo.':'Revisamos tu solicitud y te mandamos tu enlace y clave en menos de 1 hora* a tu correo o WhatsApp.';$('okw').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto(d));$('f').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView({behavior:'smooth',block:'center'})}
- catch(e){m.textContent='No pudimos enviar tu solicitud. Intenta de nuevo o usa «Pedirla por WhatsApp».';b.disabled=false;b.textContent=rot}
+ catch(e){m.textContent='No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.';b.disabled=false;b.textContent=rot}
 });
 </script>
 </body>
