@@ -235,6 +235,8 @@ function leeMeta(){const c=document.querySelector('#scn .card');if(!c)return nul
   return {gana:v.querySelector('b')?v.querySelector('b').textContent:'',d:num((t.match(/por ([\\d,.]+) votos/)||[])[1]),propio:/ganar[ií]a con/.test(nota),faltan:num((nota.match(/le faltan ([\\d,.]+) votos/)||[])[1]),conv:num((nota.match(/o ([\\d,.]+) votantes/)||[])[1]),bars:bars,unidad:u,h:sel?sel.value:'',tv:num((nota.match(/Votaci[oó]n estimada: ([\\d,.]+)/)||[])[1])}}
 window.addEventListener('load',function(){
   if(typeof window.setTab==='function'){const o=window.setTab;window.setTab=function(t){o(t);try{parent.__tab(t)}catch(e){}}}
+  /* Al entrar directo a Análisis, la página puede pedirlo antes de que su módulo haya cargado: se vuelve a pedir aquí. */
+  const an=document.getElementById('analisis');if(an&&!an.hidden&&window.anaShow&&window.ANA)window.anaShow();
   const s=document.getElementById('scn');if(!s||!parent.__metaSet||B.portada.grupos)return;
   const d=document.createElement('div');d.className='dmx-meta';d.innerHTML='<button type="button">Guardar como meta</button><span>La meta aparece en el Perfil de la campaña, con la fecha.</span>';s.after(d);
   const b=d.querySelector('button'),m=d.querySelector('span');
