@@ -121,7 +121,7 @@ h2.sec{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .mapc{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px}
 .mapc svg{width:100%;max-height:380px;display:block}
-.mapc path{stroke:#0a0c10;stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapc svg{filter:saturate(.72)}.mapc path{fill-opacity:.62;stroke-opacity:.85;stroke-width:.9;vector-effect:non-scaling-stroke}
 .leg{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px;margin-top:8px;flex-wrap:wrap}
 .leg .bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pan),#1b2130 50%,var(--mor));align-self:center}
 ol.pasos{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:#c3c8d2}
@@ -358,7 +358,7 @@ function mapaSVG(){
   const pt=([x,y])=>((x-x0)*k*S).toFixed(1)+','+((y1-y)*S).toFixed(1);
   const col=v=>{const a=Math.min(1,.22+Math.abs(v)/35);return v>=0?`rgba(196,58,99,${a})`:`rgba(61,134,240,${a})`};
   const riv=P.rival?P.rival.replace(/^el /,''):'PAN';
-  const ps=F.map(f=>{const v=P.mapa[f.properties.b];return `<path fill="${col(v)}" d="${rings(f.geometry).map(r=>'M'+r.map(pt).join('L')+'Z').join('')}"><title>Sección ${f.properties.b}: ${v>0?'Morena +':riv+' +'}${Math.abs(v).toFixed(1)} pts</title></path>`}).join('');
+  const ps=F.map(f=>{const v=P.mapa[f.properties.b];return `<path fill="${col(v)}" stroke="${col(v)}" d="${rings(f.geometry).map(r=>'M'+r.map(pt).join('L')+'Z').join('')}"><title>Sección ${f.properties.b}: ${v>0?'Morena +':riv+' +'}${Math.abs(v).toFixed(1)} pts</title></path>`}).join('');
   return `<div class="mapc"><svg viewBox="-10 -10 ${(W*S+20).toFixed(0)} ${(H*S+20).toFixed(0)}" role="img" aria-label="${esc(P.mapal)}">${ps}</svg><div class="leg"><span>${esc(riv)} adelante</span><span class="bar"></span><span>Morena adelante</span></div><div class="leg"><span>${esc(P.mapal)}</span></div></div>`;
 }
 function figHTML(f){
