@@ -245,8 +245,8 @@ let f=0;addEventListener('focusin',e=>{if(!f&&e.target.form&&pg!=='/ingresar/'){
     <label><span>Correo</span><input type="email" id="correo" maxlength="120" autocomplete="email"></label>
    </div>
    <div class="row" id="horas" hidden>
-    <label><span>Hora para contactarte</span><select id="hc"><option value="">Elige</option><option>Mañana (9 a 12)</option><option>Mediodía (12 a 15)</option><option>Tarde (15 a 18)</option><option>Noche (18 a 21)</option><option>Cualquier hora</option></select></label>
-    <label><span>Hora ideal para la demo</span><select id="hd"><option value="">Elige</option><option>Mañana (9 a 12)</option><option>Mediodía (12 a 15)</option><option>Tarde (15 a 18)</option><option>Noche (18 a 21)</option><option>Cualquier hora</option></select></label>
+    <label><span>Día que prefieres</span><select id="dia"><option value="">Elige</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option><option>Cualquier día</option></select></label>
+    <label><span>Hora que prefieres</span><select id="hd"><option value="">Elige</option><option>Mañana (9 a 12)</option><option>Mediodía (12 a 15)</option><option>Tarde (15 a 18)</option><option>Noche (18 a 21)</option><option>Cualquier hora</option></select></label>
    </div>
    <label class="chk"><input type="checkbox" id="acepto"><span>Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a>.</span></label>
    <div class="hp" aria-hidden="true"><label>Sitio<input type="text" id="sitio" tabindex="-1" autocomplete="off"></label></div>
@@ -270,9 +270,9 @@ const URL_AV="https://script.google.com/macros/s/AKfycbxLRR8t87jvN9Qr7kMG9fID9_h
 const okWa=v=>v.length>=10&&v.length<=13,okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 async function manda(d){let r;for(let n=0;n<2;n++){try{r=await fetch(URL_AV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(x=>x.json());break}catch(e){if(n)throw new Error('red');await new Promise(z=>setTimeout(z,1500))}}if(!r||!r.ok)throw new Error(r&&r.error||'envio');return r}
 let VIVO=false;
-const lee=()=>({a:'demo',vivo:VIVO,nombre:$('nombre').value.trim(),edo:$('edo').value,terr:$('terr').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),hc:$('hc').value,hd:$('hd').value,acepto:$('acepto').checked,sitio:$('sitio').value});
-const texto=d=>'Hola, quiero '+(d.vivo?'agendar una demo en vivo':'mi demo en video')+' de DASH.'+(d.nombre?' Soy '+d.nombre+'.':'')+(d.terr||d.edo?' Territorio: '+[d.terr,d.edo].filter(Boolean).join(', ')+'.':'')+(d.papel?' Papel: '+d.papel+'.':'')+(d.vivo&&d.hd?' Hora ideal: '+d.hd.toLowerCase()+'.':'');
-$('vivo').addEventListener('click',()=>{VIVO=!VIVO;$('horas').hidden=!VIVO;$('vivo').setAttribute('aria-expanded',VIVO);$('vivo').textContent=VIVO?'Mejor solo el video':'Agéndala aquí';$('enviar').textContent=VIVO?'Solicitar demo en vivo':'Quiero mi demo';if(VIVO)$('hc').focus()});
+const lee=()=>({a:'demo',vivo:VIVO,nombre:$('nombre').value.trim(),edo:$('edo').value,terr:$('terr').value.trim(),papel:$('papel').value,wa:$('wa').value.replace(/\D/g,''),correo:$('correo').value.trim(),hc:'Cualquier hora',dia:$('dia').value,hd:$('hd').value,acepto:$('acepto').checked,sitio:$('sitio').value});
+const texto=d=>'Hola, quiero '+(d.vivo?'agendar una demo en vivo':'mi demo en video')+' de DASH.'+(d.nombre?' Soy '+d.nombre+'.':'')+(d.terr||d.edo?' Territorio: '+[d.terr,d.edo].filter(Boolean).join(', ')+'.':'')+(d.papel?' Papel: '+d.papel+'.':'')+(d.vivo&&d.dia&&d.hd?' Prefiero: '+d.dia.toLowerCase()+', '+d.hd.toLowerCase()+'.':'');
+$('vivo').addEventListener('click',()=>{VIVO=!VIVO;$('horas').hidden=!VIVO;$('vivo').setAttribute('aria-expanded',VIVO);$('vivo').textContent=VIVO?'Mejor solo el video':'Agéndala aquí';$('enviar').textContent=VIVO?'Solicitar demo en vivo':'Quiero mi demo';if(VIVO)$('dia').focus()});
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();const m=$('msg'),d=lee();m.textContent='';
  const falta=(t,id)=>{m.textContent=t;$(id).focus()};
@@ -282,11 +282,11 @@ $('f').addEventListener('submit',async ev=>{
  if(!d.papel)return falta('Elige tu papel en la campaña.','papel');
  if(!okWa(d.wa))return falta('Escribe tu teléfono a 10 dígitos.','wa');
  if(!okMail(d.correo))return falta('Revisa tu correo.','correo');
- if(d.vivo&&!d.hc)return falta('Elige la hora para contactarte.','hc');
- if(d.vivo&&!d.hd)return falta('Elige la hora ideal para la demo.','hd');
+ if(d.vivo&&!d.dia)return falta('Elige el día que prefieres.','dia');
+ if(d.vivo&&!d.hd)return falta('Elige la hora que prefieres.','hd');
  if(!d.acepto)return falta('Para continuar, acepta el aviso de privacidad.','acepto');
  const b=$('enviar'),rot=b.textContent;b.disabled=true;b.textContent='Enviando…';
- try{await manda(d);$('okn').textContent=d.nombre.split(' ')[0];$('okt').textContent=d.vivo?'Te contactamos en el horario que elegiste para agendar la demo en vivo.':'Revisamos tu solicitud y te mandamos tu enlace y clave en menos de 1 hora* a tu correo o WhatsApp.';$('okw').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto(d));$('f').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView({behavior:'smooth',block:'center'})}
+ try{await manda(d);$('okn').textContent=d.nombre.split(' ')[0];$('okt').textContent=d.vivo?'Te escribimos para confirmar el día y la hora de tu demo en vivo.':'Revisamos tu solicitud y te mandamos tu enlace y clave en menos de 1 hora* a tu correo o WhatsApp.';$('okw').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto(d));$('f').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView({behavior:'smooth',block:'center'})}
  catch(e){m.textContent='No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.';b.disabled=false;b.textContent=rot}
 });
 </script>
